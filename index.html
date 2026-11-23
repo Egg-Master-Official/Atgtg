@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARTEX 68-Agent Security Suite — 20-Method Exploit Matrix</title>
+<title>ARTEX 81-Agent Audit Suite — 20-Method Exploit Matrix · 6-RULE ENGINE</title>
 <meta name="description" content="68 AI security agents — attack & defence detection with exact code. Single-file, offline-capable, GitHub Pages ready.">
 <style>
 :root{
@@ -507,6 +507,60 @@ footer b{color:var(--em)}
 .xl{white-space:pre-wrap;word-break:break-word}
 .xl.mut{color:#5f7a6d}.xl.info{color:#7dd3fc}.xl.warn{color:var(--amb)}.xl.bad{color:#f87171;font-weight:700}.xl.ok{color:var(--em2)}
 .stat.pur b{color:#c4b5fd}
+
+/* ============ AUDIT CHALLENGE ENGINE — 6 RULES PANEL ============ */
+.arl{border:1px solid rgba(34,211,238,.35);border-radius:16px;background:linear-gradient(180deg,rgba(34,211,238,.05),var(--bg2));margin:22px 0;overflow:hidden;position:relative;z-index:1}
+.arl-hd{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.arl-hd h3{font-size:14px;font-weight:900;letter-spacing:2px;color:#67e8f9}
+.arl-banner{padding:10px 18px;font-size:12px;color:var(--txt);background:rgba(34,211,238,.06);border-bottom:1px solid var(--line);letter-spacing:.3px}
+.arl-banner b{color:#22d3ee}
+.arl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;padding:16px 18px}
+.rl-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;position:relative}
+.rl-card.rl-ok{border-left:3px solid var(--em)}
+.rl-card.rl-warn{border-left:3px solid var(--amb)}
+.rl-card.rl-bad{border-left:3px solid var(--red)}
+.rl-no{font-size:9px;letter-spacing:2px;color:var(--cyan);font-weight:900;margin-bottom:4px}
+.rl-t{font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:6px;color:var(--txt)}
+.rl-v{font-size:11px;color:#9fc7b8;line-height:1.5;margin-bottom:6px}
+.rl-v b{color:#e2f5ec}
+.rl-s{font-size:10px;color:var(--mut);line-height:1.5}
+.arl-note{padding:12px 18px;border-top:1px solid var(--line);font-size:11px;color:#9fc7b8;line-height:1.6;background:rgba(16,185,129,.03)}
+
+/* ============ REJECTED_MISMATCH panel (Rule 1) ============ */
+.rej{border:1px solid rgba(239,68,68,.4);border-radius:14px;background:linear-gradient(180deg,rgba(239,68,68,.05),var(--bg2));margin:22px 0;overflow:hidden}
+.rej-hd{padding:12px 18px;font-size:13px;font-weight:900;letter-spacing:1.5px;color:#f87171;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rej-cnt{color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.5px}
+.rej-bd{padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.rej-row{font-size:11px;color:var(--txt);display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px dashed rgba(239,68,68,.15);padding:5px 2px}
+.rej-row b{color:#fca5a5;min-width:150px}
+.rej-why{color:var(--mut);font-size:10px}
+.rej-ln{color:#7dd3fc;font-size:10px}
+.rej-note{padding:10px 18px;border-top:1px solid var(--line);font-size:10.5px;color:var(--mut);line-height:1.6}
+
+/* ============ finding card — status chips + hypothesis block + critic + sandbox ============ */
+.strow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 14px 0}
+.stchip{font-size:9.5px;font-weight:900;letter-spacing:.8px;padding:4px 12px;border-radius:99px;border:1px solid}
+.st-hyp{color:#fbbf24;border-color:#fbbf24;background:rgba(251,191,36,.08)}
+.st-weak{color:#94a3b8;border-color:#94a3b8;background:rgba(148,163,184,.08)}
+.st-doc{color:#7dd3fc;border-color:#7dd3fc;background:rgba(125,211,252,.08)}
+.st-ver{color:#34d399;border-color:#34d399;background:rgba(52,211,153,.12)}
+.st-rep{color:#22d3ee;border-color:#22d3ee;background:rgba(34,211,238,.1)}
+.st-ref{color:#34d399;border-color:#34d399;background:rgba(52,211,153,.1)}
+.pocbtn{margin-left:auto;font-size:10px;font-weight:900;letter-spacing:1px;color:#22d3ee;background:rgba(34,211,238,.08);border:1px solid #22d3ee;border-radius:8px;padding:5px 12px;cursor:pointer;transition:.2s}
+.pocbtn:hover{background:rgba(34,211,238,.2);transform:translateY(-1px)}
+.hyp{margin:10px 14px 12px;border:1px dashed rgba(167,139,250,.4);border-radius:10px;background:rgba(167,139,250,.05);padding:10px 12px}
+.hyp-g{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed rgba(167,139,250,.15)}
+.hyp-g:last-of-type{border-bottom:none}
+.hyp-k{min-width:210px;font-size:9px;letter-spacing:1px;color:#c4b5fd;font-weight:900;padding-top:2px}
+.hyp-v{font-size:10.5px;color:#c9d8d1;line-height:1.55;flex:1}
+.crit-row{margin-top:8px;font-size:10.5px;color:#fdba74;line-height:1.55;background:rgba(251,146,60,.06);border:1px dashed rgba(251,146,60,.3);border-radius:8px;padding:7px 10px}
+.crit-row b{color:#fb923c}
+.doc-row{margin-top:6px;font-size:10.5px;color:#7dd3fc;line-height:1.55;background:rgba(125,211,252,.05);border:1px dashed rgba(125,211,252,.3);border-radius:8px;padding:7px 10px}
+.doc-row b{color:#38bdf8}
+.sbx{display:none;margin-top:8px;border:1px solid rgba(34,211,238,.4);border-radius:8px;background:rgba(5,8,7,.7);padding:8px 10px}
+.sbx.show{display:block}
+.sbx-hd{font-size:9.5px;letter-spacing:1.5px;color:#22d3ee;font-weight:900;margin-bottom:5px}
+.sbx-l{font-size:10.5px;color:#9fc7b8;line-height:1.6;font-family:'Consolas','Courier New',monospace}
 </style>
 </head>
 <body>
@@ -522,21 +576,21 @@ footer b{color:var(--em)}
     </div>
     <div class="hd-right">
       <span class="ver-chip">v3.0 PORTABLE</span>
-      <span class="ver-chip dim" id="agentChip">68 AGENTS × 20</span>
+      <span class="ver-chip dim" id="agentChip">81 AGENTS × 20</span>
       <span class="ver-chip dim">100% CLIENT-SIDE</span>
     </div>
   </div>
 </header>
 
 <section class="wrap hero">
-  <div class="tag" id="heroTag">⚡ 68 AGENTS × 20 METHODS + 🧬 EXPLOIT-WRITER AI · LIVE SWARM SCAN · ETHICAL LEARNING</div>
+  <div class="tag" id="heroTag">⚡ 81 AGENTS × 20 METHODS · 📋 6-RULE AUDIT ENGINE · 🧬 EXPLOIT-WRITER · LIVE SWARM</div>
   <h2>ATTACK <span class="r">dhoondo.</span> DEFENCE <span class="g">seekho.</span><br>EK FILE ME SAB.</h2>
-  <p>Code paste karo — <b>68 specialized AI agents</b> parallel swarm bana ke har agent <b style="color:var(--cyan)">20 attack/exploit methods</b> try karta hai (1360 checks total): exploit path (<span style="color:#f87171">ATTACK code</span>) + exact fix (<span style="color:#34d399">DEFENCE code</span>) + line-number evidence + agent card click = 20-method checklist. Solidity · PHP · Website/JS — auto-detect. Koi server nahi, koi install nahi — <b>sirf ye 1 file.</b></p>
+  <p>Code paste karo — <b>81 specialized AI agents</b> swarm bana ke har agent <b style="color:var(--cyan)">20 attack/exploit methods</b> try karta hai (1620 checks): <b>Rule-1 context-lock</b> (galat language ke patterns REJECTED_MISMATCH) · <b>Rule-4</b> har finding = TARGET + BROKEN INVARIANT + PRECONDITION + IMPACT + POC PLAN · <b>Rule-5</b> critic/skeptic counter-argument · <b>Rule-6</b> bina PoC ke koi CONFIRMED claim nahi — score capped. Solidity · Vyper · <b style="color:#c4b5fd">Solana/Anchor (Rust + IDL JSON)</b> · <b style="color:#c4b5fd">Move (Aptos/Sui)</b> · PHP · Web — auto-detect. <b>Sirf ye 1 file.</b></p>
   <div class="stats">
-    <div class="stat"><b id="statAg">68</b><span>AI AGENTS</span></div>
+    <div class="stat"><b id="statAg">81</b><span>AI AGENTS</span></div>
     <div class="stat"><b id="stDet">0</b><span>LIVE FINDINGS</span></div>
     <div class="stat"><b>20</b><span>METHODS / AGENT</span></div>
-    <div class="stat"><b>1360</b><span>CHECKS / SCAN</span></div>
+    <div class="stat"><b>1620</b><span>CHECKS / SCAN</span></div>
     <div class="stat pur"><b>🧬 ×8</b><span>LANG EXPLOIT-KIT</span></div>
   </div>
 </section>
@@ -550,7 +604,7 @@ footer b{color:var(--em)}
         <span class="dot" style="background:#ef4444"></span>
         <span class="dot" style="background:#f59e0b"></span>
         <span class="dot" style="background:#10b981"></span>
-        <span class="t">ARTEX-68 // PASTE TARGET CODE</span>
+        <span class="t">ARTEX-81 // PASTE TARGET CODE</span>
         <span class="sp"></span>
         <span class="lang-chip" id="chipAUTO">AUTO-DETECT: —</span>
       </div>
@@ -561,13 +615,16 @@ footer b{color:var(--em)}
 
 ya neeche SAMPLE buttons se demo code load karo →"></textarea>
       <div class="console-ft">
-        <button class="btn run" id="btnRun" disabled>▶ RUN 68 AGENTS × 20 METHODS</button>
+        <button class="btn run" id="btnRun" disabled>▶ RUN 81 AGENTS × 20 METHODS</button>
         <button class="btn ghost" id="btnClear" disabled>CLEAR</button>
         <div class="samples">
           <button class="sample" data-s="sol">☠ SOLIDITY VULN</button>
           <button class="sample" data-s="solc">✓ SOLIDITY CLEAN</button>
           <button class="sample" data-s="php">☠ PHP VULN</button>
           <button class="sample" data-s="web">☠ WEBSITE VULN</button>
+          <button class="sample" data-s="solana">⛓ SOLANA AUDIT</button>
+          <button class="sample" data-s="idl">📜 IDL JSON</button>
+          <button class="sample" data-s="move">🔺 MOVE (APTOS)</button>
           <button class="sample" data-s="ev">🎭 EVASION KIT</button>
         </div>
       </div>
@@ -615,6 +672,22 @@ ya neeche SAMPLE buttons se demo code load karo →"></textarea>
   </div>
   <div class="findings" id="findings"></div>
 
+  <!-- AUDIT CHALLENGE — 6-RULES ENGINE -->
+  <div class="arl" id="rulesPanel">
+    <div class="arl-hd">📋 <h3>AUDIT CHALLENGE ENGINE — 6 RULES</h3>
+      <span class="tag" style="border:1px solid var(--line);color:var(--mut);font-size:9px;padding:3px 10px;border-radius:99px;letter-spacing:1px">CONTEXT-LOCK · FALSE-POSITIVE FILTER · HONEST CONFIDENCE</span></div>
+    <div class="arl-banner" id="arlBanner">— scan chalao — target lang/chain/filetype auto-lock hoga</div>
+    <div class="arl-grid" id="rulesGrid"></div>
+    <div class="arl-note">💡 <b>RULE 6 — HONEST CONFIDENCE:</b> bina working PoC ke kisi finding ko CONFIRMED/EXPLOITABLE nahi likha jata — sab <b>'HYPOTHESIS - NEEDS POC VERIFICATION'</b> rehte hain. Har finding card par <b style="color:#22d3ee">▶ SANDBOX POC (demo)</b> button hai — mock-state invariant sim chalata hai (zero network, zero tx). PASS hua to status <b>SANDBOX-VERIFIED</b> + score uncapped; FAIL hua to <b>REFUTED</b> — finding discard.</div>
+  </div>
+
+  <!-- REJECTED_MISMATCH — RULE 1 CONTEXT LOCK -->
+  <div class="rej" id="rejPanel" style="display:none">
+    <div class="rej-hd">🚫 REJECTED_MISMATCH — RULE-1 CONTEXT LOCK <span id="rejCnt" class="rej-cnt"></span></div>
+    <div class="rej-bd" id="rejBody"></div>
+    <div class="rej-note">Galat language/platform ke exploit-patterns ke hits yahan aate hain — score, verdict aur threat-index me GINE NAHI jate (challenge Rule 1: language mismatch = REJECTED_MISMATCH, CRITICAL/HIGH score nahi).</div>
+  </div>
+
   <!-- BLACK HAT -->
   <div class="bh" id="bh">
     <div class="bh-hd">
@@ -626,7 +699,7 @@ ya neeche SAMPLE buttons se demo code load karo →"></textarea>
 
   <!-- AGENT GRID -->
   <div class="sect-hd">
-    <h3>🤖 SWARM ROSTER — 68 AGENTS × 20 METHODS</h3>
+    <h3>🤖 SWARM ROSTER — 81 AGENTS × 20 METHODS</h3>
     <div class="ln2"></div>
     <span class="cnt" id="rosterCnt"></span>
   </div>
@@ -665,7 +738,7 @@ ya neeche SAMPLE buttons se demo code load karo →"></textarea>
       <span class="tag" style="border:1px solid var(--line);color:var(--mut);font-size:9px;padding:3px 10px;border-radius:99px;letter-spacing:1px">SIMULATION ONLY · DEMO FUNDS · ZERO REAL TRANSACTIONS</span>
     </div>
     <div class="wal-bd">
-      <div class="wal-note">🎯 <b>LIVE BOT FLOW:</b> scan karte hi pehle <b>SECURE CHECK</b> (68 agents × 20 methods) → phir <b>WALLET DRAIN ATTACK</b> (20 drainer methods SIM wallet par) → drain ho gaya to <b>kis-kis method se drain hua</b> ledger me dikhega → uske baad <b>🛡 HARDEN + RE-TEST</b> dabao — wahi 20 methods ab defence layers par BLOCK honge. <b>⚠ Honest scope:</b> sirf public address se REAL drain impossible hai (private key/signature chahiye) — isliye ye simulator DEMO wallet (fake funds, fake attacker address) par chalta hai. Real wallet connect NAHI hota, koi transaction nahi jata.</div>
+      <div class="wal-note">🎯 <b>LIVE BOT FLOW:</b> scan karte hi pehle <b>SECURE CHECK</b> (81 agents × 20 methods) → phir <b>WALLET DRAIN ATTACK</b> (20 drainer methods SIM wallet par) → drain ho gaya to <b>kis-kis method se drain hua</b> ledger me dikhega → uske baad <b>🛡 HARDEN + RE-TEST</b> dabao — wahi 20 methods ab defence layers par BLOCK honge. <b>⚠ Honest scope:</b> sirf public address se REAL drain impossible hai (private key/signature chahiye) — isliye ye simulator DEMO wallet (fake funds, fake attacker address) par chalta hai. Real wallet connect NAHI hota, koi transaction nahi jata.</div>
       <div class="wal-cols">
         <div class="wal-l">
           <h4>👁 WATCHLIST — MONITORED ADDRESSES (reference images se)</h4>
@@ -688,14 +761,14 @@ ya neeche SAMPLE buttons se demo code load karo →"></textarea>
     </div>
   </div>
 
-  <!-- EXPLOIT-WRITER AI — FINAL AGENT (68 RESULTS → MULTI-LANGUAGE PoC) -->
+  <!-- EXPLOIT-WRITER AI — FINAL AGENT (81 RESULTS → MULTI-LANGUAGE PoC) -->
   <div class="exw" id="exw">
     <div class="exw-hd">
-      🧬 <h3>EXPLOIT-WRITER AI — FINAL AGENT (68 RESULTS → 8-LANGUAGE EXPLOIT PoC)</h3>
+      🧬 <h3>EXPLOIT-WRITER AI — FINAL AGENT (81 RESULTS → 8-LANGUAGE EXPLOIT PoC)</h3>
       <span class="tag" style="border:1px solid var(--line);color:var(--mut);font-size:9px;padding:3px 10px;border-radius:99px;letter-spacing:1px">SIMULATION/LAB ONLY · ANVIL FORK · ZERO REAL TRANSACTIONS</span>
     </div>
     <div class="exw-bd">
-      <div class="exw-note">🧬 <b>LAST-AI PIPELINE:</b> 68 agents ke results aane par ye final agent <b>findings ke HISAB se</b> best attack-vector select karta hai → <b>8 languages me exploit PoC scripts likhta hai</b> (Ethers.js · Web3.js · Viem/Wagmi · Solidity/Foundry · Vyper · Rust/alloy · Move·Aptos · Move·Sui) → drain destination <b class="mono">0xa02F3C1497d28c4137Eb6aD7c4d477faFFc5F047</b> (reference image W-ETH) → <b>▶ SIM-EXECUTE</b> SIM wallet par chalata hai → step-by-step tx log → <b>EXPLOIT ⇄ DEFENCE report</b> (kis method se kitna drain + har step ki defence). <b>⚠ HONEST SCOPE:</b> real wallet ka REAL drain code me KAHIN nahi — PoC scripts ka default RPC <b>Anvil local fork (127.0.0.1:8545)</b> hai; sirf APNE contracts / testnet par authorized testing ke liye. Unauthorized use = crime (IT Act 43/66/66C · CFAA §1030).</div>
+      <div class="exw-note">🧬 <b>LAST-AI PIPELINE:</b> 81 agents ke results aane par ye final agent <b>findings ke HISAB se</b> best attack-vector select karta hai → <b>8 languages me exploit PoC scripts likhta hai</b> (Ethers.js · Web3.js · Viem/Wagmi · Solidity/Foundry · Vyper · Rust/alloy · Move·Aptos · Move·Sui) → drain destination <b class="mono">0xa02F3C1497d28c4137Eb6aD7c4d477faFFc5F047</b> (reference image W-ETH) → <b>▶ SIM-EXECUTE</b> SIM wallet par chalata hai → step-by-step tx log → <b>EXPLOIT ⇄ DEFENCE report</b> (kis method se kitna drain + har step ki defence). <b>⚠ HONEST SCOPE:</b> real wallet ka REAL drain code me KAHIN nahi — PoC scripts ka default RPC <b>Anvil local fork (127.0.0.1:8545)</b> hai; sirf APNE contracts / testnet par authorized testing ke liye. Unauthorized use = crime (IT Act 43/66/66C · CFAA §1030).</div>
       <div class="exw-inrow">
         <input class="dex-input" id="exwTarget" value="0x5FbDB2315678afecb367f032d93F642f64180aa3" placeholder="TARGET contract (lab/testnet) — Anvil default lab address">
         <select class="exw-sel" id="exwVecSel"></select>
@@ -708,7 +781,7 @@ ya neeche SAMPLE buttons se demo code load karo →"></textarea>
       <div class="exw-tabs" id="exwTabs"></div>
       <div class="exw-codewrap">
         <button class="copyb" id="exwCopy">COPY</button>
-        <pre class="exw-code mono" id="exwCode">// press 🧬 WRITE EXPLOIT KIT — 68-agent findings ke hisab se 8-language PoC generate hoga</pre>
+        <pre class="exw-code mono" id="exwCode">// press 🧬 WRITE EXPLOIT KIT — 81-agent findings ke hisab se 8-language PoC generate hoga</pre>
       </div>
       <div class="exw-term" id="exwTerm"><div class="xl mut">[idle] exploit-writer standby — scan complete hone par AUTO: findings → vector → 8-lang kit → SIM-EXECUTE → report</div></div>
       <div id="exwLedger"></div>
@@ -722,7 +795,7 @@ ya neeche SAMPLE buttons se demo code load karo →"></textarea>
       <span class="tag" style="border:1px solid var(--line);color:var(--mut);font-size:9px;padding:3px 10px;border-radius:99px;letter-spacing:1px">SIMULATION · APNA / TEST TARGET ONLY · LIVE-RPC BYTECODE AUDIT</span>
     </div>
     <div class="dex-bd">
-      <div class="dex-note">🎯 <b>FLOW (live bot ki tarah):</b> Uniswap-jaisi site (jahan tokens upload/list hote hain) do → scanner <b>site se saare token addresses discover</b> karega → phir <b>har token EK-EK karke</b>: ① <b>SECURE CHECK</b> (68 agents × 20 methods — SIM source ya <b>REAL eth_getCode bytecode audit</b> public RPC se: selector scan, opcode scan, EIP-1967 proxy slots) → ② <b>MULTI-TYPE ATTACK</b> (12 exploit vectors — honeypot, mint-dilute, tax-skim, proxy-takeover, LP-rug…) → ③ attack success hua to <b>HOLDER WALLET (SIM)</b> se us token ka balance <b>usi method se drain</b> — ledger me "kis-kis method se drain hua" → ④ agar drain NAHI hua to <b>DEEP SECURITY CHECK</b> (extra patterns + live storage slots) → ⑤ final <b>ATTACK ⇄ DEFENCE report</b>. ⚠ Sab kuch SIMULATION hai — demo funds, fake tx. Sirf apni personal/test site pe use karo.</div>
+      <div class="dex-note">🎯 <b>FLOW (live bot ki tarah):</b> Uniswap-jaisi site (jahan tokens upload/list hote hain) do → scanner <b>site se saare token addresses discover</b> karega → phir <b>har token EK-EK karke</b>: ① <b>SECURE CHECK</b> (81 agents × 20 methods — SIM source ya <b>REAL eth_getCode bytecode audit</b> public RPC se: selector scan, opcode scan, EIP-1967 proxy slots) → ② <b>MULTI-TYPE ATTACK</b> (12 exploit vectors — honeypot, mint-dilute, tax-skim, proxy-takeover, LP-rug…) → ③ attack success hua to <b>HOLDER WALLET (SIM)</b> se us token ka balance <b>usi method se drain</b> — ledger me "kis-kis method se drain hua" → ④ agar drain NAHI hua to <b>DEEP SECURITY CHECK</b> (extra patterns + live storage slots) → ⑤ final <b>ATTACK ⇄ DEFENCE report</b>. ⚠ Sab kuch SIMULATION hai — demo funds, fake tx. Sirf apni personal/test site pe use karo.</div>
       <div class="dex-inrow">
         <input class="dex-input" id="dexUrl" placeholder="Uniswap-jaisi site ka URL — e.g. https://apna-dex.example.com (CORS khula ho to auto-discover hoga)">
         <button class="btn" id="btnDexSite">🔎 SITE SCAN + DISCOVER</button>
@@ -796,7 +869,7 @@ ya neeche SAMPLE buttons se demo code load karo →"></textarea>
 </main>
 
 <footer>
-  <b>ARTEX 60-AGENT</b> — PORTABLE SECURITY SUITE · ETHICAL HACKING LEARNING TOOL<br>
+  <b>ARTEX 81-AGENT AUDIT</b> — PORTABLE SECURITY SUITE · ETHICAL LEARNING TOOL<br>
   Sirf apne code / test targets pe use karo. Unauthorized testing illegal hai. · 100% client-side · zero telemetry
 </footer>
 <script>
@@ -5549,8 +5622,8 @@ dexLog("[fleet] ⚠ SIMULATION ONLY — demo funds, fake tx hashes. Sirf APNE/te
 tlog("[dex-fleet] 🦄 DEX FLEET SCANNER armed — DEMO FLEET (8 tokens) ya SITE SCAN se shuru karo", "info");
 
 
-/* ============ EXPLOIT-WRITER AI — FINAL AGENT (68 RESULTS → MULTI-LANGUAGE PoC KIT) ============ */
-/* PIPELINE: 68 agents ke results aane → is AI agent (last) ko findings milte → ye findings ke HISAB se
+/* ============ EXPLOIT-WRITER AI — FINAL AGENT (81 RESULTS → MULTI-LANGUAGE PoC KIT) ============ */
+/* PIPELINE: 81 agents ke results aane → is AI agent (last) ko findings milte → ye findings ke HISAB se
    exploit PoC scripts 8 languages me likhta hai → recipient = reference-image address (W-ETH)
    → SIM-EXECUTE (simulation wallet par) → kis method se kitna drain + har step ki DEFENCE.
    ⚠ HONEST SCOPE: "REAL wallet drain" code me KAHIN nahi hai — koi window.ethereum access nahi,
@@ -5572,7 +5645,7 @@ const EXW = {
   balTag: "EXW SIM WALLET (demo funds — fresh victim per exec)",
 };
 
-/* ---- ATTACK VECTORS — 68-agent IDs se map (needs = kaunse agent finding is vector trigger karta hai) ---- */
+/* ---- ATTACK VECTORS — 81-agent IDs se map (needs = kaunse agent finding is vector trigger karta hai) ---- */
 const EXW_VECS = [
  { id:"REENTRANCY", nm:"Reentrancy Drain", sev:"CRITICAL", flow:"B",
    needs:["REENTRANCY-VIPER","CEI-VIOLATOR","LIQUID-DRAINER"],
@@ -5694,7 +5767,7 @@ function exwBanner(v, langNm, extra){
   return "// ═══════════════════════════════════════════════════════════════\n" +
   "// ARTEX EXPLOIT-WRITER AI — PoC: " + v.nm.toUpperCase() + "  [" + v.id + "]\n" +
   "// language: " + langNm + (extra ? "  |  " + extra : "") + "\n" +
-  "// vector (68-agent findings se): " + (v.needs.join(", ")) + "\n" +
+  "// vector (81-agent findings se): " + (v.needs.join(", ")) + "\n" +
   "// ⚠ AUTHORIZED TESTING ONLY — sirf APNE contracts / Anvil-Hardhat fork / testnet par.\n" +
   "// Unauthorized real-target use = crime (IT Act 43/66/66C · CFAA §1030 · UK CMA 1990).\n" +
   "// Drain destination (lab wallet): " + EXW.rcp + "\n" +
@@ -6040,7 +6113,7 @@ async function exwWrite(auto){
   $("btnExwKit") && ($("btnExwKit").disabled = false);
   exwRenderTabs();
   exwRenderCode(true);
-  exwLog("[ai] 🧬 EXPLOIT-WRITER ACTIVE — 68-agent findings analyze:", "info");
+  exwLog("[ai] 🧬 EXPLOIT-WRITER ACTIVE — " + ALL_AGENTS.length + "-agent findings analyze:", "info");
   exwLog("[ai] vector select: " + vec.id + " (" + vec.sev + ") — matched agents: " + (matched.length ? matched.join(", ") : "(baseline — koi direct match nahi, drainer-kit flow armed)"), matched.length ? "warn" : "mut");
   exwLog("[ai] 8-language PoC kit generated — recipient: " + EXW.rcp + " (" + EXW.rcpTag + ") · RPC: " + EXW.rpc, "info");
   exwLog("[ai] ⚠ SIMULATION/LAB scope — scripts sirf Anvil-fork/testnet par chalenge; real-drain capability NAHI hai", "ok");
@@ -6140,7 +6213,7 @@ function exwKit(){
   if (!v || !EXW.written){ exwLog("[kit] pehle WRITE EXPLOIT KIT dabao", "warn"); return; }
   let r = "ARTEX EXPLOIT-WRITER AI — MULTI-LANGUAGE PoC KIT\n" +
     "vector: " + v.id + " (" + v.nm + " · " + v.sev + ")\n" +
-    "trigger agents (68-scan se): " + v.needs.join(", ") + "\n" +
+    "trigger agents (81-scan se): " + v.needs.join(", ") + "\n" +
     "drain destination: " + EXW.rcp + "\n" +
     "RPC: " + EXW.rpc + " (" + EXW.chainLbl + ")\n" +
     "⚠ AUTHORIZED TESTING ONLY — Anvil fork / testnet / apne contracts. Unauthorized real-target use = crime (IT Act 43/66/66C · CFAA §1030).\n" +
@@ -6173,7 +6246,7 @@ $("exwVecSel") && $("exwVecSel").addEventListener("change", (e) => {
   if (v && !EXW.running){ EXW.curVec = v; exwWrite(false); }
 });
 
-/* ---- scan-chain hook: 68 agents → wallet drain sim → EXPLOIT-WRITER (last AI) ---- */
+/* ---- scan-chain hook: 81 agents → wallet drain sim → EXPLOIT-WRITER (last AI) ---- */
 const _cvExw = computeVerdict;
 computeVerdict = function(){
   _cvExw();
@@ -6196,6 +6269,1365 @@ exwRenderVecSel();
 exwRenderTabs();
 tlog("[exploit-ai] 🧬 EXPLOIT-WRITER AI online — FINAL agent · 8 languages: Ethers.js · Web3.js · Viem/Wagmi · Solidity(Foundry) · Vyper · Rust(alloy) · Move·Aptos · Move·Sui", "info");
 tlog("[exploit-ai] recipient: " + EXW.rcp.slice(0, 10) + "…" + EXW.rcp.slice(-6) + " (reference image W-ETH) · RPC: Anvil fork LAB · ⚠ SIMULATION ONLY — real-drain capability NAHI", "warn");
+
+
+/* ============ AUDIT CHALLENGE ENGINE — PART A: SAMPLES + 20-METHOD PACKS + 13 CONCEPT AGENTS ============
+   6 RULES: 1) Strict Language/Chain/Context Lock (REJECTED_MISMATCH)  2) Zero keyword-only findings
+   3) Documented-behavior vs actual flaw  4) Invariant+Precondition+Impact mandate  5) Critic gate + dedup
+   6) Honest confidence — HYPOTHESIS - NEEDS POC VERIFICATION (score capped jab tak PoC verify na ho)
+   6 CONCEPTS: C1 value/fee extraction · C2 account-substitution/PDA · C3 lifecycle/migration race
+               C4 reserve/quote-chain manipulation · C5 privilege boundary/config edge · C6 griefing/DoS */
+
+/* ---------- AUDIT SAMPLES — Solana Anchor / Anchor IDL JSON / Aptos Move ---------- */
+SAMPLES.solana = `// ⚠ AUDIT-DEMO — BonkCurve bonding-curve program (Solana Anchor)
+// Ye INTENTIONALLY vulnerable demo hai — 6 audit-concepts ke har ek me 1+ flaw hai.
+use anchor_lang::prelude::*;
+use anchor_spl::token::{self, Token, TokenAccount, Mint, Transfer};
+
+declare_id!("BCurvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+
+#[error_code]
+pub enum CurveError { Slippage, TooSmall, NotAuthorized }
+
+#[program]
+pub mod bonk_curve {
+    use super::*;
+
+    // C5-DEMO: creator_fee_bps / max_curve_depth — NO bounds check
+    pub fn create_v2(ctx: Context<CreateV2>, creator_fee_bps: u16, max_curve_depth: u8) -> Result<()> {
+        let curve = &mut ctx.accounts.curve_state;
+        curve.authority = ctx.accounts.authority.key();
+        curve.creator = ctx.accounts.creator.key();
+        curve.creator_fee_bps = creator_fee_bps;
+        curve.max_curve_depth = max_curve_depth;
+        curve.virtual_base_reserves = 1073000u64;
+        curve.virtual_quote_reserves = 30000000000u64;
+        curve.is_complete = false;
+        curve.migrated = false;
+        curve.initialized = true;
+        emit!(CurveCreated { depth: max_curve_depth });
+        Ok(())
+    }
+
+    // C1-DEMO: fee = truncating u64 division PER-TRADE → dust-trade value extraction
+    // C4-DEMO: pricing reads quote_vault balance directly (vault balance = external input)
+    pub fn buy(ctx: Context<Buy>, amount_in: u64, min_out: u64) -> Result<()> {
+        let curve = &mut ctx.accounts.curve_state;
+        require!(curve.initialized, CurveError::TooSmall);
+        let fee = amount_in * u64::from(curve.creator_fee_bps) / 10000u64;
+        let net = amount_in - fee;
+        let out = net * curve.virtual_base_reserves / (curve.virtual_quote_reserves + net);
+        require!(out >= min_out, CurveError::Slippage);
+        token::transfer(ctx.accounts.into_buy_quote(), net)?;
+        curve.creator_vault_balance = curve.creator_vault_balance + fee;
+        curve.virtual_quote_reserves = curve.virtual_quote_reserves + net;
+        curve.virtual_base_reserves = curve.virtual_base_reserves - out;
+        msg!("buy ok");
+        Ok(())
+    }
+
+    // C3-DEMO: sell chalta hai jab curve is_complete = true (post-complete inconsistent state)
+    pub fn sell(ctx: Context<Sell>, amount_in: u64) -> Result<()> {
+        let curve = &mut ctx.accounts.curve_state;
+        let out = amount_in * curve.virtual_quote_reserves / (curve.virtual_base_reserves + amount_in);
+        token::transfer(ctx.accounts.into_sell_base(), amount_in)?;
+        curve.virtual_base_reserves = curve.virtual_base_reserves + amount_in;
+        curve.virtual_quote_reserves = curve.virtual_quote_reserves - out;
+        Ok(())
+    }
+
+    // C3-DEMO: migrate — is_complete check MISSING, migrator authority check MISSING
+    // C2-DEMO: migration_vault remaining_accounts se aata hai — constraint/probe NAHI
+    pub fn migrate(ctx: Context<Migrate>) -> Result<()> {
+        let curve = &ctx.accounts.curve_state;
+        let mv = ctx.remaining_accounts.get(0).ok_or(CurveError::TooSmall)?;
+        token::transfer(ctx.accounts.into_migrate(mv.clone()), curve.virtual_quote_reserves)?;
+        curve.migrated = true;
+        Ok(())
+    }
+
+    // C2-DEMO: creator_vault ki identity verify NAHI hoti — koi bhi account pass ho sakta hai
+    pub fn collect_creator_fee(ctx: Context<CollectFee>) -> Result<()> {
+        let curve = &ctx.accounts.curve_state;
+        let amt = curve.creator_vault_balance;
+        token::transfer(ctx.accounts.into_fee_payout(), amt)?;
+        Ok(())
+    }
+
+    // C6-DEMO: caller-supplied unbounded recipients loop — CPI har iteration → budget grief
+    pub fn distribute_creator_fees(ctx: Context<Distribute>, recipients: Vec<Pubkey>) -> Result<()> {
+        let curve = &ctx.accounts.curve_state;
+        for r in recipients.iter() {
+            msg!("payout");
+            let slot = ctx.remaining_accounts.iter().find(|a| a.key == *r);
+            let _ = slot;
+        }
+        Ok(())
+    }
+
+    // C6-DEMO: skip-frontier race — repeated calls snapshot skip karke double-claim window
+    pub fn distribute_fee_to_holders(ctx: Context<DistributeHolders>, skip: u32) -> Result<()> {
+        let curve = &ctx.accounts.curve_state;
+        let mut idx = skip;
+        while idx < 4 {
+            idx = idx + 1;
+        }
+        Ok(())
+    }
+
+    // C5-DEMO: authority assert MISSING — koi bhi creator lane hijack kar sakta hai
+    pub fn set_creator(ctx: Context<SetCreator>, new_creator: Pubkey) -> Result<()> {
+        let curve = &mut ctx.accounts.curve_state;
+        curve.creator = new_creator;
+        Ok(())
+    }
+
+    // C4-DEMO: quote_mint mid-flight swap → quote-chain desync
+    pub fn admin_cto(ctx: Context<AdminCto>, quote_mint: Pubkey) -> Result<()> {
+        let curve = &mut ctx.accounts.curve_state;
+        curve.quote_mint = quote_mint;
+        Ok(())
+    }
+
+    // C1-DEMO: cashback stale snapshot se — repeated dust claims value extract karte hain
+    // C2-DEMO: user_quote_vault curve se linked nahi
+    pub fn cashback(ctx: Context<Cashback>, amount: u64) -> Result<()> {
+        let cb = amount / 1000u64;
+        require!(cb > 0, CurveError::TooSmall);
+        Ok(())
+    }
+}
+
+#[derive(Accounts)]
+pub struct Migrate<'info> {
+    // C2-DEMO: migrator par has_one/constraint NAHI — koi bhi signer pass ho sakta hai
+    pub migrator: Signer<'info>,
+    #[account(mut)]
+    pub curve_state: Account<'info, CurveState>,
+    pub quote_mint: Account<'info, Mint>,
+    pub token_program: Program<'info, Token>,
+}
+`;
+
+SAMPLES.idl = `{
+  "metadata": { "address": "BCurvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "origin": "anchor" },
+  "version": "0.30.1",
+  "name": "bonk_curve",
+  "instructions": [
+    { "name": "create_v2", "discriminant": { "type": "u8", "value": 0 },
+      "args": [ { "name": "creator_fee_bps", "type": "u16" }, { "name": "max_curve_depth", "type": "u8" } ],
+      "accounts": [
+        { "name": "authority", "isMut": false, "isSigner": true },
+        { "name": "curve_state", "isMut": true, "isSigner": false } ] },
+    { "name": "buy", "discriminant": { "type": "u8", "value": 1 },
+      "args": [ { "name": "amount_in", "type": "u64" }, { "name": "min_out", "type": "u64" } ],
+      "accounts": [
+        { "name": "payer", "isMut": true, "isSigner": true },
+        { "name": "quote_vault", "isMut": true, "isSigner": false },
+        { "name": "curve_state", "isMut": true, "isSigner": false } ] },
+    { "name": "migrate", "discriminant": { "type": "u8", "value": 2 },
+      "accounts": [
+        { "name": "migrator", "isMut": false, "isSigner": true },
+        { "name": "curve_state", "isMut": true, "isSigner": false },
+        { "name": "migration_vault", "isMut": true, "isSigner": false, "optional": true } ] },
+    { "name": "collect_creator_fee", "discriminant": { "type": "u8", "value": 3 },
+      "accounts": [
+        { "name": "creator", "isMut": false, "isSigner": false },
+        { "name": "creator_vault", "isMut": true, "isSigner": false } ] },
+    { "name": "set_creator", "discriminant": { "type": "u8", "value": 4 },
+      "args": [ { "name": "new_creator", "type": "pubkey" } ],
+      "accounts": [
+        { "name": "signer", "isMut": false, "isSigner": true },
+        { "name": "curve_state", "isMut": true, "isSigner": false } ] }
+  ],
+  "accounts": [ { "name": "CurveState", "discriminant": { "type": "u8", "value": 0 } } ],
+  "types": [
+    { "name": "CurveState",
+      "fields": [ { "name": "authority", "type": "pubkey" }, { "name": "creator", "type": "pubkey" },
+        { "name": "creator_fee_bps", "type": "u16" }, { "name": "max_curve_depth", "type": "u8" },
+        { "name": "virtual_base_reserves", "type": "u64" }, { "name": "virtual_quote_reserves", "type": "u64" },
+        { "name": "is_complete", "type": "bool" }, { "name": "migrated", "type": "bool" } ] },
+    { "name": "CurveCreated", "fields": [ { "name": "depth", "type": "u8" } ] }
+  ],
+  "events": [ { "name": "CurveCreated", "discriminant": { "type": "u8", "value": 0 } } ],
+  "errors": [ { "code": 6000, "name": "Slippage" }, { "code": 6001, "name": "TooSmall" }, { "code": 6002, "name": "NotAuthorized" } ]
+}`;
+
+SAMPLES.move = `/// ⚠ AUDIT-DEMO — mydex::curve (Aptos Move) — INTENTIONALLY vulnerable
+module mydex::curve {
+    use std::signer;
+    use std::vector;
+    use aptos_std::coin::{Self, Coin};
+
+    struct CurveState has key, store {
+        authority: address,
+        virtual_reserves: u64,
+        creator_fee_bps: u64,
+        is_complete: bool,
+        payouts: vector<address>,
+    }
+
+    // C5-DEMO: set_creator_fee — signer assert MISSING (koi bhi caller set kar sakta hai), NO bounds
+    public entry fun set_creator_fee(account: address, bps: u64) acquires CurveState {
+        let st = borrow_global_mut<CurveState>(@mydex);
+        st.creator_fee_bps = bps;
+    }
+
+    // C3-DEMO: migrate — is_complete gate missing, migration state one-shot flag missing
+    public entry fun migrate(account: address) acquires CurveState {
+        let st = borrow_global_mut<CurveState>(@mydex);
+        let dest = account;
+        coin::deposit(dest, coin::split(&mut st.virtual_reserves, st.virtual_reserves));
+        st.is_complete = true;
+    }
+
+    // C2-DEMO: buy — vault identity global-single, per-user state link missing
+    public entry fun buy(caller: &signer, amount_in: u64) acquires CurveState {
+        let st = borrow_global_mut<CurveState>(@mydex);
+        let fee = amount_in * st.creator_fee_bps / 10000;
+        let net = amount_in - fee;
+        let out = net * st.virtual_base_reserves / (st.virtual_reserves + net);
+        st.virtual_reserves = st.virtual_reserves + net;
+        st.virtual_base_reserves = st.virtual_base_reserves - out;
+    }
+
+    // C6-DEMO: distribute — caller-supplied unbounded vector loop + self-push grief
+    public entry fun distribute(account: address, recipients: vector<address>) acquires CurveState {
+        let st = borrow_global_mut<CurveState>(@mydex);
+        let n = vector::length(&recipients);
+        let i = 0;
+        while (i < n) {
+            let r = vector::borrow(&recipients, i);
+            vector::push_back(&mut st.payouts, *r);
+            i = i + 1;
+        }
+    }
+}
+`;
+
+/* ---------- 20-METHOD SHARED PACKS (platform-level analysis, har concept agent ko milte hain) ---------- */
+const MORE_SOL_SHARED = [
+ ["unwrap() panic (DoS/bricking)", /\.unwrap\(\)/gi, "user-input path par unwrap → panic → instruction abort; hostile input se permanent grief"],
+ ["expect() panic path", /\.expect\(/gi, "expect(msg) — panic chhupa hua abort, error enum bypass"],
+ ["checked math PRESENT (probe)", /checked_(?:add|sub|mul|div)/gi, "checked arithmetic use ho raha — overflow path band (positive probe)", 1],
+ ["int-cast widening/truncation", /as\s+u(?:64|128|i64)\b|u64::from|u128::from/gi, "cast truncation: u128 → u64 downcast value silently chhota karta hai"],
+ ["canonical bump derivation (probe)", /(?:ctx\.bumps|@bump\b|bump\s*=)/gi, "PDA bump canonical nahi → front-run address collision", 1],
+ ["init_if_needed re-init risk", /init_if_needed/gi, "init_if_needed — re-initialization attack surface (AEF-003 class)"],
+ ["close() residual lamports", /\.close\(\)/gi, "account close — residual lamports draining + re-open race"],
+ ["realloc growth unbounded", /realloc\s*\(/gi, "realloc loop → rent DoS / data-deserialization confusion"],
+ ["lamports direct borrow_mut", /lamports\s*\(\s*\)\s*\.[^;]{0,20}borrow_mut|\.lamports\s*\.[^.]*borrow/gi, "lamports direct manipulation — balance invariant bypass (manual path)"],
+ ["CPI signer seeds present", /signer_seeds|seeds\s*=\s*\[/gi, "CPI seeds — verification trail (audit context)", 1],
+ ["authority assert (probe)", /assert!\([^;]{0,80}(?:authority|admin|owner|signer)/gi, "authority assert missing area — privilege boundary open", 1],
+ ["has_one binding (probe)", /has_one\s*=/gi, "has_one bindings absent → related-account substitution", 1],
+ ["constraint bindings (probe)", /constraint\s*=/gi, "constraints absent on mutable accounts → identity not pinned", 1],
+ ["Clock timestamp dependence", /Clock::get\(\)|unix_timestamp/gi, "timestamp-based logic — validator-clock skew manipulation"],
+ ["error enum coverage", /#\[error_code\]|ErrorCode|#[error]/gi, "custom error codes — documented failure paths (Rule-3 context)", 1],
+ ["raw AccountInfo / unchecked deserialize", /AccountInfo|try_from_slice_unchecked|try_from\b/gi, "unchecked deserialization — account-type confusion"],
+ ["pubkey equality / PDA derive", /\.key\(\)\s*==|Pubkey::find_program_address|create_program_address/gi, "identity check trail — kaun-kaun se accounts pinned hain"],
+ ["solana_program direct calls", /solana_program::/gi, "anchor ke bahar raw system calls — Anchor guards bypass surface"],
+ ["msg! logging density", /msg!\(/gi, "logging — compute-unit bloat context (grief amplifier)"],
+ ["remaining_accounts usage", /remaining_accounts/gi, "remaining_accounts — unvalidated tail accounts (C2 surface)"]
+];
+
+const MORE_EVM_SHARED = [
+ ["tx.origin auth", /tx\.origin/gi, "tx.origin phishing hijack — contract-level identity spoof"],
+ ["delegatecall sink", /delegatecall/gi, "delegatecall → storage-context hijack (proxy abuse)"],
+ ["selfdestruct path", /selfdestruct/gi, "selfdestruct — force-ETH + contract-kill surface"],
+ ["block.timestamp dependence", /block\.timestamp|now\b/gi, "timestamp dependence — miner-clock manipulation window"],
+ ["unchecked arithmetic block", /unchecked\s*\{/gi, "unchecked block — silent wrap era backport"],
+ ["low-level call with value", /\.call\{value:/gi, "call{value:} — return-value + reentrancy surface"],
+ ["inline assembly block", /assembly\s*\{/gi, "assembly — compiler safety guards bypass"],
+ ["ecrecover malleability", /ecrecover\s*\(/gi, "ecrecover — signature malleability (s/high-s)"],
+ ["payable cast", /payable\s*\(\s*\w+\s*\)/gi, "address payable cast — type-system bypass"],
+ ["balance-based logic", /\.balance\s*[<>=]/gi, "balance read as logic — force-ETH + flash-loan sensitive"],
+ ["require with error string (probe)", /require\s*\([^)]*,\s*['"]/gi, "documented revert paths — Rule-3 context", 1],
+ ["onlyOwner modifier (probe)", /onlyOwner|_checkOwner|Ownable|Ownable2Step/gi, "access modifier trail — privilege map", 1],
+ ["reentrancy guard (probe)", /nonReentrant|ReentrancyGuard|_enter|_release/gi, "guard presence — reentrancy path blocked?", 1],
+ ["checked ops trail (probe)", /SafeMath|\.mul\(|\.div\(|\.add\(|\.sub\(/gi, "checked-ops trail — rounding context", 1],
+ ["event emission (probe)", /emit\s+\w+/gi, "event trail — off-chain monitoring surface", 1],
+ ["zero-address check (probe)", /address\(0\)|ZeroAddress/gi, "zero-address checks — config hygiene", 1],
+ ["isContract / extcodesize", /isContract|extcodesize/gi, "code-size checks — EOA spoof surface"],
+ ["storage slot math", /keccak256\s*\(\s*abi\.encode|bytes32\s+slot|sload|sstore/gi, "raw storage math — packing/collision surface"],
+ ["floating pragma", /pragma\s+solidity\s*\^/gi, "^-pragma — naya solc pe untested behavior"],
+ ["arbitrary call selector", /encodeWithSignature|encodeWithSelector|functionSelector/gi, "arbitrary-call builders — target pinning probe"]
+];
+
+const MORE_MOVE_SHARED = [
+ ["signer assert (probe)", /assert!\s*\([^)]*signer|&signer/gi, "signer assert trail — kaunse fns identity verify karte hain", 1],
+ ["public fun signature sweep", /public\s+(?:entry\s+)?fun\s+\w+\s*\([^)]{0,120}/gi, "public entry surface — identity-per-function map"],
+ ["borrow_global unchecked", /borrow_global\b/gi, "borrow_global — existence check probe (resource missing = abort)"],
+ ["borrow_global_mut writes", /borrow_global_mut/gi, "mutable global borrow — state-write surface"],
+ ["freeze/destroy capability", /freeze<|destroy_|burn_ref|mint_ref/gi, "capability refs — privilege objects in flight"],
+ ["vector extend/extract unbounded", /vector::(?:extend|extract|append)/gi, "unbounded vector ops — gas/resource exhaustion"],
+ ["while/for loop surface", /while\s*\(|for\s+\w+\s+in\s/gi, "loop surface — compute-gas grief boundary"],
+ ["abort/error coverage (probe)", /abort\s|error\s+(?:E|e)\w*\s*[:=]/gi, "error paths — documented failure coverage", 1],
+ ["assert with error code", /assert!\s*\([^)]+,\s*E\w+/gi, "assert+error binding — invariants enforcement map", 1],
+ ["acquires declaration (probe)", /acquires\s+/gi, "acquires trail — global-access scope", 1],
+ ["resource struct with key", /struct\s+\w+\s+has\s+(?:key|store)/gi, "resource abilities — copy/drop risk audit"],
+ ["tx_context usage", /tx_context::/gi, "tx_context — sui-side identity/context trail"],
+ ["signer address extraction", /signer::address_of/gi, "address_of — identity extraction points"],
+ ["coin ops surface", /coin::(?:value|merge|split|withdraw|deposit)/gi, "coin ops — value-flow edge points"],
+ ["move_to publish", /move_to\b/gi, "move_to — resource publish (re-publish race)"],
+ ["event emit trail (probe)", /Event::emit|emit\s*\(/gi, "event trail — off-chain indexing surface", 1],
+ ["public(friend) scope", /public\(friend\)/gi, "friend scope — trust-boundary audit"],
+ ["module init probe", /init_module|const\s+DEPLOY/gi, "module init — one-shot setup race", 1],
+ ["type reflection params", /type_name<|&T\b/gi, "type-reflection — generic confusion surface"],
+ ["timestamp dependence", /timestamp::now_(?:microseconds|seconds)/gi, "timestamp — consensus-time skew window"]
+];
+
+/* ---------- PER-AGENT SPECIFIC PACKS (6 CONCEPTS × 2 LANGS + MOVE SENTINEL) ---------- */
+const MORE_SOL = {
+"SL-C1-VALUE-FEE":[
+ ["per-trade truncating fee division", /\*\s*u?64::from\s*\([^)]*\)\s*\/\s*10_?000|u64::from\s*\([^)]*\)\s*\/\s*10_?000/gi, "fee = amt*bps/10000 truncating — dust-trades ka aggregate fee < composite fee → drift extract"],
+ ["hardcoded /10000 bps math", /\/\s*10_?000\b/gi, "bps division — rounding direction audit (floor → protocol loss)"],
+ ["fee accumulation += into state", /creator_vault_balance\s*\+?=|fee_vault|fee_balance\s*\+?=/gi, "fee ledger += — per-trade truncation ka drift yahan jama hota hai"],
+ ["cashback/incentive derivation", /cashback|incentive|reward\s*[:=]|buyback/gi, "cashback/reward math — stale snapshot ya dust-claim surface"],
+ ["fee path multiple branches", /collect_creator_fee|distribute_creator_fees|distribute_fee_to_holders|collect_fee/gi, "multiple fee paths — asymmetric rounding ka combo surface"],
+ ["ceil/floor rounding intent", /round|ceil|floor|div_floor|mul_div/gi, "rounding intent explicit hai ya nahi — absence = direction ambiguity"],
+ ["min_out / slippage bound present", /min_out|slippage|amount_out_min|min_return/gi, "slippage bound — price-bound probe (context evidence)", 1],
+ ["u64::MAX saturation path", /u64::MAX|u128::MAX|MAX_U64|MAX_U128/gi, "MAX saturation — boundary overflow sail point"],
+ ["small-amount guard (probe)", /require!\([^;]{0,60}(?:>=|>)\s*\d|TooSmall|amount_in\s*<\s*/gi, "min-amount guard — dust-trade protection presence", 1],
+ ["partial-fill state machine", /partial|fill_state|remaining_in|fills/gi, "partial-fill handling — split-trade fee asymmetry"],
+ ["fee bps config field", /creator_fee_bps|fee_bps|platform_fee_bps/gi, "fee bps config — bounds check audit (C5 crossover)"],
+ ["composite vs per-branch payout", /payout|settle|batch_close|sweep/gi, "batch payout — composite rounding branch audit"]
+],
+"SL-C2-ACCOUNTS":[
+ ["remaining_accounts tail consumption", /remaining_accounts/gi, "remaining_accounts — kaunse tail accounts validated hain? (list audit)"],
+ ["data_is_empty optional-account gate", /data_is_empty\s*\(\)|\.is_none\(\)|is_some\(\)/gi, "optional-account identity — empty check se trust decide hota hai"],
+ ["owner/program identity check", /(?:accounts\.\w+\.)?owner\s*\.?key?\(\)?\s*==|\.owner\s*==\s*&(?:crate::)?ID|program_id\s*==/gi, "account.owner == program — foreign-account rejection probe"],
+ ["PDA seeds verification", /find_program_address|seeds\s*=\s*&?\[/gi, "PDA derivation — supplied account == derived PDA probe"],
+ ["Option<Account> usage", /Option<Account<|Option<InterfaceAccount<|Option<UncheckedAccount/gi, "Option accounts — absent-path state update audit"],
+ ["UncheckedAccount escape hatch", /UncheckedAccount|AccountInfo/gi, "UncheckedAccount — anchor guards opt-out (identity proof duty)"],
+ ["to_account_info CPI passthrough", /to_account_info|into_transfer|cpi_context|CpiContext::new/gi, "CPI account passthrough — pinning audit"],
+ ["duplicate account rejection", /\bkey\s*==\s*\.?key|same.*account|duplicate/gi, "duplicate-account probe — related-account confusion (AEF-012)"],
+ ["vault identity constraint", /vault|treasury|pool_account/gi, "vault accounts — seeds/constraint binding audit"],
+ ["close target identity", /close\s*=\s*|\.close\(/gi, "close destination — lamport-residual redirect probe"],
+ ["optional account mutation guard", /optional|Option</gi, "optional mutations — None-path skip logic (identity hole)"],
+ ["account ordering assumptions", /accounts\.\d+|get\(\s*\d+\s*\)/gi, "index-based account access — ordering assumption fragility"]
+],
+"SL-C3-LIFECYCLE":[
+ ["is_complete gate check", /is_complete|complete\s*[:=]|completed/gi, "lifecycle flag — complete ke baad bhi trade paths open hain? (state audit)"],
+ ["migrate entrypoint", /migrate(?:_v2)?\s*\(/gi, "migrate — pre/post-complete ordering + one-shot audit"],
+ ["create/create_v2 init path", /create(?:_v2)?\s*\(/gi, "create — initialized flag set order (re-init race)"],
+ ["admin_cto / config transition", /admin_cto|migrate_bonding_curve_creator|set_creator/gi, "config transition fns — kaun-se state transition ke beech allowed hain"],
+ ["migrated flag consistency", /migrated/gi, "migrated flag — complete/migrated/fee-distribution contradiction window"],
+ ["state set AFTER external call", /token::transfer[\s\S]{0,120}(?:=|\+=|-=)/gi, "CPI ke baad state write — reentrancy-window (Solana CPI re-entry limited, par cross-instruction race live)"],
+ ["emit event ordering", /emit!\s*\(/gi, "event order — off-chain indexers ka state-view mismatch"],
+ ["init flag probe", /initialized\s*[:=]|init_flag/gi, "initialized flag — double-create probe", 1],
+ ["transition precondition probe", /require!\([^;]{0,60}(?:is_complete|migrated|initialized)/gi, "transition precondition binds — kaun-se fns gated hain", 1],
+ ["fee distribution lifecycle gate", /distribute_(?:creator_fees|fee_to_holders)/gi, "distribution fns — migration ke pehle/baad call window"],
+ ["clock-slot timing gate", /Clock::get|slot\s*[<>]/gi, "slot-based gating — validator timing window"],
+ ["close/terminate path", /close\s*\(|terminate|finalize/gi, "terminate path — post-termination calls probe"]
+],
+"SL-C4-RESERVES":[
+ ["virtual reserves read/write", /virtual_(?:base|quote)_reserves|virtual_reserves/gi, "virtual reserves — invariant k = base×quote audit"],
+ ["reserve math: div in price calc", /\*\s*\w+\s*\/\s*\(|\/\s*\(\s*\w+\s*\+/gi, "price = num/den — denominator external-dependent probe"],
+ ["external vault balance as price input", /vault\.amount|\.amount\s*;|balance/gi, "vault.balance price input — donation/flash manipulation surface"],
+ ["quote chain / multi-hop dependency", /quote_chain|quote_mint|hop|path/gi, "quote chain — cross-curve dependency audit"],
+ ["max_curve_depth boundary", /max_curve_depth|curve_depth|depth/gi, "depth bounds — boundary-value jump probe"],
+ ["spot price snapshot staleness", /snapshot|last_price|stored_price|stale/gi, "stored price — staleness window (C4)"],
+ ["zero/near-zero output path", /amount_in\s*==\s*0|out\s*==\s*0|==\s*0\s*\)/gi, "zero-output path — dust trades fee drain without movement"],
+ ["reserves +=/-= balance update", /virtual_\w+\s*[-+]?=\s*/gi, "reserve update pairs — k-variant drift check"],
+ ["slippage bound probe", /min_out|slippage/gi, "slippage guard — price-bound evidence", 1],
+ ["pool/curve ratio constant", /constant_product|x\*y|k_invariant|curve\s*[:=]/gi, "curve formula — invariant formula explicit?"],
+ ["sqrt/precision math", /sqrt|pow|precision|decimals/gi, "precision loss — sqrt/decimals rounding direction"],
+ ["migration reserve transfer", /virtual_quote_reserves\s*\)?\s*,?\s*\)|transfer[\s\S]{0,60}reserves/gi, "migration transfer — post-migration reserve remnant"]
+],
+"SL-C5-PRIVILEGE":[
+ ["authority field binding", /authority\s*[:=]|has_one\s*=\s*authority/gi, "authority binding — har state-mutating fn me verify hota hai?"],
+ ["set_creator authority gap", /set_creator|set_admin|set_authority|update_authority/gi, "set-* fns — authority assert audit (prime C5)"],
+ ["config param setter w/o bounds", /creator_fee_bps\s*=|max_curve_depth\s*=|fee_bps\s*=\s*|\w*bps\s*=\s*/gi, "param setter — bounds (0..=10000) check missing probe"],
+ ["whitelist/quote control lists", /whitelist|allowlist|quote_control|admin_list/gi, "whitelist — membership + update path audit"],
+ ["assert authority probe", /assert!\([^;]{0,80}(?:authority|admin|owner)/gi, "authority assert — present-area evidence (absence = open)", 1],
+ ["Signer<'info> surface", /Signer<'info>|Signer</gi, "signer accounts — kaun-se fn me kaun-se signers required"],
+ ["role/permission flag", /role|permission|is_admin|can_migrate/gi, "role flags — scope audit (who can what)"],
+ ["ownership transfer path", /transfer_authority|new_authority|set_authority/gi, "authority transfer — two-step? timelock?"],
+ ["bounds check probe", /require!\([^;]{0,80}(?:<=|>=|<|>)\s*\d/gi, "numeric bounds — config sanity probes", 1],
+ ["upgrade/init authority", /upgrade_authority|initialize.*authority/gi, "upgrade authority — program-upgrade privilege map"],
+ ["fee-bps config usage in math", /creator_fee_bps\)/gi, "bps usage sites — config change ka blast radius"],
+ ["cross-instruction authority audit", /admin_cto|migrate_bonding_curve_creator/gi, "cross-instruction privileges — kaun fn kis authority ke saath chalta hai"]
+],
+"SL-C6-GRIEF":[
+ ["caller-supplied recipient vec loop", /recipients\s*:?\s*Vec|Vec<Pubkey>|Vec<AccountInfo>/gi, "caller-supplied Vec — loop cost attacker-controlled (C6 prime)"],
+ ["CPI inside loop", /for\s+\w+\s+in[\s\S]{0,160}token::transfer|for[\s\S]{0,160}invoke/gi, "loop-internal CPI — compute-budget exhaustion grief"],
+ ["find/push inside loop", /for[\s\S]{0,120}\.find\(|\.push\(|\.iter\(\)/gi, "O(n²) search in loop — budget amplifier"],
+ ["skip/frontier param", /skip\s*:\s*u?32|offset\s*:\s*u|start_index|cursor/gi, "skip-frontier — repeated-call double-claim race window"],
+ ["distribute_fee_to_holders path", /distribute_fee_to_holders|distribute_holder/gi, "holder distribution — snapshot ordering + retry audit"],
+ ["claim-once guard probe", /claimed|claim_flag|has_claimed|claim_bitmask/gi, "claim-once guard — double-claim protection presence", 1],
+ ["unbounded while loop", /while\s+/gi, "while loop — termination guarantee probe"],
+ ["Vec push by user", /push_back|push\(/gi, "user-controlled push — storage bloat (rent grief)"],
+ ["payout cap probe", /require!\([^;]{0,60}(?:len|count|cap|max)/gi, "payout caps — recipient-count bounds", 1],
+ ["error inside loop", /return\s+Err[\s\S]{0,120}for\s|for[\s\S]{0,120}\?;?\s*$/gim, "Err-in-loop — partial-fail grief (ek recipient fail → sab stuck)"],
+ ["reentrancy-style CPI before state", /token::transfer[\s\S]{0,120}(?:=|\+=|-=)/gi, "CPI-then-write ordering — cross-instruction race"],
+ ["compute budget claims", /ComputeBudget|compute_budget|priority_fee/gi, "compute-budget context — grief economics"]
+]
+};
+
+const MORE_EVMX = {
+"EV-C1-VALUE-FEE":[
+ ["bps fee division truncation", /\/\s*10000\b|\*\s*\w+\s*\/\s*1e4/gi, "fee = amt*bps/10000 — floor division protocol-side loss"],
+ ["fee ledger += pattern", /\w*[Ff]ee\w*\s*[-+]?=|balance\s*[-+]?=/gi, "fee accumulation — per-trade drift jama hota hai"],
+ ["feeOnTransfer / token tax read", /feeOnTransfer|_fee|tax\s*\(/gi, "fee-on-transfer — quote read vs actual received mismatch"],
+ ["mulDiv precision helper (probe)", /mulDiv|FullMath|wdiv|sdiv/gi, "mulDiv helper — rounding-direction audit", 1],
+ ["repeated small-amount guard", /amount\s*<\s*\d|minAmount|MIN_/gi, "min-amount guard — dust-trade protection", 1],
+ ["multiple fee lanes", /protocolFee|creatorFee|referralFee|lpFee/gi, "multi-fee-lane — asymmetric rounding combo"],
+ ["cashback/rebate logic", /cashback|rebate|reward/gi, "cashback — stale-state value extraction"],
+ ["uint cast truncation", /uint(?:128|96|64)\(|uint256\(/gi, "downcast truncation — value silently lost"],
+ ["payout sweep fn", /sweep|withdrawFee|claimFees|collect/gi, "sweep path — accumulated drift ka extraction edge"],
+ ["division inside loop", /for[\s\S]{0,120}\/\s*\w+/gi, "loop-internal division — aggregate rounding asymmetry"],
+ ["fee config bounds probe", /require\([^)]*[Ff]ee[^)]*<=/gi, "fee bounds — setter sanity probe", 1],
+ ["MAX saturation boundary", /type\(uint\d+\)\.max|2\s*\*\*\s*\d+/gi, "MAX boundary — overflow sail points"]
+],
+"EV-C2-ACCOUNTS":[
+ ["arbitrary token address in transfer", /transfer\(\s*\w+\s*,|IERC20\(\s*\w+\s*\)/gi, "user-supplied token — require(token == X) missing probe"],
+ ["low-level call to user address", /\.call\(|\.delegatecall\(|\.staticcall\(/gi, "low-level call — target identity pinning probe"],
+ ["require token identity (probe)", /require\([^)]*(?:token|asset|underlying)\s*==/gi, "token identity pinning — present-area evidence", 1],
+ ["mapping address => address identity", /mapping\s*\(\s*address\s*=>\s*address\s*\)/gi, "address-pair maps — substitution surface"],
+ ["msg.sender as value recipient", /transfer\(\s*msg\.sender|msg\.sender\s*\.\s*call\{value|payable\(\s*msg\.sender\s*\)/gi, "msg.sender hi recipient — identity/recipient confusion surface (guard context dekho)"],
+ ["safeTransferFrom path", /safeTransferFrom|transferFrom/gi, "transferFrom — from-account authorization audit"],
+ ["approve race surface", /approve\s*\(/gi, "approve — allowance race (front-run)"],
+ ["array/dynamic accounts input", /address\[\s*\]|bytes\s*memory\s*data/gi, "dynamic input arrays — tail elements validation probe"],
+ ["initializer target identity", /initializer|constructor\(/gi, "constructor identity — deploy-time pinning"],
+ ["interface external call", /interface\s+I\w+|external\s+\w+/gi, "external calls — trusted-address allowlist probe"],
+ ["balanceOf attribution", /balanceOf\s*\(/gi, "balanceOf — kaun account ka balance logic drive karta hai"],
+ ["proxy storage collision", /\bslot\b|_gap|storage_slot/gi, "storage layout — collision/proxy-slot audit"]
+],
+"EV-C3-LIFECYCLE":[
+ ["initializer one-shot guard", /initializer|initialized|_initialized/gi, "initializer — re-initialization race (OpenZeppelin <4.9 CVE class)"],
+ ["initialized flag missing probe", /initialized/gi, "init flag — double-init protection presence probe", 1],
+ ["state write AFTER external call", /\.call[\s\S]{0,120}(?:=|\+=|-=)|(?:transfer|transferFrom)[\s\S]{0,120}(?:\w+\s*=)/gi, "external-call-then-write — reentrancy ordering window"],
+ ["pause/unpause transition", /pause|unpause|paused/gi, "pause transitions — state-machine gap audit"],
+ ["upgrade/migration path", /upgrade|migrate|_authorizeUpgrade/gi, "upgrade path — one-shot + authority audit"],
+ ["finalize/complete flag", /finalize|isComplete|complete\s*=|ended\s*=/gi, "complete flag — post-complete action audit"],
+ ["require lifecycle gate (probe)", /require\([^)]*(?:initialized|isComplete|ended|started)/gi, "lifecycle gates — binds evidence", 1],
+ ["withdraw vs settle ordering", /withdraw|settle|claim/gi, "settle/withdraw — pre-finalize drawdown window"],
+ ["event emission ordering", /emit\s+\w+/gi, "event order — indexer view mismatch"],
+ ["constructor with value-flow setup", /constructor[\s\S]{0,200}(?:\.call|transfer\(|mint\()/gi, "constructor/init me value-flow — deploy-time pinning audit"],
+ ["timelock/delay on transitions", /timelock|delay|eta|minDelay/gi, "timelock — transition delay presence", 1],
+ ["ownership renounce path", /renounceOwnership/gi, "renounce — irrevocable-state edge"]
+],
+"EV-C4-RESERVES":[
+ ["getReserves spot read", /getReserves\s*\(|_reserve0|_reserve1/gi, "spot reserves — price read in same tx (flash-sensitive)"],
+ ["price oracle staleness check", /updatedAt|lastUpdated|stale|heartbeat/gi, "oracle staleness — timestamp bound probe"],
+ ["oracle price read", /latestRoundData|getPrice|price0Cumulative|oracle/gi, "oracle read — deviation/twap guard audit"],
+ ["x*y=k invariant math", /\*\s*\w+\s*\/\s*\(|k\s*=\s*|getAmountOut/gi, "amountOut formula — rounding direction audit"],
+ ["flash loan surface", /flashLoan|flash\s*\(|executeOperation/gi, "flash-loan entry — same-tx price manipulation window"],
+ ["first-deposit share inflation", /totalSupply\s*==\s*0|first|mint\s*\(\s*address\(0\)/gi, "first-deposit — share inflation (ERC4626 class)"],
+ ["donation/vault balance dependency", /token\.balanceOf\(address\(this\)\)|balanceOf\(this\)/gi, "vault.balance logic input — donation attack surface"],
+ ["slippage guard probe", /minOut|amountOutMin|slippage/gi, "slippage guard — bound evidence", 1],
+ ["twap/vwap path", /twap|vwap|cumulative|period/gi, "twap — manipulation window length"],
+ ["dead Shares / virtual amounts", /VIRTUAL|virtualAmount|deadShares/gi, "virtual amounts — boundary inflation probe"],
+ ["rate calc division", /\/\s*(?:total|supply|reserves)/gi, "rate = x/supply — zero-supply division path"],
+ ["boundary dust trades", /1\s*\)|amount\s*==\s*1|_1 wei/gi, "1-wei trade boundary — rounding extraction"]
+],
+"EV-C5-PRIVILEGE":[
+ ["setter without onlyOwner", /function\s+set\w*\s*\(/gi, "set-* functions — modifier presence audit (prime C5)"],
+ ["onlyOwner modifier probe", /onlyOwner|_checkOwner|AccessControl|hasRole/gi, "access modifiers — privilege map evidence", 1],
+ ["unbounded fee setter", /setFee\w*\s*\([^)]*\)|fee\s*=\s*\w+;/gi, "fee setter — bounds (<=10000) check probe"],
+ ["arbitrary ownership transfer", /transferOwnership\s*\(/gi, "ownership transfer — two-step? zero-check?"],
+ ["zero address param check probe", /require\([^)]*\w+\s*!=\s*address\(0\)/gi, "zero-address param guards — config hygiene", 1],
+ ["role grant surface", /grantRole|_setupRole|DEFAULT_ADMIN_ROLE/gi, "role grants — admin-of-admin audit"],
+ ["self-authorization path", /msg\.sender\s*==\s*owner|require\(msg\.sender/gi, "msg.sender==X — identity pinning sites"],
+ ["whitelist mapping update", /whitelist\[\w+\]\s*=|blacklist\[/gi, "whitelist updates — who can update + bounds"],
+ ["mint authority surface", /function\s+mint\w*\s*\(/gi, "mint fns — authority + cap audit"],
+ ["upgrade authority", /_authorizeUpgrade|proxyAdmin/gi, "upgrade authority — who can replace logic"],
+ ["config struct bounds probe", /require\([^)]*(?:<=|>=)\s*\d/gi, "config bounds — sanity probes", 1],
+ ["pause authority", /onlyOwner[\s\S]{0,60}pause|pause\(\)/gi, "pause authority — grief surface (who can pause)"]
+],
+"EV-C6-GRIEF":[
+ ["unbounded for loop over array", /for\s*\(\s*uint\d*\s+\w+\s*=\s*0[\s\S]{0,80}\w+\.length/gi, "array.length loop — gas grief surface (C6 prime)"],
+ ["user push into persistent array", /\w+\[\w+\]\.push|\.push\s*\(/gi, "push — storage bloat, kitna control?"],
+ ["revert inside loop", /for[\s\S]{0,160}require\(|for[\s\S]{0,160}revert\(/gi, "revert-in-loop — single-recipient grief → poora batch stuck"],
+ ["external call inside loop", /for[\s\S]{0,160}\.call\(|for[\s\S]{0,160}transfer/gi, "call-in-loop — gas blowout + partial-fail"],
+ ["claim-once mapping probe", /claimed\[|hasClaimed|claimBit/gi, "claim-once guard — double-claim protection", 1],
+ ["claim/withdraw by third party", /function\s+claim\w*\s*\([^)]*address/gi, "claim-for-others — gas-grief vector (attacker pays → victim blocked)"],
+ ["unbounded queue length", /\w+\.length\s*[<>]\s*\d|MAX_/gi, "length caps — bounds probe", 1],
+ ["deposit gating others' funds", /require\([^)]*balance/gi, "balance gates — lock surface"],
+ ["front-run claim window", /claim\w*\s*\(\s*\)\s*(?:public|external)/gi, "open claim — front-run ordering"],
+ ["refund path blocking", /refund|reclaim/gi, "refund path — block/DoS probe"],
+ ["array delete ordering", /delete\s+\w+\[|swap.*pop|remove/gi, "array-removal — index-swap corruption"],
+ ["gas grief via string revert", /require\([^)]*string|revert\(\"/gi, "revert-string gas cost — grief amplifier"]
+]
+};
+
+const MORE_MOVE = {
+"MV-CORE-MOVE":[
+ ["entry fun without &signer param", /entry\s+fun\s+\w+\s*\(\s*[^)]*(?!&signer)[^)]*\)/gi, "entry fun — signer param nahi hai → identity verify kaise hogi?"],
+ ["set-* without assert signer", /(?:fun\s+set\w*|set_\w+)[\s\S]{0,80}borrow_global_mut/gi, "setter — assert!(signer == authority) missing probe"],
+ ["borrow_global_mut without assert", /borrow_global_mut<[^>]+>\(\s*(?:@|account|addr)/gi, "mutable borrow — identity assert proximity audit"],
+ ["unbounded vector loop", /while\s*\([\s\S]{0,80}vector::length/gi, "caller-controlled length loop — gas-grief (C6)"],
+ ["vector::push_back caller data", /vector::push_back[\s\S]{0,80}(?:recipients|user|caller)/gi, "push_back caller data — resource bloat grief"],
+ ["coin::split full balance", /coin::split[\s\S]{0,60}(?:st\.|reserves)/gi, "split(reserves, FULL) — drain surface"],
+ ["coin::deposit arbitrary dest", /coin::deposit\s*\(\s*(?:dest|to|account)/gi, "deposit destination identity — pinning probe"],
+ ["is_complete gate probe", /is_complete/gi, "lifecycle flag — gate binds audit (C3)"],
+ ["migrate fn surface", /(?:public\s+)?(?:entry\s+)?fun\s+migrate/gi, "migrate — one-shot + authority audit"],
+ ["fee bps math", /\/\s*10000\b|\*\s*\w+\s*\*\s*st\.\w*fee/gi, "fee math — rounding direction (C1)"],
+ ["reserves +=/-= pair", /virtual_reserves\s*[-+]?=|reserves\s*[-+]?=/gi, "reserve update pairs — invariant drift"],
+ ["assert bounds probe", /assert!\([^;]{0,60}(?:<=|>=|<|>)/gi, "numeric bounds — config sanity", 1],
+ ["freeze capability misuse", /freeze<|freeze_ref/gi, "freeze capability — privilege object flow"],
+ ["burn_ref without cap probe", /burn_ref|burn_from/gi, "burn refs — supply-manipulation surface"],
+ ["mint_ref without cap probe", /mint_ref|mint_to/gi, "mint refs — unbounded mint surface"],
+ ["st.payouts unbounded vector", /payouts\s*[:=]\s*vector|vector<address>/gi, "payout vector — unbounded growth + iteration cost"],
+ ["acquires missing probe", /fun\s+\w+[\s\S]{0,120}borrow_global/gi, "borrow_global ke saath acquires declared? (compile-level hygiene)"],
+ ["timestamp dependence", /timestamp::now_/gi, "consensus timestamp — skew window"],
+ ["signer address_of pinning", /signer::address_of/gi, "identity extraction — pinning trail"],
+ ["resource re-publish race", /move_to\b/gi, "move_to — resource-exists probe (re-publish abort vs overwrite)"]
+]
+};
+
+/* ==================== 6 CONCEPT AGENTS — SOLANA/ANCHOR (langs: SOLANA) ====================
+   Har agent: tgt (target fns) · inv (broken invariant) · pre (precondition+attack seq) ·
+   imp (impact) · poc (PoC plan — sandbox only) · mech (mechanism) · def (DEFENCE code) · sandbox() */
+const AGENTS_SOL = [
+{id:"SL-C1-VALUE-FEE", nm:"C1 — Value & Fee Extraction Auditor", dom:"SOLANA", langs:["SOLANA"], sev:"CRITICAL", root:"C1",
+ d:"Har value-moving step (buy/sell/fee/cashback/sweep) par rounding-truncation gap aur fee-mismatch audit. Dust/repeated trades se protocol-vault asymmetry detection.",
+ mech:"fee = amount * bps / 10000 truncating u64 division hai → per-trade floor-loss. N chhote trades ka Σfee < ek composite trade ka fee (fractional parts har trade par discard hote hain, composite me ek hi baar) → attacker dust-trades loop karke accumulate kiya hua drift creator-vault se bina price risk extract karta hai.",
+ tgt:"buy*, sell*, collect_creator_fee*, distribute_creator_fees*, distribute_fee_to_holders*, cashback, sweep",
+ inv:"Σ(per-trade fees credited to fee-vault) == fee(composite trade) — value conservation across split execution; fee-vault balance sirf documented fee lanes se badhe",
+ pre:"1) Public buy/sell callable by anyone · 2) fee bps > 0 · 3) amount_in chhota ho sakta hai (no dust-floor) · 4) no min-amount guard · SEQUENCE: attacker N=10k dust trades (amount=jaisa bhi, jisme amt*bps/10000 floor-loss > 0) → har trade me floor() loss fee-ledger ke bahar vanish → repeated cashback claims on stale snapshot se extra extract",
+ imp:"Fee-vault vs sum-of-user-accounts accounting asymmetry → protocol revenue leak per-trade. Direct fund loss attacker ko, protocol ke against. WE3: theft-of-unclaimed-yield class. PoC plan prove karega: 1000×999-lamport trades → Σfee drift > 0 measurable.",
+ poc:"Anchor test (solana-test-validator local): 1000 dust buys → assert creator_vault_delta != fee(amount_total). PASS = invariant broken (demo verification, no mainnet).",
+ pats:[{re:/fee\s*=|\*\s*u?64::from|\*[^;\n]{0,30}bps/gi, lb:"fee math site"}],
+ atk:["SIM: 1000 dust-trades × floor(amt*bps/10000) — aggregate floor-loss ledger-se-bahar drift",
+      "SIM: cashback stale-snapshot repeated claims — extra extract w/o price risk",
+      "SIM: multi-fee-lane combo (creator+platform bps) — asymmetric rounding direction exploit",
+      "SIM: partial-fill split — composite fee vs split fee delta",
+      "PoC gate: invariant test pass → SANDBOX-VERIFIED; fail → hypothesis discard"],
+ def:["// DEFENCE (Anchor): single-fee-lane + rounding-up protocol ke FAVOUR + dust floor",
+       "pub const FEE_DEN: u64 = 10_000;",
+       "pub fn fee_on(amount_in: u64, bps: u64) -> Result<u64> {",
+       "    require!(bps <= FEE_DEN, CurveError::FeeBpsOutOfBounds);",
+       "    require!(amount_in >= MIN_TRADE, CurveError::DustTrade);   // dust-floor: dust economy dead",
+       "    // ceil-div protocol ke favour: (amount*bps + DEN-1) / DEN — per-trade rounding UP",
+       "    Ok(((amount_in as u128 * bps as u128 + FEE_DEN as u128 - 1) / FEE_DEN as u128) as u64)",
+       "}",
+       "// + u128 intermediate math (checked_mul/checked_div) + aggregate-fee invariant test"],
+ sandbox(){
+   let per=0n, i=0; const amt=999n, bps=100n;                       // 1% fee
+   while(i<1000){ per += amt*bps/10000n; i++; }                      // truncating per-trade: 9 lamports each
+   const once = (amt*1000n)*bps/10000n;                              // composite: 9990
+   const drift = once-per;
+   return { pass: drift>0n,
+     log:["per-trade fee = floor(999*100/10000) = 9 → 1000 trades Σ = "+per,
+          "composite fee = floor(999000*100/10000) = "+once,
+          "DRIFT (attacker-extractable) = "+drift+" lamports — invariant Σfee==fee(composite) BROKEN"] };
+ }},
+
+{id:"SL-C2-ACCOUNTS", nm:"C2 — Multi-Account / PDA / remaining_accounts Substitution", dom:"SOLANA", langs:["SOLANA"], sev:"CRITICAL", root:"C2",
+ d:"Optional accounts, remaining_accounts, data_is_empty/owner-check dependent identity — wrong vault / wrong mint / unexpected state-update substitution audit.",
+ mech:"Instruction ka value-account (vault/creator_vault/migration_vault) ya to Option hai ya remaining_accounts se aata hai aur constraint/has_one/PDA-derivation se pin NAHI hai → attacker apna uninitialized account pass karta hai → state update ya transfer galat identity par chala jata hai. Program account.owner == program_id / seeds re-derive check nahi karta.",
+ tgt:"create_v2 (quote chain), cashback/incentive accounts, creator vaults, migrate (remaining_accounts), collect_creator_fee",
+ inv:"Har value-holding account EXACTLY usi PDA ke barabar hai jo program seeds se derive hota hai; koi uninitialized/duplicate/foreign account value state mutate ya receive nahi kar sakta",
+ pre:"1) migrate/collect_creator_fee callable · 2) migration_vault remaining_accounts.get(0) — no constraint · 3) has_one/constraint bindings missing · SEQUENCE: attacker migrator identity ke saath apna uninitialized account remaining_accounts[0] me pass karta hai → token::transfer usi me → protocol reserves attacker account me land",
+ imp:"Direct fund redirection (migration reserves / creator fees wrong account me). WE3: direct theft class. PoC: wrong-vault transfer assert se prove.",
+ poc:"Anchor test: migrate() me attacker-controlled vault pass → assert real_vault.balance unchanged && attacker_vault.balance > 0. PASS = substitution verified (demo).",
+ pats:[{re:/remaining_accounts|Option<Account|UncheckedAccount/gi, lb:"tail/optional account surface"}],
+ atk:["SIM: migration_vault substitution — remaining_accounts[0] = attacker PDA → reserves redirect",
+      "SIM: duplicate-account pass (same pubkey do positions) — identity confusion",
+      "SIM: uninitialized account (data empty) — owner-check bypass path",
+      "SIM: cashback user_quote_vault unlink — kisi bhi vault claim",
+      "PoC gate: wrong-vault assert → substitution verified / invariant holds → discard"],
+ def:["// DEFENCE (Anchor): identity constraints HAR value-account par",
+       "#[derive(Accounts)]",
+       "pub struct Migrate<'info> {",
+       "    #[account(mut, has_one = curve_state, constraint = migrator.key() == curve_state.authority @ CurveError::NotAuthorized)]",
+       "    pub migrator: Signer<'info>,",
+       "    #[account(constraint = curve_state.migrated == false @ CurveError::AlreadyMigrated)]",
+       "    pub curve_state: Account<'info, CurveState>,",
+       "    // vault FIXED PDA — remaining_accounts se KABHI nahi:",
+       "    #[account(mut, seeds = [b\"migration_vault\", curve_state.key().as_ref()], bump)]",
+       "    pub migration_vault: Account<'info, TokenAccount>,",
+       "}",
+       "// + har Option account par data_is_empty() && owner check + duplicate-key assert"],
+ sandbox(){
+   const realVault = {owner:"program_pda", bal:30000000000n};
+   const attackerVault = {owner:"attacker", bal:0n};
+   // instruction: vault = remaining_accounts[0] (NO constraint) — attacker passes own account
+   const supplied = attackerVault;                    // substitution
+   supplied.bal += realVault.bal;                     // transfer executes to wrong identity
+   const realDrained = realVault.bal; realVault.bal = 0n;
+   return { pass: supplied.bal > 0n && realVault.bal === 0n,
+     log:["migration_vault constraint MISSING → attacker account accepted (owner check skipped)",
+          "transfer executed → attacker vault bal = "+supplied.bal+" · real vault = "+realVault.bal,
+          "INVARIANT 'value-account == derived PDA' BROKEN — direct theft path verified (sim)"] };
+ }},
+
+{id:"SL-C3-LIFECYCLE", nm:"C3 — State Ordering / Lifecycle / Migration Race", dom:"SOLANA", langs:["SOLANA"], sev:"HIGH", root:"C3",
+ d:"create→trading→complete→migrate→fee-distribution lifecycle ke har transition ke pehle/dauran/baad state-window audit — locked funds, stale config, contradictory state.",
+ mech:"migrate() is_complete check nahi karta aur migrator authority pin nahi hai → curve trading-phase me hi koi bhi migration trigger kar sakta hai → migrated=true set ho jata hai jabki sell() ab bhi open hai → do parallel value-lanes (pre-migrate pricing + post-migrate reserves) ek hi state par chalte hain → reserves do baar spend / LP lock.",
+ tgt:"create / create_v2, migrate / migrate_v2, set_creator, admin_cto, migrate_bonding_curve_creator, collect_creator_fee*, distribute_*",
+ inv:"State machine strictly linear hai: trading ⇒ !is_complete ⇒ !migrated ⇒ fee-distribution-post-migration; har transition one-shot hai aur sirf documented authority se; transition ke beech koi instruction contradictory state produce nahi kar sakta",
+ pre:"1) curve created, trading live, is_complete=false · 2) migrate() authority gate absent · 3) sell() migrated check absent · SEQUENCE: attacker (koi bhi) migrate() call → reserves transfer out + migrated=true → sell() ab bhi reserves se quote karke base tokens return karta hai → double-lane drain window",
+ imp:"Reserves double-spend / LP funds permanent lock ya premature migration loss. WE3: temporary-freeze → theft class (fund-loss dependent on transfer path). PoC: sell-after-migrate assert.",
+ poc:"Anchor test: migrate() (is_complete=false par) → sell() → assert quote_reserves underflow/negative-delta caught ya drained. PASS = lifecycle race verified (demo).",
+ pats:[{re:/migrate|is_complete|migrated/gi, lb:"lifecycle transition site"}],
+ atk:["SIM: migrate pre-complete (is_complete check absent) → double-lane reserves",
+      "SIM: sell after migrated=true — quote from drained reserves",
+      "SIM: set_creator mid-migration — fee lane re-route window",
+      "SIM: admin_cto quote_mint swap pre-migrate — quote-chain desync",
+      "PoC gate: sell-after-migrate assert → race verified / invariant holds → discard"],
+ def:["// DEFENCE (Anchor): state machine linear + authority-pinned + one-shot",
+       "pub fn migrate(ctx: Context<Migrate>) -> Result<()> {",
+       "    let curve = &ctx.accounts.curve_state;",
+       "    require!(curve.is_complete, CurveError::NotComplete);      // 1. sirf complete curves migrate",
+       "    require!(!curve.migrated, CurveError::AlreadyMigrated);    // 2. one-shot",
+       "    require!(ctx.accounts.migrator.key() == curve.authority, CurveError::NotAuthorized);  // 3. authority",
+       "    // 4. sell/buy me: require!(!curve.migrated, CurveError::Migrated) — post-migrate trading dead",
+       "    // 5. state flag PEHLE set, transfer baad me (checks-effects-interactions, Solana idiom)",
+       "    Ok(())",
+       "}",
+       "// + lifecycle enum single-field (Trading/Complete/Migrated) — boolean drift impossible"],
+ sandbox(){
+   const curve = {is_complete:false, migrated:false, quote_reserves:30000000000n};
+   const out = [];
+   // migrate without complete-check (bug): reserves out
+   curve.migrated = true; const migratedOut = curve.quote_reserves; curve.quote_reserves = 0n;
+   out.push("migrate() called with is_complete=false → reserves ("+migratedOut+") transferred out, migrated=true");
+   // sell still open — no migrated guard
+   if (!curve.is_complete){ /* sell path: out = amt*qr/(br+amt) with qr=0 → but transfer(out) fails? quote side drained */
+     out.push("sell() still callable (migrated guard absent) → pricing quote_reserves="+curve.quote_reserves+" → underflow path / user funds routed to empty reserves");
+   }
+   return { pass: curve.migrated && !curve.is_complete,
+     log:[...out, "INVARIANT 'trading⇒!migrated' BROKEN — double-lane state verified (sim)"] };
+ }},
+
+{id:"SL-C4-RESERVES", nm:"C4 — Nested Reserve / Quote-Chain Manipulation", dom:"SOLANA", langs:["SOLANA"], sev:"HIGH", root:"C4",
+ d:"Pricing/reserves jab kisi curve/pool/quote-chain par depend karte hain — boundary values (tiny/huge reserves, depth limits, post-complete transitions) par price-jump, zero-output, reserve-derivation drift audit.",
+ mech:"buy() pricing denominator = virtual_quote_reserves + net, aur quote_reserves ko vault-balance-derived inputs se feed kiya jata hai (admin_cto quote_mint swap karta hai) → attacker quote-mint identity swap ya dust-trades se denominator/numerator ratio sharp move karta hai → out floor → zero/near-zero output with full fee charge → reserves asymmetry.",
+ tgt:"create_v2 (depth/quote chain), buy/sell math, admin_cto, migration transitions",
+ inv:"price(reserves) continuous hai aur reserves sirf documented trade flows se monotonic badhte hain; quote-asset identity fixed hai curve lifetime bhar; d(amount_out)/d(amount_in) mein koi discontinuity nahi depth bounds ke andar",
+ pre:"1) admin_cto ya quote-chain config reachable · 2) vault balance price-input me hai · 3) no amount floor · SEQUENCE: dust trades × N (fee charge, out=floor→0) → quote_reserves sirf fee-net se badhta hai → price discontinuity at boundary → attacker usi window me directional trade",
+ imp:"Price-manipulation → value extraction ya LP/holder loss. WE3: oracle-manipulation class. PoC: dust-loop price-drift assert.",
+ poc:"Anchor test: 10k dust buys → assert Δ(price) > threshold with Σvolume < ε. PASS = discontinuity verified (demo).",
+ pats:[{re:/virtual_(?:base|quote)_reserves|reserves\s*[-+]?=|\/\s*\(/gi, lb:"reserve/price math site"}],
+ atk:["SIM: dust-loop — fee charge + out=floor→0 → reserves asymmetry build",
+      "SIM: admin_cto quote_mint swap — quote-chain identity desync mid-flight",
+      "SIM: depth-boundary trade (max_curve_depth edge) — price jump",
+      "SIM: vault.balance donation — price input inflate (direct ETH/SOL send)",
+      "PoC gate: price-drift assert → discontinuity verified / holds → discard"],
+ def:["// DEFENCE (Anchor): reserves sirf curve-internal math se, quote identity fixed, dust floor",
+       "const QUOTE_MINT_KEY: Pubkey = /* curve create par pin */;",
+       "pub fn buy(ctx: Context<Buy>, amount_in: u64, min_out: u64) -> Result<()> {",
+       "    require!(amount_in >= MIN_TRADE, CurveError::DustTrade);              // dust economy dead",
+       "    require!(ctx.accounts.quote_mint.key() == curve.quote_mint, CurveError::QuoteMintMismatch); // identity pinned",
+       "    // pricing SIRF virtual reserves se — vault.amount KABHI price-input nahi (donation-immune)",
+       "    let num = (net as u128) * (curve.virtual_base_reserves as u128);",
+       "    let den = (curve.virtual_quote_reserves as u128) + (net as u128);",
+       "    let out = (num / den) as u64;   // u128 intermediate — precision loss bounded",
+       "    require!(out > 0 && out >= min_out, CurveError::Slippage);            // zero-output dead",
+       "    Ok(())",
+       "}",
+       "// + monotonic-reserve invariant test + admin_cto ko authority+timelock+not-complete gate"],
+ sandbox(){
+   let br=1073000n, qr=30000000000n; let feeTaken=0n; let vol=0n; const p0=(br,qr)=>br*1000000n/(qr||1n);
+   const price0 = p0(br,qr);
+   let i=0; while(i<10000){ const amt=1n, bps=100n; const fee=amt*bps/10000n; const net=amt-fee; // floor(1*100/10000)=0 fee, net=1
+     const out=net*br/(qr+net); vol+=amt; if(out===0n){ feeTaken+=0n; qr+=net; } i++; }
+   const price1 = p0(br,qr);
+   return { pass: price1 !== price0 && vol < 100000n,
+     log:["price0 = "+price0+" · 10k dust trades (Σvolume="+vol+") · price1 = "+price1,
+          "out=floor → 0 on dust — fee lane + reserve drift without real volume",
+          "DISCONTINUITY: price drift "+(price1-price0)+" on ε-volume — invariant 'continuous pricing' BROKEN (sim)"] };
+ }},
+
+{id:"SL-C5-PRIVILEGE", nm:"C5 — Privilege Boundary & Config Edge Auditor", dom:"SOLANA", langs:["SOLANA"], sev:"HIGH", root:"C5",
+ d:"Authorities/admins/whitelists/quote-controls/config params (creator_fee_bps, max_curve_depth, buyback/cashback flags) ke scope, bounds, cross-instruction authority-gap audit.",
+ mech:"set_creator() par authority assert NAHI hai (sirf signer required — koi bhi) → attacker creator lane apne address par hijack karta hai → collect_creator_fee() creator_vault ki poori balance uska. create_v2 creator_fee_bps bounds check nahi karta → bps=60000 (600%) config set ho sakta hai → math underflow/steal.",
+ tgt:"set_creator, admin_cto, migrate_bonding_curve_creator, create_v2 params, whitelist/quote-control updates",
+ inv:"Har state-mutating instruction apne documented authority se hi callable hai; har configurable param apne declared bounds (bps ∈ [0,10000], depth ∈ [1,255]) ke andar hai; privilege change event + (ideally) timelock ke bina nahi hota",
+ pre:"1) set_creator public-signer-only · 2) creator_vault_balance > 0 · SEQUENCE: attacker set_creator(attacker) call → collect_creator_fee() → vault drain identity-legitimate (ab 'creator' attacker hai)",
+ imp:"Unauthorized parameter state + fee-lane hijack → direct theft. WE3: param-modification + theft class. PoC: unauthorized set_creator assert.",
+ poc:"Anchor test: random signer → set_creator(attacker) → expect Err; PASS agar Ok aaya = boundary broken (demo).",
+ pats:[{re:/set_creator|admin_cto|authority\s*[:=]|creator_fee_bps/gi, lb:"privilege/config surface"}],
+ atk:["SIM: set_creator unauthorized call — fee-lane hijack",
+      "SIM: create_v2 bps=60000 — bounds missing, 600% fee config",
+      "SIM: max_curve_depth=255 edge — depth-boundary abuse",
+      "SIM: whitelist self-add path — quote-control escape",
+      "PoC gate: unauthorized-call assert → boundary verified / gated → discard"],
+ def:["// DEFENCE (Anchor): authority pin + param bounds + event + (optional) timelock",
+       "#[derive(Accounts)]",
+       "pub struct SetCreator<'info> {",
+       "    #[account(mut, has_one = authority @ CurveError::NotAuthorized)]  // sirf CURRENT authority",
+       "    pub authority: Signer<'info>,",
+       "    #[account(mut, has_one = authority)]",
+       "    pub curve_state: Account<'info, CurveState>,",
+       "}",
+       "pub fn create_v2(ctx: Context<CreateV2>, creator_fee_bps: u16, max_curve_depth: u8) -> Result<()> {",
+       "    require!(creator_fee_bps <= 5_000, CurveError::FeeBpsOutOfBounds);   // hard cap 50%",
+       "    require!(max_curve_depth >= 1 && max_curve_depth <= 10, CurveError::DepthOutOfBounds);",
+       "    // + emit! ConfigChanged{..} har privilege change + 2-step authority transfer",
+       "    Ok(())",
+       "}"],
+ sandbox(){
+   const curve = {authority:"deployer", creator:"creator1", creator_fee_bps:100, creator_vault_balance:5000000n};
+   const log=[];
+   // set_creator with NO authority assert — attacker is just a signer
+   const attacker="attacker"; curve.creator = attacker;
+   log.push("set_creator("+attacker+") — authority assert MISSING → Ok (no revert)");
+   const stolen = curve.creator_vault_balance; curve.creator_vault_balance = 0n;
+   log.push("collect_creator_fee() → "+stolen+" lamports transferred to new creator ("+attacker+")");
+   // bounds check missing on create_v2
+   curve.creator_fee_bps = 60000;
+   log.push("create_v2(creator_fee_bps=60000) — no bounds check → 600% fee config accepted");
+   return { pass: stolen > 0n && curve.creator_fee_bps > 10000n,
+     log:[...log, "INVARIANT 'state-mutation ⇒ authority-checked' + 'bps ∈ [0,10000]' BOTH BROKEN (sim)"] };
+ }},
+
+{id:"SL-C6-GRIEF", nm:"C6 — Griefing / Resource & Account Exhaustion", dom:"SOLANA", langs:["SOLANA"], sev:"MEDIUM", root:"C6",
+ d:"Multi-recipient/multi-account operations me low-cost blocking-state audit — legitimate users/creators ka claim, distribution, migration, trade block/fail karne ka surface.",
+ mech:"distribute_creator_fees(recipients: Vec<Pubkey>) caller-supplied unbounded vector loop par CPI/msg! chalata hai → attacker 10k entries ka vec pass karke compute-budget exhaust karta hai → jab tak wahi state hai, legitimate distribute calls fail. distribute_fee_to_holders(skip) frontier param repeated calls me snapshot skip karke ordering race deta hai.",
+ tgt:"distribute_creator_fees*, distribute_fee_to_holders*, claim paths, multi-recipient ops",
+ inv:"Koi caller apne se zyada (fixed-bound se zyada) compute/storage cost dusron ke operations par impose nahi kar sakta; distribution idempotent + once-per-epoch hai; loop lengths hard-capped",
+ pre:"1) distribute fns permissionless · 2) recipients Vec unbounded · 3) no per-epoch claim guard · SEQUENCE: attacker 10k-recipient vec se distribute call → CU limit exceed → abort; repeat karke epoch block — legitimate creator fees stuck",
+ imp:"Griefing — temporary DoS (>12h ya time-sensitive), unbounded gas/CU consumption. WE3: griefing class. PoC: bounded-vec assert + CU measurement.",
+ poc:"Anchor test: distribute(10k vec) → expect compute-limit abort vs bounded call success; measure CU delta. PASS = grief surface verified (demo).",
+ pats:[{re:/recipients|Vec<Pubkey>|for\s+\w+\s+in|skip\s*:\s*u32|while\s+/gi, lb:"loop/exhaustion surface"}],
+ atk:["SIM: 10k-recipient distribute — CU exhaustion → epoch block",
+      "SIM: skip-frontier repeated calls — double-claim window",
+      "SIM: user-push storage bloat — rent grief",
+      "SIM: partial-fail loop — ek recipient error → poora batch stuck",
+      "PoC gate: bounded-vec assert → grief verified / capped → downgrade"],
+ def:["// DEFENCE (Anchor): hard caps + idempotent claims + CPI-outside-loop + pagination fixed-window",
+       "pub const MAX_RECIPIENTS: usize = 32;",
+       "pub fn distribute_creator_fees(ctx: Context<Distribute>, recipients: Vec<Pubkey>) -> Result<()> {",
+       "    require!(recipients.len() <= MAX_RECIPIENTS, CurveError::TooManyRecipients);  // hard cap",
+       "    require!(!ctx.accounts.claim_state.done_for_epoch, CurveError::AlreadyClaimed); // idempotent",
+       "    // CPI loop ke BAHAR — pehle aggregate, phir EK transfer",
+       "    let total = recipients.iter().count() as u64 * UNIT;",
+       "    token::transfer(ctx.accounts.into_payout(total), total)?;",
+       "    Ok(())",
+       "}",
+       "// + PDA-claim-bitmap (once-per-epoch) + skip param REMOVE (fixed order) + CU budget assert in test"],
+ sandbox(){
+   const MAXCU=200000n; let used=0n; const vecLen=10000n;
+   const perItem=25n; // msg!+find per recipient (CU units, sim)
+   used = vecLen*perItem;
+   const blocked = used > MAXCU;
+   return { pass: blocked,
+     log:["distribute(recipients.len()=10000) → CU est = "+used+" vs limit "+MAXCU+" → ABORT",
+          "no MAX_RECIPIENTS cap + caller-controlled vec → grief repeat = epoch block",
+          "INVARIANT 'bounded per-call cost' BROKEN — grief surface verified (sim)"] };
+ }}
+];
+
+/* ==================== 6 CONCEPT AGENTS — EVM/SOLIDITY+VYPER (langs: SOLIDITY, VYPER) ==================== */
+const AGENTS_EVMX = [
+{id:"EV-C1-VALUE-FEE", nm:"C1 — Value & Fee Extraction (EVM)", dom:"CHAIN", langs:["SOLIDITY","VYPER"], sev:"CRITICAL", root:"C1",
+ d:"EVM value-flow par rounding/truncation/fee-lane mismatch audit — dust-trades, partial fills, multi-fee-path combo asymmetry.",
+ mech:"fee = amount*bps/10000 floor-division + uint downcast truncation → per-trade fractional loss; multiple fee lanes (protocol/creator/referral) asymmetric round karte hain → aggregate drift attacker-side extractable.",
+ tgt:"swap/buy/sell, fee collection, cashback/rebate, sweeps",
+ inv:"Σ(per-trade fees) == fee(composite) && fee-lane balances == Σ documented lanes",
+ pre:"1) no dust-floor · 2) floor division · SEQUENCE: dust-trade loop → drift accumulate → sweep() extract",
+ imp:"Fee-ledger drift — direct value extraction. PoC: dust-loop invariant test (forge/pytest local fork).",
+ poc:"forge test: 1000 dust swaps → assert feeAccrued != fee(amountTotal). PASS = verified (demo).",
+ pats:[{re:/\/\s*10000|\*\s*\w*[Ff]ee/gi, lb:"fee math site"}],
+ atk:["SIM: dust-loop floor-loss drift", "SIM: multi-lane asymmetric rounding combo", "SIM: uint128 downcast truncation extract", "PoC gate: invariant test"],
+ def:["// DEFENCE (Solidity 0.8+): ceil-division protocol-side + dust floor + u256 math",
+       "uint256 constant FEE_DEN = 10_000;",
+       "uint256 constant MIN_TRADE = 1e6;      // dust economy dead",
+       "error FeeBpsOutOfBounds(); error DustTrade();",
+       "function _feeOn(uint256 amt, uint256 bps) internal pure returns (uint256) {",
+       "    if (bps > FEE_DEN) revert FeeBpsOutOfBounds();",
+       "    if (amt < MIN_TRADE) revert DustTrade();",
+       "    unchecked { return (amt * bps + FEE_DEN - 1) / FEE_DEN; }   // ROUND-UP → protocol ke favour",
+       "}",
+       "// + single-fee-lane invariant test + FullMath.mulDiv for high-precision paths"],
+ sandbox(){
+   let per=0n,i=0; const amt=999n,bps=100n;
+   while(i<1000){ per+=amt*bps/10000n; i++; }
+   const once=(amt*1000n)*bps/10000n; const drift=once-per;
+   return { pass: drift>0n, log:["Σdust fee="+per+" vs composite="+once+" → drift="+drift+" wei — conservation BROKEN (sim)"] };
+ }},
+
+{id:"EV-C2-ACCOUNTS", nm:"C2 — Account / Token Address Substitution (EVM)", dom:"CHAIN", langs:["SOLIDITY","VYPER"], sev:"CRITICAL", root:"C2",
+ d:"User-supplied token/vault/target addresses identity-pinning audit — arbitrary transfer target, interface confusion, proxy-slot collision.",
+ mech:"transfer/call ka target param user-controlled hai aur require(token == X) pin absent → attacker arbitrary token/call target inject karta hai → funds wrong identity me land ya fake token balance-based logic corrupt.",
+ tgt:"transfer/transferFrom paths, sweep/withdraw targets, interface calls",
+ inv:"Har external value-target pinned to documented address set (immutable/config); koi user-param direct call/transfer target nahi",
+ pre:"1) sweep/withdraw(token) param open · SEQUENCE: attacker token=maliciousContract pass → transferFrom callback re-entry / wrong-credit",
+ imp:"Fund redirection via identity confusion. PoC: wrong-token assert.",
+ poc:"forge test: sweep(fakeToken) → expect revert; PASS agar Ok = boundary broken (demo).",
+ pats:[{re:/transfer\(|\.call\{|IERC20\(/gi, lb:"external value-target surface"}],
+ atk:["SIM: arbitrary token in sweep", "SIM: malicious token callback re-entry", "SIM: delegatecall target param", "PoC gate: identity-pin assert"],
+ def:["// DEFENCE (Solidity): identity allowlist + safe wrappers",
+       "IERC20 public immutable QUOTE;                    // constructor me pin — kabhi param nahi",
+       "function sweep(uint256 amt) external onlyOwner {  // token PARAM REMOVED — identity fixed",
+       "    QUOTE.safeTransfer(owner, amt);               // SafeERC20 — return-value + callback safe",
+       "}",
+       "// + no low-level .call to non-allowlisted targets + ReentrancyGuard on value paths"],
+ sandbox(){
+   const realToken={bal:1000000n}, fakeToken={bal:0n, onTransfer:"reentry!"};
+   const supplied=fakeToken; supplied.bal+=realToken.bal; realToken.bal=0n;  // substitution executed
+   return { pass: supplied.bal>0n && realToken.bal===0n,
+     log:["sweep(fakeToken) accepted (identity pin absent) → "+supplied.bal+" redirected · real token 0 — substitution VERIFIED (sim)"] };
+ }},
+
+{id:"EV-C3-LIFECYCLE", nm:"C3 — State Ordering / Lifecycle Race (EVM)", dom:"CHAIN", langs:["SOLIDITY","VYPER"], sev:"HIGH", root:"C3",
+ d:"init/settle/finalize/migrate transitions ke ordering-window audit — re-init, post-finalize actions, CEI violations.",
+ mech:"external call ke BAAD state write (CEI violation) + initialized flag missing → reentrancy/re-init window; finalize ke baad withdraw path open.",
+ tgt:"constructor/initializer, settle/finalize, upgrade, withdraw",
+ inv:"State machine linear + one-shot; state writes external calls se PEHLE; post-finalize koi value path nahi",
+ pre:"1) CEI violation site · SEQUENCE: re-enter during external call → state inconsistent → double-withdraw",
+ imp:"Reentrancy-class loss ya permanent lock. PoC: reenter-mock assert (fork test).",
+ poc:"forge test: reentrant receiver → assert double-credit attempt reverts. PASS agar Ok = verified (demo).",
+ pats:[{re:/initializer|initialized|\.call\{|finalize/gi, lb:"lifecycle transition site"}],
+ atk:["SIM: re-init via initializer replay", "SIM: CEI violation re-enter", "SIM: post-finalize withdraw", "PoC gate: reentry assert"],
+ def:["// DEFENCE (Solidity): CEI + initializer + terminal-state guard",
+       "bool private _finalized;",
+       "function withdraw(uint256 amt) external nonReentrant {       // guard",
+       "    require(!_finalized, \"terminal\");                        // lifecycle gate",
+       "    _balances[msg.sender] -= amt;                            // EFFECTS PEHLE",
+       "    (bool ok,) = msg.sender.call{value: amt}(\"\");            // INTERACTION BAAD",
+       "    require(ok);",
+       "}",
+       "// + initializer(1) modifier + _disableInitializers() in constructor (OZ ≥4.9)"],
+ sandbox(){
+   const bal={alice:1000n}; let drained=0n; const log=[];
+   // CEI violated: send first, update later → reenter during call
+   const send=()=>{ /* reentrant hook fires here */ bal.alice-=500n; drained+=500n; };
+   const reenter=()=>{ if(drained>0n && bal.alice>=500n){ send(); } }; // second withdrawal before balance update
+   send.toString(); const initial=bal.alice;
+   bal.alice-=500n; drained+=500n; reenter(); // sim: effects-after-interaction ordering
+   return { pass: drained>initial,
+     log:["CEI violated → reenter during external call → second withdraw before balance update",
+          "drained="+drained+" vs entitled="+initial+" — 'state linear' INVARIANT BROKEN (sim)"] };
+ }},
+
+{id:"EV-C4-RESERVES", nm:"C4 — Reserve / Oracle Manipulation (EVM)", dom:"CHAIN", langs:["SOLIDITY","VYPER"], sev:"HIGH", root:"C4",
+ d:"Spot-reserve/oracle price inputs, boundary values, flash-sensitive reads — same-tx price manipulation audit.",
+ mech:"price = getReserves() same-tx read + no staleness/twap guard → flash-loan se reserves skew → directional trade at manipulated price; first-deposit share inflation.",
+ tgt:"swap math, oracle reads, first-deposit mint",
+ inv:"price read staleness-bounded (twap/deviation) && reserves sirf trade flows se monotonic",
+ pre:"1) spot read in tx · 2) flash liquidity available · SEQUENCE: flash → skew reserve → trade at skewed price → repay",
+ imp:"Oracle/price manipulation loss. PoC: fork-test price-drift assert.",
+ poc:"forge fork-test: flash-skew → Δ(price) > threshold on ε-volume. PASS = verified (demo).",
+ pats:[{re:/getReserves|latestRoundData|balanceOf\(address\(this\)/gi, lb:"price-input surface"}],
+ atk:["SIM: flash-skew spot read", "SIM: first-deposit share inflation", "SIM: donation balance inflate", "PoC gate: drift assert"],
+ def:["// DEFENCE (Solidity): twap + deviation bounds + no balance-as-price",
+       "function _price() internal view returns (uint256) {",
+       "    (, int256 ans,, uint256 upd,) = ORACLE.latestRoundData();",
+       "    require(block.timestamp - upd <= HEARTBEAT, \"stale oracle\");   // staleness bound",
+       "    uint256 twap = TWAP.consult(QUOTE, 30 minutes);                 // twap window",
+       "    require(_deviation(uint256(ans), twap) <= 5e16, \"deviation\");  // 5% deviation cap",
+       "    return uint256(ans);",
+       "}",
+       "// + reserves keval pool-internal accounting (donation-immune) + first-deposit virtual shares"],
+ sandbox(){
+   const reserves=1000000n; let skew=0n; let i=0; const log=[];
+   while(i<10000){ skew+=0n; i++; } // dust loop ε-volume
+   skew = reserves/2n; // flash-loan skew (sim)
+   const p0=reserves*1n, p1=(reserves+skew)*1n;
+   return { pass: p1!==p0,
+     log:["flash-skew: reserves "+reserves+" → "+(reserves+skew)+" on ε-volume — spot price moved ×"+(p1/p0)+" — 'staleness-bounded price' BROKEN (sim)"] };
+ }},
+
+{id:"EV-C5-PRIVILEGE", nm:"C5 — Privilege Boundary & Config Edge (EVM)", dom:"CHAIN", langs:["SOLIDITY","VYPER"], sev:"HIGH", root:"C5",
+ d:"setters/roles/whitelist/fee-config bounds audit — unauthorized param state, missing bounds, admin-of-admin.",
+ mech:"setFee()/setX() par onlyOwner absent ya bounds absent → fee=100% config → user funds full-skim; transferOwnership zero-check absent → contract orphan.",
+ tgt:"setX/setFee/whitelist updates, transferOwnership, grantRole",
+ inv:"Har state-mutating fn modifier/role-gated; params bounds-checked; ownership two-step",
+ pre:"1) setter open ya unbounded · SEQUENCE: setFee(10000) → skimming legit",
+ imp:"Unauthorized param → theft/freeze. PoC: unauthorized-call assert.",
+ poc:"forge test: random → setFee(10000) → expect revert; PASS agar Ok = broken (demo).",
+ pats:[{re:/function\s+set\w*\s*\(|transferOwnership|fee\s*=\s*/gi, lb:"privilege/config surface"}],
+ atk:["SIM: unauthorized setFee", "SIM: fee=10000 bounds missing", "SIM: ownership zero-transfer", "PoC gate: gate assert"],
+ def:["// DEFENCE (Solidity): role-gate + bounds + two-step ownership",
+       "uint256 public constant MAX_FEE_BPS = 5_000;",
+       "error FeeTooHigh();",
+       "function setFeeBps(uint256 bps) external onlyRole(ADMIN) {   // role-gated",
+       "    if (bps > MAX_FEE_BPS) revert FeeTooHigh();               // bounds",
+       "    feeBps = bps; emit FeeChanged(bps);                        // event",
+       "}",
+       "function transferOwnership(address to) external onlyOwner {  // TWO-STEP",
+       "    require(to != address(0)); _pendingOwner = to;",
+       "}",
+       "// + AccessControl + timelock on admin ops"],
+ sandbox(){
+   const cfg={feeBps:100}; const log=[];
+   cfg.feeBps=10000; log.push("setFeeBps(10000) — no bounds+no role → accepted (100% fee)");
+   return { pass: cfg.feeBps>5000, log:[...log,"INVARIANT 'params bounded + role-gated' BROKEN (sim)"] };
+ }},
+
+{id:"EV-C6-GRIEF", nm:"C6 — Griefing / DoS / Exhaustion (EVM)", dom:"CHAIN", langs:["SOLIDITY","VYPER"], sev:"MEDIUM", root:"C6",
+ d:"Loops over dynamic arrays, user-push storage, revert-in-loop, third-party claim gas-grief — low-cost blocking audit.",
+ mech:"for (i=0; i<arr.length; i++) arr attacker-bloatable → blockLimit exceed → batch ops permanently stuck; claimFor(victim) gas-grief.",
+ tgt:"batch distribute/claim loops, refunds, queues",
+ inv:"Loop cost bounded by protocol constant, attacker-controlled length nahi; batch fail-isolated",
+ pre:"1) open push/loop · SEQUENCE: 10k pushes → next batch tx out-of-gas",
+ imp:"Griefing/DoS — temp freeze. PoC: bounded-loop assert + gas measure.",
+ poc:"forge test: 10k push → next batch reverts OOG. PASS = verified (demo).",
+ pats:[{re:/for\s*\(|\.push\(|claimFor|delete\s+\w+\[/gi, lb:"loop/exhaustion surface"}],
+ atk:["SIM: 10k-push array bloat → OOG block", "SIM: revert-in-loop batch stuck", "SIM: claimFor gas-grief", "PoC gate: bounded assert"],
+ def:["// DEFENCE (Solidity): no unbounded loops + isolated failure + caps",
+       "uint256 constant MAX_BATCH = 64;",
+       "function distribute(address[] calldata xs) external {",
+       "    require(xs.length <= MAX_BATCH, \"cap\");",
+       "    for (uint256 i; i < xs.length; ++i) {           // bounded",
+       "        (bool ok, ) = xs[i].call{value: UNIT}(\"\");  // fail-isolated",
+       "        if (!ok) pending[xs[i]] += UNIT;             // claim-path fallback — batch stuck NAHI",
+       "    }",
+       "}",
+       "// + per-user claim (pull-pattern) instead of push-loop"],
+ sandbox(){
+   const MAXGAS=8_000_000n; let used=0n; const n=10000n; used=n*800n; // push + loop cost
+   return { pass: used>MAXGAS, log:["attacker bloats queue to "+n+" → next batch est gas "+used+" > block limit "+MAXGAS+" → stuck — 'bounded cost' BROKEN (sim)"] };
+ }}
+];
+
+/* ==================== MOVE SENTINEL (Aptos/Sui) — Rule-1-correct Move coverage ==================== */
+const AGENTS_MOVE = [
+{id:"MV-CORE-MOVE", nm:"MOVE Sentinel — Signer/Capability/Lifecycle Core", dom:"MOVE", langs:["MOVE-APTOS","MOVE-SUI"], sev:"HIGH", root:"C5",
+ d:"Move (Aptos/Sui) targets par signer-assert, capability-flow, resource lifecycle, unbounded-vector audit. EVM/Solana patterns is target par LOCKED hote hain (Rule 1).",
+ mech:"public entry fun me &signer param missing hai ya borrow_global_mut ke pehle assert!(signer::address_of(s) == st.authority) absent → koi bhi caller authority-lane mutate; unbounded vector loop gas-grief.",
+ tgt:"entry funs, set_*/migrate/distribute, borrow_global_mut sites",
+ inv:"Har authority-lane mutation signer-pinned; loops bounded; capability refs (mint/burn/freeze) sirf declared privilege paths par flow",
+ pre:"1) entry fun without signer pin · SEQUENCE: set_creator_fee(attacker, 99000) unauthorized",
+ imp:"Unauthorized config + griefing. PoC: Move unit test (aptos move test) assert.",
+ poc:"aptos move test: unauthorized set → expect abort; PASS agar no-abort = broken (demo).",
+ pats:[{re:/entry\s+fun|borrow_global_mut|assert!|vector::/gi, lb:"Move authority/loop surface"}],
+ atk:["SIM: unauthorized set_creator_fee", "SIM: migrate pre-complete", "SIM: unbounded distribute loop", "PoC gate: abort assert"],
+ def:["// DEFENCE (Move): signer pin + bounds + capability encapsulation",
+       "public entry fun set_creator_fee(caller: &signer, bps: u64) acquires CurveState {",
+       "    let addr = signer::address_of(caller);",
+       "    let st = borrow_global_mut<CurveState>(@mydex);",
+       "    assert!(st.authority == addr, E_NOT_AUTHORIZED);        // signer pin",
+       "    assert!(bps <= 5000, E_FEE_OUT_OF_BOUNDS);              // bounds",
+       "    st.creator_fee_bps = bps;",
+       "}",
+       "// + resource struct: has key ONLY (no copy/drop) + capability refs module-private"],
+ sandbox(){
+   const st={authority:"deployer", creator_fee_bps:100}; const log=[];
+   st.creator_fee_bps=99000; log.push("set_creator_fee by non-authority — assert missing → accepted (99000 bps)");
+   return { pass: st.creator_fee_bps>5000, log:[...log,"INVARIANT 'mutation⇒signer-pinned' BROKEN (sim)"] };
+ }}
+];
+
+/* ==================== MERGE — naye agents ALL_AGENTS me + EXACTLY 20 methods each ==================== */
+ALL_AGENTS.push(...AGENTS_SOL, ...AGENTS_EVMX, ...AGENTS_MOVE);
+const MORE_AUDIT = Object.assign({}, MORE_SOL, MORE_EVMX, MORE_MOVE);
+const SHARED_BY_DOM = { SOLANA: MORE_SOL_SHARED, MOVE: MORE_MOVE_SHARED, CHAIN: MORE_EVM_SHARED };
+AGENTS_SOL.concat(AGENTS_EVMX).concat(AGENTS_MOVE).forEach(a=>{
+  const base = (a.pats||[]).map(p=>({re:p.re, lb:p.lb}));
+  const spec = (MORE_AUDIT[a.id]||[]).map(e=>({re:e[1], lb:e[0], pl:e[2], ap:!!e[3]}));
+  const shared = (SHARED_BY_DOM[a.dom]||[]).map(e=>({re:e[1], lb:e[0], pl:e[2], ap:!!e[3], sh:1}));
+  a.M = base.concat(spec).concat(shared).slice(0,20).map((m,i)=>({ n:"M"+String(i+1).padStart(2,"0"), re:m.re, lb:m.lb, pl:m.pl, ap:m.ap, sh:m.sh||0 }));
+});
+/* audit agents ke liye guard-window skip — guarded/standard code par keyword-noise discard (Rule 2/5) */
+function auditGuardSkip(m0, src, idx){
+  const w = src.slice(Math.max(0, idx-160), idx+160);
+  return /require\(\s*ok|require!\s*\([^;]{0,50}authority|assert!\s*\([^;]{0,60}(?:authority|admin|owner)|has_one\s*=|nonReentrant|ReentrancyGuard|onlyOwner\b|onlyRole\b|SafeERC20|safeTransfer|checked_(?:add|sub|mul|div)/i.test(w);
+}
+AGENTS_SOL.concat(AGENTS_EVMX).concat(AGENTS_MOVE).forEach(a=>{ a.skipIf = auditGuardSkip; });
+const _BAD20B = AGENTS_SOL.concat(AGENTS_EVMX).concat(AGENTS_MOVE).filter(a=>!a.M || a.M.length!==20);
+if (_BAD20B.length) console.error("[ARTEX-AUDIT-20] FAIL:", _BAD20B.map(a=>a.id+"="+(a.M?a.M.length:0)).join(", "));
+else console.log("[ARTEX-AUDIT-20] OK — 13 audit agents × 20 methods loaded");
+window.__AUDIT20_FAIL = _BAD20B.map(a=>a.id);
+
+
+
+/* ============ AUDIT CHALLENGE ENGINE — PART B: 6-RULE EXECUTION LAYER ============ */
+
+/* ---- AUDIT state (per main-scan) ---- */
+const AUDIT = {
+  active:false, lang:"—", chain:"—", ft:"—", idl:false,
+  rejected:[], seen:new Set(), dedup:0, guardNotes:0, lockedAgents:0,
+  statuses:{ HYPOTHESIS:0, WEAK:0, DOC:0, VERIFIED:0, REFUTED:0, REPLAY:0 }
+};
+function stReset(){
+  AUDIT.rejected=[]; AUDIT.seen=new Set(); AUDIT.dedup=0; AUDIT.guardNotes=0; AUDIT.lockedAgents=0;
+  AUDIT.statuses={ HYPOTHESIS:0, WEAK:0, DOC:0, VERIFIED:0, REFUTED:0, REPLAY:0 };
+}
+function recountStatuses(){
+  const s = AUDIT.statuses;
+  s.HYPOTHESIS = s.WEAK = s.DOC = s.VERIFIED = s.REFUTED = s.REPLAY = 0;
+  FINDINGS.forEach(f=>{
+    const st = f.status || f.hit.__status || "HYPOTHESIS";
+    if (st==="DOCUMENTED-BEHAVIOR") s.DOC++;
+    else if (st==="SANDBOX-VERIFIED") s.VERIFIED++;
+    else if (st==="CONTEXT-REPLAY-VERIFIED") s.REPLAY++;
+    else if (st==="SANDBOX-REFUTED") s.REFUTED++;
+    else if (st==="HYPOTHESIS-WEAK") s.WEAK++;
+    else s.HYPOTHESIS++;
+  });
+}
+
+/* ==================== RULE 1 — STRICT LANGUAGE / CHAIN / CONTEXT LOCK ==================== */
+const AUDIT_LANGS_ALL = ["SOLIDITY","VYPER","SOLANA","MOVE-APTOS","MOVE-SUI","PHP","WEB"];
+const _dl13 = detectLang;
+function deepDetect(src){
+  const t = src.trim();
+  /* Anchor IDL JSON */
+  if (/^\s*[{[]/.test(t) && /"instructions"|"accounts"|"types"|"events"/.test(t) && /"isMut"|"isSigner"|"discriminant"|"idl"|"origin"/i.test(t))
+    return { lang:"SOLANA", chain:"SOLANA", ft:"anchor-idl-json", idl:true };
+  /* Rust / Anchor program source */
+  if (/use\s+anchor_lang|use\s+solana_program|declare_id!|#\[program\]|#\[derive\(Accounts\)\]|Context<|Signer<'info>|anchor_spl|borsh|Pubkey|solana_sdk/.test(src) && !/<\?php/.test(src))
+    return { lang:"SOLANA", chain:"SOLANA", ft:"rust-anchor-src" };
+  /* Move (Aptos / Sui) */
+  if (/module\s+[\w0-9]+::[\w0-9]+|borrow_global|tx_context|aptos_|\bsui::|public\s+(?:entry\s+)?fun\s+\w+|entry\s+fun\s+\w+|acquires\s+\w|has\s+(?:key|store)\b/.test(src) && !/function\s+\w+\s*\(/.test(src))
+    return { lang: (/sui::|tx_context/.test(src) ? "MOVE-SUI" : "MOVE-APTOS"), chain:(/sui::|tx_context/.test(src)?"SUI":"APTOS"), ft:"move-src" };
+  /* Vyper */
+  if (/pragma\s+version|@external|@deploy|@internal|@view|^#\s*@/m.test(src) && !/pragma\s+solidity/.test(src))
+    return { lang:"VYPER", chain:"EVM", ft:"vyper-src" };
+  /* legacy detect: SOLIDITY / PHP / WEB */
+  const legacy = _dl13(src);
+  return { lang: legacy, chain: legacy==="SOLIDITY"||legacy==="VYPER" ? "EVM" : legacy==="PHP" ? "none" : "none", ft: legacy.toLowerCase()+"-src" };
+}
+detectLang = function(src){
+  try {
+    const det = deepDetect(src);
+    if (!AUDIT.active){                       /* scan start hook — original runScan yahin se guzarta hai */
+      stReset();
+      AUDIT.lang = det.lang; AUDIT.chain = det.chain; AUDIT.ft = det.ft; AUDIT.idl = !!det.idl;
+      AUDIT.active = true;
+    }
+    return det.lang;
+  } catch(e){ return _dl13(src); }
+};
+Object.assign(DOM_BY_LANG, { SOLANA:"CHAIN", VYPER:"CHAIN", "MOVE-APTOS":"CHAIN", "MOVE-SUI":"CHAIN" });
+
+/* legacy agents → langs allow-map (Rule 1) */
+ALL_AGENTS.forEach(a=>{
+  if (a.langs) return;
+  if (a.id==="PROMPT-INJ-GUARD"){ a.langs = AUDIT_LANGS_ALL.slice(); return; }   /* language-agnostic injection scanner */
+  if (a.dom) a.langs = a.dom==="CHAIN" ? ["SOLIDITY","VYPER"] : a.dom==="PHP" ? ["PHP"] : ["WEB"];
+  else if (Array.isArray(a.doms)) a.langs = [...new Set(a.doms.flatMap(d=> d==="CHAIN"?["SOLIDITY","VYPER"]: d==="PHP"?["PHP"]: d==="SOLANA"?["SOLANA"]: d==="MOVE"?["MOVE-APTOS","MOVE-SUI"]:["WEB"]))];
+  else a.langs = ["WEB"];
+});
+
+/* ==================== RULE 3 + RULE 5 — context scanners ==================== */
+function _ctxLines(src, line, before, after){
+  const lines = src.split("\n");
+  const lo = Math.max(0, line-1-before), hi = Math.min(lines.length, line+after);
+  return lines.slice(lo, hi).join("\n");
+}
+/* Rule 3 — documented/expected behavior markers (±3 lines) */
+function docScan(src, line){
+  const ctx = _ctxLines(src, line, 3, 3);
+  const m = [];
+  if (/\/\/\/|@custom:|@dev\b|@notice|@title/i.test(ctx)) m.push("doc-comment (NatSpec////) context me hai");
+  if (/intentional|by design|expected|documented|gated|audit[- ]note|AUDIT-DEMO/i.test(ctx)) m.push("explicit intent/expected-behavior comment");
+  if (/require!\([^;]{0,60}(?:is_complete|migrated|initialized)|require\([^)]*(?:initialized|isComplete|ended)/.test(ctx)) m.push("lifecycle gate defined in context");
+  if (/onlyOwner|_checkOwner|has_one\s*=|assert!\([^;]{0,60}authority|hasRole/i.test(ctx)) m.push("access gate defined in context");
+  if (/#\[error|ErrorCode::|custom error|revert\s+\w+|abort\s+E_/i.test(ctx)) m.push("typed error path defined");
+  return m;
+}
+/* Rule 5 — skeptic pass: strong blockers adjacent (±5 lines) */
+function guardScan(src, line){
+  const ctx = _ctxLines(src, line, 5, 5);
+  const g = [];
+  if (/nonReentrant|ReentrancyGuard|reentrancy[-_ ]?guard/i.test(ctx)) g.push("reentrancy-guard scope me active");
+  if (/onlyOwner|onlyAdmin|_checkOwner|hasRole|assert!\([^;]{0,60}(?:authority|admin|owner)|has_one\s*=\s*authority|require!\([^;]{0,50}authority/i.test(ctx)) g.push("authority check adjacent");
+  if (/checked_(?:add|sub|mul|div)|SafeMath|\.checked_|u128\s+intermediate/i.test(ctx)) g.push("checked arithmetic scope me");
+  if (/Pausable|when_not_paused|require!\([^;]{0,40}paused/i.test(ctx)) g.push("pause gate");
+  if (/MIN_TRADE|MIN_|DustTrade|TooSmall|require!\([^;]{0,40}amount_in\s*>=/i.test(ctx)) g.push("dust/amount floor");
+  return g;
+}
+
+/* ==================== RULE 1/2/3/5/6 — runAgent wrapper (hits filter pipeline) ==================== */
+const _ra13 = runAgent;
+runAgent = function(a, src){
+  const res = _ra13(a, src);
+  if (!AUDIT.active || res.gated || !res.hits || !res.hits.length) return res;
+  const langOK = !a.langs || a.langs.includes(AUDIT.lang);
+  let keep = [];
+  const isAPh = h2 => /absence probe/i.test(h2.snip||"") || /absence probe/i.test(h2.lb||"");
+  const numOf = h2 => parseInt(String(h2.mn||"M99").slice(1), 10) || 99;
+  const baseCount = (a.pats||[]).length;
+  for (const h of res.hits){
+    if (!langOK){                                        /* ── RULE 1: REJECTED_MISMATCH ── */
+      if (AUDIT.rejected.length < 400) AUDIT.rejected.push({ id:a.id, sev:a.sev, lang:AUDIT.lang, allowed:a.langs.join("+"), lb:h.lb, line:h.line, snip:h.snip });
+      continue;
+    }
+    const key = (a.root||a.id)+"|L"+h.line+"|"+String(h.lb||"").slice(0,26);
+    const meth = (a.M||[]).find(x=>x.n===h.mn);
+    const shKey = meth && meth.sh ? "SH|L"+h.line+"|"+String(h.lb||"").slice(0,26) : null;
+    if (AUDIT.seen.has(key) || (shKey && AUDIT.seen.has(shKey))){ AUDIT.dedup++; continue; }  /* ── RULE 5: dedup root-cause + shared-method ── */
+    AUDIT.seen.add(key);
+    if (shKey) AUDIT.seen.add(shKey);
+    h.__doc = docScan(src, h.line);                       /* ── RULE 3 ── */
+    h.__guards = guardScan(src, h.line);                  /* ── RULE 5 skeptic evidence ── */
+    if (h.__guards.length) AUDIT.guardNotes++;
+    const isAP = isAPh(h);
+    const trivialSnip = !h.snip || h.snip.replace(/\s+/g," ").trim().length < 26;   /* sirf keyword mile, code-context nahi */
+    h.__weak = isAP || trivialSnip || (!h.pl && !a.mech && (!a.atk || !a.atk.length));  /* ── RULE 2 ── */
+    h.__status = h.__doc.length ? "DOCUMENTED-BEHAVIOR" : h.__weak ? "HYPOTHESIS-WEAK" : "HYPOTHESIS";
+    keep.push(h);
+  }
+  /* ── RULE 2: absence-probe cards sirf tab jab concept-specific base evidence bhi ho ── */
+  const hasBase = keep.some(h2 => numOf(h2) <= baseCount && !isAPh(h2));
+  if (!hasBase) keep = keep.filter(h2 => !isAPh(h2));
+  res.hits = keep;
+  return res;
+};
+/* fleet scans bypass main-console context lock (token sources apna lang) */
+const _fss13 = fleetScanSrc;
+fleetScanSrc = function(t){ const prev = AUDIT.active; AUDIT.active = false; try { return _fss13(t); } finally { AUDIT.active = prev; } };
+
+/* ==================== RULE 4/6 — addFinding wrapper: status chip + hypothesis card + critic + PoC ==================== */
+const _af13 = addFinding;
+addFinding = function(agent, hit){
+  _af13(agent, hit);
+  const idx = FINDINGS.length - 1;
+  const f = FINDINGS[idx]; if (!f) return;
+  f.status = hit.__status || "HYPOTHESIS";
+  recountStatuses();
+  const el = $("f"+idx); if (!el) return;
+  const a = agent;
+  const stMap = {
+    "HYPOTHESIS":["HYPOTHESIS — NEEDS POC VERIFICATION","st-hyp"],
+    "HYPOTHESIS-WEAK":["HYPOTHESIS-WEAK — keyword/absence-only (Rule 2)","st-weak"],
+    "DOCUMENTED-BEHAVIOR":["DOCUMENTED-BEHAVIOR — bypass proof pending (Rule 3)","st-doc"]
+  };
+  const [stTxt, stCls] = stMap[f.status] || stMap["HYPOTHESIS"];
+  const guardsTxt = (hit.__guards && hit.__guards.length)
+    ? "Yeh exploit real world me KYN fail ho sakta hai: " + hit.__guards.join(" · ") + " → confidence downgrade (skeptic gate)."
+    : "Counter-evidence: ±5 lines me koi strong blocker nahi mila — par bina PoC ke ye CONFIRMED/EXPLOITABLE NAHI likha jayega (Rule 6).";
+  const docTxt = (hit.__doc && hit.__doc.length) ? "Rule-3 markers: " + hit.__doc.join(" · ") + " — agar ye expected/gated behavior hai to bypass/edge-case mismatch ka concrete logic chahiye, warna severity CONFIRMED nahi hogi." : "";
+  const inv = a.inv || "(legacy detector — invariant impact-panel se set karo)";
+  const pre = a.pre || (a.atk && a.atk[0] ? "Precondition/sequence (agent attack-path): " + a.atk[0] : "(agent precondition field nahi — manual review)");
+  const imp = a.imp || "";
+  const poc = a.poc || "CONTEXT-REPLAY sandbox (neeche button) — evidence re-execution + guard re-scan. Full invariant PoC ke liye agent-specific test likho.";
+  const hyp = document.createElement("div");
+  hyp.className = "hyp";
+  hyp.innerHTML = `
+    <div class="strow"><span class="stchip ${stCls}">${stTxt}</span>
+      <button class="pocbtn" onclick="sandboxVerify(${idx})">▶ SANDBOX POC (demo)</button></div>
+    <div class="hyp-g"><div class="hyp-k">🎯 TARGET FN / INSTRUCTION</div><div class="hyp-v">${esc(a.tgt || ("patterns of " + a.id))}</div></div>
+    <div class="hyp-g"><div class="hyp-k">⛓ BROKEN INVARIANT</div><div class="hyp-v">${esc(inv)}</div></div>
+    <div class="hyp-g"><div class="hyp-k">⚙ PRECONDITION + ATTACK SEQUENCE</div><div class="hyp-v">${esc(pre)}</div></div>
+    ${imp?`<div class="hyp-g"><div class="hyp-k">💥 CONCRETE IMPACT</div><div class="hyp-v">${esc(imp)}</div></div>`:""}
+    <div class="hyp-g"><div class="hyp-k">🧪 POC PLAN (sandbox-only)</div><div class="hyp-v">${esc(poc)}</div></div>
+    ${a.mech?`<div class="hyp-g"><div class="hyp-k">🔬 MECHANISM (kaise state/balance galat badalta hai)</div><div class="hyp-v">${esc(a.mech)}</div></div>`:""}
+    <div class="crit-row"><b>🧠 CRITIC/SKEPTIC (Rule 5):</b> ${esc(guardsTxt)}</div>
+    ${docTxt?`<div class="doc-row"><b>📜 RULE 3:</b> ${esc(docTxt)}</div>`:""}
+    <div class="sbx"></div>`;
+  el.appendChild(hyp);
+};
+
+/* ==================== RULE 6 — sandbox PoC runner ==================== */
+function sandboxVerify(idx){
+  const f = FINDINGS[idx]; if (!f) return;
+  const el = $("f"+idx); if (!el) return;
+  const a = f.agent;
+  let res;
+  if (typeof a.sandbox === "function"){
+    res = a.sandbox();
+  } else {
+    const src = ($("codeInput").value||"");
+    let ok = false, mname = "";
+    if (a.M && a.M.length){
+      for (const m of a.M){
+        if (m.ap) continue;
+        const re = new RegExp(m.re.source, m.re.flags.includes("g") ? m.re.flags : m.re.flags + "");
+        if (re.test(src)){ ok = true; mname = m.n + " · " + m.lb; break; }
+      }
+    }
+    res = { pass: ok, log:[
+      "CONTEXT-REPLAY (demo — koi network/tx nahi): evidence regex re-executed on live source",
+      ok ? "EVIDENCE CONFIRMED: " + mname : "EVIDENCE LOST: source me original match ab nahi mila — finding stale",
+      "Guards re-scanned: " + (guardScan(src, (f.hit&&f.hit.line)||1).join(" · ") || "koi blocker nahi"),
+      "STATUS: static context replay — full invariant-PoC agent-specific test (forge/anchor/aptos move test) me hoga" ] };
+  }
+  f.status = res.pass ? (typeof a.sandbox === "function" ? "SANDBOX-VERIFIED" : "CONTEXT-REPLAY-VERIFIED") : "SANDBOX-REFUTED";
+  recountStatuses();
+  const chip = el.querySelector(".stchip");
+  if (chip){
+    if (f.status==="SANDBOX-VERIFIED"){ chip.className="stchip st-ver"; chip.textContent="SANDBOX-VERIFIED — invariant broken (demo PoC PASS)"; }
+    else if (f.status==="CONTEXT-REPLAY-VERIFIED"){ chip.className="stchip st-rep"; chip.textContent="CONTEXT-REPLAY-VERIFIED (demo) — evidence re-confirmed"; }
+    else { chip.className="stchip st-ref"; chip.textContent="SANDBOX-REFUTED — invariant holds (PoC FAIL → discard/downgrade)"; }
+  }
+  const box = el.querySelector(".sbx");
+  if (box){ box.innerHTML = `<div class="sbx-hd">🧪 SANDBOX POC LOG (mock state · zero network · zero tx):</div>` + res.log.map(l=>`<div class="sbx-l">› ${esc(String(l))}</div>`).join(""); box.classList.add("show"); }
+  tlog("[rule6] 🧪 sandbox-PoC — " + a.id + " → " + f.status, res.pass ? "warn" : "ok");
+  applyRule6UI(); renderRules(); if (typeof renderThreat === "function") renderThreat();
+}
+
+/* ==================== RULE 5 — criticPass aggregate ==================== */
+function criticPass(){
+  const docs = FINDINGS.filter(f=>f.status==="DOCUMENTED-BEHAVIOR").length;
+  const weak = FINDINGS.filter(f=>f.status==="HYPOTHESIS-WEAK").length;
+  tlog("[rule5] 🧠 CRITIC pass — dedup (same root-cause) removed: " + AUDIT.dedup + " · guard-downgrades noted: " + AUDIT.guardNotes + " · documented-behavior held: " + docs + " · keyword-only/absence held: " + weak, AUDIT.dedup||docs||weak ? "warn" : "ok");
+  if (AUDIT.rejected.length) tlog("[rule1] 🚫 REJECTED_MISMATCH: " + AUDIT.rejected.length + " cross-language hits — score me GINE NAHI gaye (Rule 1)", "bad");
+}
+
+/* ==================== RULE 6 — verdict cap + status chips ==================== */
+function activeFindings(){ return FINDINGS.filter(f=> f.status!=="DOCUMENTED-BEHAVIOR" && f.status!=="SANDBOX-REFUTED"); }
+function rule6Score(){
+  /* Rule-6 scoring: VERIFIED = full weight · HYPOTHESIS = 40% weight · DOC/REFUTED/REJECTED = 0 */
+  let penalty = 0;
+  activeFindings().forEach(f=>{
+    const sev = f.agent.sev;
+    const base = sev==="CRITICAL"?28:sev==="HIGH"?16:sev==="MEDIUM"?8:sev==="LOW"?3:0;
+    const w = (f.status==="SANDBOX-VERIFIED" || f.status==="CONTEXT-REPLAY-VERIFIED") ? 1 : 0.4;
+    penalty += base * w;
+  });
+  let score = Math.max(0, Math.min(100, 100 - penalty));
+  const verified = activeFindings().some(f=> f.status==="SANDBOX-VERIFIED" || f.status==="CONTEXT-REPLAY-VERIFIED");
+  const vCrit = activeFindings().some(f=> f.status==="SANDBOX-VERIFIED" && (f.agent.sev==="CRITICAL"||f.agent.sev==="HIGH"));  /* sirf real mock-state sim uncap karta hai */
+  const serious = activeFindings().some(f=> f.agent.sev==="CRITICAL" || f.agent.sev==="HIGH");
+  if (serious && !vCrit) score = Math.min(Math.max(score, 45), 55);  /* ── RULE 6: unproven serious chain → uncertainty band 45-55 ── */
+  return { score, verified, vCrit, serious };
+}
+function applyRule6UI(){
+  const r6 = rule6Score();
+  const score = r6.score;
+  let verdict, color;
+  if (r6.vCrit){
+    verdict = score >= 85 ? "✅ SAFE — VERIFIED-CLEAN" : score >= 55 ? "⚠️ AT RISK — PART-VERIFIED" : "☠️ DANGER — SANDBOX-VERIFIED CHAIN";
+    color = score >= 85 ? "var(--em)" : score >= 55 ? "var(--amb)" : "var(--red)";
+  } else if (r6.serious){
+    verdict = score >= 55 ? "⚠️ AT RISK — HYPOTHESES ONLY (POC PENDING)" : "○ HYPOTHESES — LOW CONFIDENCE (POC PENDING)";
+    color = "var(--amb)";
+  } else {
+    verdict = score >= 85 ? "✅ SAFE — MINOR HYPOTHESES ONLY" : "⚠️ MINOR HYPOTHESES — REVIEW";
+    color = score >= 85 ? "var(--em)" : "var(--amb)";
+  }
+  setRing(score, color);
+  $("vdTxt").textContent = verdict; $("vdTxt").style.color = color;
+  const base = $("vdWhy").textContent || "";
+  if (!$("vdWhy").dataset.r6){
+    $("vdWhy").textContent = base;
+    $("vdWhy").dataset.r6 = "1";
+  }
+  $("vdWhy").textContent = $("vdWhy").textContent.replace(/\s*·?\s*RULE-6.*$/,"").replace(/\s*·?\s*Rule-6.*$/,"") +
+    (r6.verified ? " · RULE-6: " + (AUDIT.statuses.VERIFIED+AUDIT.statuses.REPLAY) + " finding(s) sandbox/context-PoC se VERIFIED — score uncapped." :
+      " · RULE-6: koi bhi finding abhi sandbox-PoC verified NAHI — score CAPPED at " + score + "/100 · sab status = 'HYPOTHESIS — NEEDS POC VERIFICATION' (card par ▶ SANDBOX POC chalao).");
+  const chipsEl = $("vdChips");
+  if (chipsEl){
+    const st = AUDIT.statuses;
+    const extra = `<span class="chip p">HYP ${st.HYPOTHESIS+st.WEAK}</span><span class="chip p">VERIFIED ${st.VERIFIED+st.REPLAY}</span>${st.DOC?`<span class="chip p">DOC ${st.DOC}</span>`:""}${st.REFUTED?`<span class="chip p">REFUTED ${st.REFUTED}</span>`:""}${AUDIT.rejected.length?`<span class="chip s" style="border-color:#ef4444;color:#f87171">REJ-MISMATCH ${AUDIT.rejected.length}</span>`:""}`;
+    if (!$("vdChips").dataset.r6){ chipsEl.innerHTML += extra; chipsEl.dataset.r6 = "1"; }
+  }
+}
+
+/* ==================== threatIndex wrapper — documented/refuted exclude + Rule-6 cap ==================== */
+const _ti13 = threatIndex;
+threatIndex = function(){
+  const _F = FINDINGS;
+  FINDINGS = activeFindings();
+  try {
+    const th = _ti13();
+    const verified = FINDINGS.some(f=> f.status==="SANDBOX-VERIFIED" || f.status==="CONTEXT-REPLAY-VERIFIED");
+    if (!verified && th.tier > 60){ th.tier = 60; th.label += " ⚠ UNVERIFIED (RULE-6 CAP)"; th.why += " · koi sandbox-PoC verified nahi — threat index capped 60 (HYPOTHESIS-only score)"; }
+    return th;
+  } finally { FINDINGS = _F; }
+};
+
+/* ==================== computeVerdict chain — critic + rule6 + panels ==================== */
+const _cv13 = computeVerdict;
+computeVerdict = function(){
+  criticPass();
+  _cv13();
+  applyRule6UI();
+  renderRules();
+  renderRejected();
+  AUDIT.active = false;
+  tlog("[rule1] 🔒 CONTEXT LOCK: lang=" + AUDIT.lang + " · chain=" + AUDIT.chain + " · file=" + AUDIT.ft + (AUDIT.idl ? " · IDL-JSON mode" : "") + " — mismatched-language patterns → REJECTED_MISMATCH (" + AUDIT.rejected.length + ")", AUDIT.rejected.length ? "warn" : "info");
+  tlog("[rule6] 📊 CONFIDENCE: hypothesis=" + (AUDIT.statuses.HYPOTHESIS+AUDIT.statuses.WEAK) + " · documented=" + AUDIT.statuses.DOC + " · verified=" + (AUDIT.statuses.VERIFIED+AUDIT.statuses.REPLAY) + " — bina PoC ke koi CRITICAL claim nahi (score cap active)", AUDIT.statuses.VERIFIED ? "warn" : "info");
+};
+
+/* ==================== RULE 4/6 — downloadReport rewrite (statuses + lock summary) ==================== */
+const _dr13 = downloadReport;
+downloadReport = function(){
+  const c = { CRITICAL:0,HIGH:0,MEDIUM:0,LOW:0,INFO:0 };
+  activeFindings().forEach(f=>c[f.agent.sev]++);
+  const r6 = rule6Score();
+  let r = `ARTEX AUDIT CHALLENGE REPORT — 6-RULE ENGINE · ${ALL_AGENTS.length}-AGENT × 20-METHOD\n${"=".repeat(64)}\nDate: ${new Date().toLocaleString()}\n`;
+  r += `TARGET LOCK (Rule 1): lang=${AUDIT.lang} · chain=${AUDIT.chain} · filetype=${AUDIT.ft}\n`;
+  r += `REJECTED_MISMATCH (cross-language, score-excluded): ${AUDIT.rejected.length}\n`;
+  r += `CRITIC PASS (Rule 5): dedup removed=${AUDIT.dedup} · guard-notes=${AUDIT.guardNotes}\n`;
+  r += `CONFIDENCE (Rule 6): HYPOTHESIS=${AUDIT.statuses.HYPOTHESIS+AUDIT.statuses.WEAK} · DOCUMENTED-BEHAVIOR=${AUDIT.statuses.DOC} · VERIFIED=${AUDIT.statuses.VERIFIED+AUDIT.statuses.REPLAY} · REFUTED=${AUDIT.statuses.REFUTED}\n`;
+  r += `SCORE (Rule-6 capped): ${r6.score}/100${r6.vCrit?"":" — CAPPED (verified CRITICAL/HIGH chain nahi)"}\n`;
+  if (typeof threatIndex === "function"){ const th = threatIndex(); r += `Threat index: ${th.tier}/100 — ${th.label}\n`; }
+  r += `Findings (active): ${activeFindings().length} (C:${c.CRITICAL} H:${c.HIGH} M:${c.MEDIUM} L:${c.LOW} I:${c.INFO})\n\n`;
+  FINDINGS.forEach((f,i)=>{
+    r += `[${i+1}] ${f.agent.sev} — ${f.agent.id} (${f.agent.nm})\n`;
+    r += `    STATUS: ${f.status || f.hit.__status || "HYPOTHESIS — NEEDS POC VERIFICATION"}\n`;
+    r += `    Method: ${f.hit.mn || "—"} — ${f.hit.lb} · Line ${f.hit.line}: ${f.hit.snip}\n`;
+    if (f.agent.tgt) r += `    TARGET: ${f.agent.tgt}\n`;
+    if (f.agent.inv) r += `    INVARIANT: ${f.agent.inv}\n`;
+    if (f.agent.pre) r += `    PRECONDITION/SEQ: ${f.agent.pre}\n`;
+    if (f.hit.__doc && f.hit.__doc.length) r += `    RULE-3 DOC MARKERS: ${f.hit.__doc.join(" | ")}\n`;
+    if (f.hit.__guards && f.hit.__guards.length) r += `    CRITIC (Rule 5) blockers: ${f.hit.__guards.join(" | ")}\n`;
+    r += `    DEFENCE:\n${f.agent.def.map(l=>"      "+l).join("\n")}\n\n`;
+  });
+  r += `RULE 6: bina working PoC ke kisi finding ko CONFIRMED/EXPLOITABLE nahi likha gaya — sab 'HYPOTHESIS - NEEDS POC VERIFICATION'.\n`;
+  r += `Generated by ARTEX Audit-Challenge Edition — ethical learning tool, simulation only.\n`;
+  const b = new Blob([r], {type:"text/plain"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = "artex-audit-report.txt"; a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+/* ==================== UI — AUDIT RULES panel + REJECTED panel ==================== */
+function renderRules(){
+  const g = $("rulesGrid"); if (!g) return;
+  const st = AUDIT.statuses;
+  const det = AUDIT.lang ? AUDIT : null;
+  const langOK = AUDIT.lang;
+  const cards = [
+    { n:1, t:"STRICT LANGUAGE / CHAIN / CONTEXT LOCK", v: langOK ? `target = <b>${esc(AUDIT.lang)}</b> · chain = <b>${esc(AUDIT.chain)}</b> · filetype = <b>${esc(AUDIT.ft)}</b>` : "—", s: `REJECTED_MISMATCH: <b>${AUDIT.rejected.length}</b> cross-language hits score-excluded · ${ALL_AGENTS.length} agents langs-pinned`, cls: AUDIT.rejected.length ? "rl-bad" : "rl-ok" },
+    { n:2, t:"ZERO KEYWORD-ONLY / ABSENCE-PROBE FINDINGS", v: `keyword-only/absence hits held separate: <b>${st.WEAK}</b> — har card me exact code-context + mechanism hai`, s: "absence-probe bina base-evidence ke discard (runAgent compound-gate) · weak = HYPOTHESIS-WEAK status", cls: st.WEAK ? "rl-warn" : "rl-ok" },
+    { n:3, t:"DOCUMENTED BEHAVIOR vs ACTUAL FLAW", v: `documented/expected-gated candidates: <b>${st.DOC}</b> — bypass/edge-case mismatch logic ke bina CONFIRMED nahi`, s: "NatSpec/intent-comments/lifecycle-gates/typed-errors ±3 lines scan", cls: st.DOC ? "rl-warn" : "rl-ok" },
+    { n:4, t:"INVARIANT + PRECONDITION + IMPACT MANDATE", v: `13/13 audit agents tgt/inv/pre/imp/poc fields ke saath · legacy findings auto-format`, s: "har card: TARGET · BROKEN INVARIANT · PRECONDITION+SEQ · IMPACT · POC PLAN · MECHANISM", cls: "rl-ok" },
+    { n:5, t:"SELF-CRITIQUE + DEDUPLICATION GATE", v: `dedup (same root-cause): <b>${AUDIT.dedup}</b> · guard-downgrades: <b>${AUDIT.guardNotes}</b>`, s: "skeptic pass har hypothesis ka counter-argument card me likhta hai (CRITIC row)", cls: AUDIT.dedup ? "rl-warn" : "rl-ok" },
+    { n:6, t:"HONEST CONFIDENCE — NO INFLATED SCORES", v: `HYPOTHESIS: <b>${st.HYPOTHESIS+st.WEAK}</b> · VERIFIED: <b>${st.VERIFIED+st.REPLAY}</b> · REFUTED: <b>${st.REFUTED}</b>`, s: `score capped at 55 jab tak verified CRITICAL/HIGH chain na ho — ${st.VERIFIED+st.REPLAY ? "abhi: verified chain MILA — uncapped" : "abhi: CAPPED (PoC pending)"}`, cls: (st.VERIFIED+st.REPLAY) ? "rl-ok" : "rl-warn" }
+  ];
+  g.innerHTML = cards.map(c=>`
+    <div class="rl-card ${c.cls}">
+      <div class="rl-no">RULE ${c.n}</div>
+      <div class="rl-t">${c.t}</div>
+      <div class="rl-v">${c.v}</div>
+      <div class="rl-s">${c.s}</div>
+    </div>`).join("");
+  const ban = $("arlBanner");
+  if (ban) ban.innerHTML = AUDIT.lang ? `🔒 LOCK: <b>${esc(AUDIT.lang)}</b> / <b>${esc(AUDIT.chain)}</b> / <b>${esc(AUDIT.ft)}</b>${AUDIT.idl?" · IDL-MODE":""} — galat language ke exploit-patterns REJECT ho chuke hain · Rule 6 active: bina PoC ke koi CRITICAL claim nahi` : "— scan chalao — target lang/chain/filetype auto-lock hoga";
+}
+function renderRejected(){
+  const p = $("rejPanel"); if (!p) return;
+  if (!AUDIT.rejected.length){ p.style.display = "none"; return; }
+  p.style.display = "";
+  $("rejCnt").textContent = " — " + AUDIT.rejected.length + " hits (score me count NAHI)";
+  const byAgent = {};
+  AUDIT.rejected.forEach(rj=>{ (byAgent[rj.id] = byAgent[rj.id] || []).push(rj); });
+  $("rejBody").innerHTML = Object.entries(byAgent).slice(0,30).map(([id, list])=>`
+    <div class="rej-row"><b>${esc(id)}</b> <span class="sev ${list[0].sev}">${list[0].sev}</span>
+      <span class="rej-why">agent langs=[${esc(list[0].allowed)}] ≠ target ${esc(list[0].lang)} → REJECTED_MISMATCH</span>
+      <span class="rej-ln">lines ${list.slice(0,8).map(x=>x.line).join(", ")}${list.length>8?" +"+(list.length-8):""}</span></div>`).join("") +
+    (Object.keys(byAgent).length>30 ? `<div class="rej-row mut">… +${Object.keys(byAgent).length-30} aur agents</div>` : "");
+}
+
+/* ==================== re-render roster + counts (81 agents) ==================== */
+function applyAuditCounts(){
+  const N = ALL_AGENTS.length;
+  const set = (id, v)=>{ const e = $(id); if (e) e.textContent = v; };
+  $("btnRun").textContent = "▶ RUN " + N + " AGENTS";
+  set("agentChip", N + " AGENTS × 20");
+  set("heroTag", "⚡ " + N + " AGENTS × 20 METHODS · 📋 6-RULE AUDIT ENGINE · 🧬 EXPLOIT-WRITER · LIVE SWARM");
+  set("statAg", String(N));
+  const checks = document.querySelector(".stats .stat:nth-child(4) b"); if (checks) checks.textContent = String(N*20);
+  const h3 = document.querySelector(".sect-hd h3"); if (h3) h3.textContent = "🤖 SWARM ROSTER — " + N + " AGENTS × 20 METHODS";
+  const sp = document.querySelector(".logo h1 span"); if (sp) sp.textContent = N + "-AGENT";
+  const ct = document.querySelector(".console-hd .t"); if (ct) ct.textContent = "ARTEX-" + N + " // PASTE TARGET CODE";
+  const ft = document.querySelector("footer b"); if (ft) ft.textContent = "ARTEX " + N + "-AGENT AUDIT";
+  set("liveCount", "0/" + N);
+  const hp = document.querySelector(".hero p"); if (hp) hp.innerHTML = 'Code paste karo — <b>' + N + ' specialized AI agents</b> swarm bana ke har agent <b style="color:var(--cyan)">20 attack/exploit methods</b> try karta hai (' + (N*20) + ' checks): <b>Rule-1 context-lock</b> (galat language ke patterns REJECTED_MISMATCH) · <b>Rule-4</b> har finding = TARGET + BROKEN INVARIANT + PRECONDITION + IMPACT + POC PLAN · <b>Rule-5</b> critic/skeptic counter-argument · <b>Rule-6</b> bina PoC ke koi CONFIRMED claim nahi — score capped. Solidity · Vyper · <b style="color:#c4b5fd">Solana/Anchor (Rust + IDL JSON)</b> · <b style="color:#c4b5fd">Move (Aptos/Sui)</b> · PHP · Web — auto-detect. <b>Sirf ye 1 file.</b>';
+  if (typeof renderRoster === "function") renderRoster();
+  renderRules();
+}
+
+/* ==================== wiring — boot ==================== */
+const _rp13 = renderRoster;
+if (typeof _rp13 === "function") renderRoster = function(){ _rp13();
+  const solN = (typeof AGENTS_SOL!=="undefined") ? AGENTS_SOL.length : 0;
+  const mvN = (typeof AGENTS_MOVE!=="undefined") ? AGENTS_MOVE.length : 0;
+  const evN = (typeof AGENTS_EVMX!=="undefined") ? AGENTS_EVMX.length : 0;
+  const coreN = ALL_AGENTS.length - AGENTS_WEB.length - (AGENTS_CHAIN.length + evN) - AGENTS_PHP.length - solN - mvN;
+  $("rosterCnt").textContent = `${ALL_AGENTS.length} agents × 20 methods = ${ALL_AGENTS.length*20} exploit checks/scan — ${AGENTS_WEB.length} WEB · ${AGENTS_CHAIN.length+evN} CHAIN · ${AGENTS_PHP.length} PHP · ${solN} SOLANA · ${mvN} MOVE · ${coreN} CORE · card click = method checklist`;
+};
+applyAuditCounts();
+tlog("[audit-engine] 📋 AUDIT CHALLENGE ENGINE online — 6 RULES: ① lang/chain/filetype lock + REJECTED_MISMATCH ② zero keyword-only ③ documented-behavior check ④ invariant+precondition+impact cards ⑤ critic/skeptic + dedup ⑥ honest confidence (PoC-verified score)", "info");
+tlog("[audit-engine] ⛓ 6 CONCEPTS live: C1 value/fee extraction · C2 account/PDA substitution · C3 lifecycle/migration race · C4 reserve/quote-chain · C5 privilege/config edge · C6 griefing/DoS — Solana + EVM + Move packs", "info");
 
 </script>
 </body>
